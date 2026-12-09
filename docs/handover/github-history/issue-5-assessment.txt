@@ -1,0 +1,30 @@
+ĐÁNH GIÁ ISSUE #5
+
+Nguồn: https://github.com/CongHien05/rms-ai/issues/5
+Tiêu đề: docs: define RMS-AI user stories and acceptance criteria
+Trạng thái nguồn khi chụp: Open; không có bình luận.
+
+Nội dung: tài liệu hóa nhu cầu người dùng, User Stories, Acceptance Criteria,
+truy vết về PRD và prompt tái lập phân tích requirements cho luồng MVP.
+Đây là công việc tài liệu, không yêu cầu sửa code hoặc thiết kế database/API/UI.
+
+Bằng chứng:
+- PR #4: https://github.com/CongHien05/rms-ai/pull/4
+- PR đã merge lúc 2026-09-13T14:26:44Z.
+- Merge commit: 3e77645607a1fa9a6db426a81bcebcfe8615ccfe.
+- Đã kiểm tra merge commit là tổ tiên của main trong RMS-Vibe.
+- Các file hiện có ở RMS-Vibe:
+  chapter-03-ai-for-requirements-product-analysis/docs/user-stories.md
+  chapter-03-ai-for-requirements-product-analysis/docs/acceptance-criteria.md
+  chapter-03-ai-for-requirements-product-analysis/prompts/generate-user-stories.prompt.md
+- User Stories có nguồn PRD, nhu cầu người dùng, ma trận truy vết và các quyết định TBD.
+- AC tương ứng với từng nhóm story và ghi rõ nguyên tắc mô phỏng không sửa dữ liệu thật,
+  PM giữ quyền chấp nhận/từ chối. Các quy tắc chưa chốt vẫn có đánh dấu TBD.
+- PR #4 không liệt kê PRD trong các file thay đổi; có thay đổi thêm .gitignore.
+
+Đề xuất:
+Lưu Issue #5 làm hồ sơ lịch sử, không tạo lại thành việc viết tài liệu đang mở ở RMS-Vibe.
+Có bằng chứng phần việc tài liệu chính đã thực hiện; Issue nguồn có thể chưa được cập nhật.
+Nếu cần xử lý các TBD, tạo Issue mới cho phần việc cụ thể sau khi đối chiếu tài liệu mới nhất.
+Việc có tài liệu không đồng nghĩa đã kiểm thử hành vi chạy thật hoặc hoàn tất mọi TBD.
+Không thay đổi trạng thái hoặc nội dung Issue ở repo nguồn.

@@ -257,6 +257,12 @@ Kiểm thử MariaDB và Chrome cần môi trường cô lập như [Quickstart 
 | [Enterprise Showcase](chapter-09-ai-technical-documentation/docs/enterprise-showcase-report.md) | Fixture, dữ liệu demo và kiểm chứng |
 | [Constitution](.specify/memory/constitution.md) · [AGENTS](AGENTS.md) | Nguyên tắc Hybrid SDD và kiểm soát thay đổi |
 
+## Hồ sơ bàn giao từ repo gốc
+
+Đã lưu hồ sơ 1 Issue và 36 PR đã merge từ `CongHien05/rms-ai`, kèm nguồn, tác giả và thời điểm gốc. Xem [hướng dẫn](docs/handover/github-history/README.txt), [dữ liệu JSON](docs/handover/github-history/history.json), [đánh giá Issue #5](docs/handover/github-history/issue-5-assessment.txt) và [trang HTML tra cứu](docs/handover/github-history/index.html) (tải về rồi mở bằng trình duyệt).
+
+Đây là bản lưu tài liệu một lần; các Issue và PR gốc tiếp tục nằm ở repo nguồn.
+
 ## Đóng góp và AI-assisted engineering
 
 | Thành viên / Công cụ | Vai trò |

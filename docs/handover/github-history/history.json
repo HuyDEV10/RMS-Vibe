@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "source_repository": "CongHien05/rms-ai",
+  "destination_repository": "HuyDEV10/RMS-Vibe",
+  "scope": "Issue and pull request descriptions and metadata, plus API discussion/review entries available at export. This is a read-only historical snapshot, not native GitHub issue/PR objects.",
+  "source_issue_count": 1,
+  "source_closed_issue_count": 0,
+  "source_pull_request_count": 36,
+  "source_merged_pull_request_count": 36,
+  "attachments": "Original URLs in bodies are preserved; attachment binaries are not embedded or downloaded.",
+  "issues": [
+    {
+      "number": 5,
+      "title": "docs: define RMS-AI user stories and acceptance criteria",
+      "body": "## Mục tiêu\n\nXây dựng tài liệu User Needs, User Stories và Acceptance Criteria cho RMS-AI MVP dựa trên PRD hiện tại.\n\n## Phạm vi\n\n- Xác định nhu cầu chính của PM\n- Xây dựng User Stories cho luồng MVP\n- Xây dựng Acceptance Criteria có thể kiểm thử\n- Thêm traceability từ User Stories về PRD\n- Lưu prompt artifact phục vụ khả năng tái lập quy trình phân tích requirement\n\n## MVP flow\n\nRisk Prediction\n→ Resource Recommendation\n→ Allocation Simulation\n→ PM Decision\n\n## Deliverables\n\n- `docs/user-stories.md`\n- `docs/acceptance-criteria.md`\n- `prompts/generate-user-stories.prompt.md`\n\n## Out of scope\n\n- Không sửa source code\n- Không thiết kế database/API/UI\n- Không chọn model ML\n- Không mở rộng thành HR system hoặc full project management system\n\n## Acceptance\n\n- [ ] User Stories truy vết được về PRD\n- [ ] Mỗi User Story có Acceptance Criteria tương ứng\n- [ ] Không tự tạo business rule chưa được xác nhận\n- [ ] Simulation không làm thay đổi allocation thật\n- [ ] PM vẫn là người quyết định cuối cùng\n- [ ] PRD không bị sửa",
+      "source_url": "https://github.com/CongHien05/rms-ai/issues/5",
+      "state": "open",
+      "state_reason": null,
+      "author": {
+        "login": "CrissNguyenKhanh",
+        "html_url": "https://github.com/CrissNguyenKhanh"
+      },
+      "created_at": "2026-09-13T14:23:45Z",
+      "updated_at": "2026-09-13T14:23:45Z",
+      "closed_at": null,
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "comments": [],
+      "assessment": {
+        "recommendation": "Preserve as historical reference; do not reopen duplicate documentation work.",
+        "evidence_pr": 4,
+        "evidence_pr_url": "https://github.com/CongHien05/rms-ai/pull/4",
+        "evidence_merge_commit": "3e77645607a1fa9a6db426a81bcebcfe8615ccfe",
+        "documentation_directory": "chapter-03-ai-for-requirements-product-analysis",
+        "caveat": "Documentation deliverables exist; this does not certify all business TBD decisions or runtime acceptance tests."
+      }
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 1,
+      "title": "chore: initialize RMS-AI base project",
+      "body": "## Summary\r\n\r\nInitialize the Week 1 RMS-AI base project.\r\n\r\n## Included\r\n\r\n- React + TypeScript + Vite frontend\r\n- NestJS + TypeScript backend\r\n- FastAPI AI service\r\n- Backend GET /health\r\n- AI service GET /health\r\n- Root .gitignore\r\n- Local development instructions\r\n\r\n## Validation\r\n\r\n- Frontend build passed\r\n- Backend build passed\r\n- Backend unit tests passed\r\n- Backend e2e tests passed\r\n- FastAPI compile/import validation passed\r\n- AI service health endpoint passed\r\n\r\n## Out of Scope\r\n\r\n- Database\r\n- Authentication\r\n- RMS-AI business features\r\n- AI/ML models\r\n- Docker\r\n- CI/CD",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/1",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-08T03:57:23Z",
+      "updated_at": "2026-09-08T03:57:33Z",
+      "closed_at": "2026-09-08T03:57:33Z",
+      "merged_at": "2026-09-08T03:57:33Z",
+      "merge_commit_sha": "ff79c61fc9ec7946c70c2ef9e71d2470c2015ef9",
+      "head": {
+        "ref": "chore/initialize-codebase",
+        "sha": "529f5d2f5afe2089ead8232c57184b40802c7631",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "0a9a2d0bd9af0b6ac04c2d579a355c84e6613fd6",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 2,
+      "title": "Docs/initial prd",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/2",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-09T14:29:21Z",
+      "updated_at": "2026-09-09T14:29:37Z",
+      "closed_at": "2026-09-09T14:29:37Z",
+      "merged_at": "2026-09-09T14:29:37Z",
+      "merge_commit_sha": "e06ba037f96d83780980146c14e9452c69c854d5",
+      "head": {
+        "ref": "docs/initial-prd",
+        "sha": "5c0253da47d47c3b85c720b44ffdc8daf0a54fb8",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "ff79c61fc9ec7946c70c2ef9e71d2470c2015ef9",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 3,
+      "title": "docs: refine RMS-AI PRD after requirement review",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/3",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-09T14:50:34Z",
+      "updated_at": "2026-09-09T14:50:43Z",
+      "closed_at": "2026-09-09T14:50:43Z",
+      "merged_at": "2026-09-09T14:50:43Z",
+      "merge_commit_sha": "4416dd2e019e288703ef520bea1e1749c9f27d77",
+      "head": {
+        "ref": "docs/review-prd-v0.1",
+        "sha": "d2ab3989d271c0ab965539be014247ba9df3defe",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "e06ba037f96d83780980146c14e9452c69c854d5",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 4,
+      "title": "docs: add RMS-AI user stories and acceptance criteria",
+      "body": "## Summary\r\n\r\nAdd User Needs, User Stories, Acceptance Criteria, and reusable prompt for RMS-AI MVP based on the current PRD.\r\n\r\n## Files added\r\n\r\n- `docs/user-stories.md`\r\n- `docs/acceptance-criteria.md`\r\n- `prompts/generate-user-stories.prompt.md`\r\n\r\n## Notes\r\n\r\n- Documentation only\r\n- No source code changes\r\n- No dependency changes\r\n- `PRD.md` was not modified\r\n- Unresolved business rules remain marked as TBD",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/4",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CrissNguyenKhanh",
+        "html_url": "https://github.com/CrissNguyenKhanh"
+      },
+      "created_at": "2026-09-13T13:40:32Z",
+      "updated_at": "2026-09-13T14:26:44Z",
+      "closed_at": "2026-09-13T14:26:44Z",
+      "merged_at": "2026-09-13T14:26:44Z",
+      "merge_commit_sha": "3e77645607a1fa9a6db426a81bcebcfe8615ccfe",
+      "head": {
+        "ref": "docs/add-user-stories",
+        "sha": "497312056ff324080fbc07f6a62ffb5d0defe516",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "4416dd2e019e288703ef520bea1e1749c9f27d77",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 6,
+      "title": "docs: add PM risk UI flow and wireframes",
+      "body": "## Summary\r\n\r\nAdd the initial low-fidelity UI design for the PM risk workflow.\r\n\r\nIncludes:\r\n- PM User Flow\r\n- Project Risk Overview wireframe\r\n- Project Risk Detail wireframe\r\n- insufficient-data state\r\n- requirement traceability\r\n- TBD/open questions\r\n- handoff to Resource Recommendation\r\n\r\n## Scope\r\n\r\nThis PR only covers Hiền's UI design scope:\r\n\r\nPM User Flow\r\n→ Project Risk Overview\r\n→ Project Risk Detail\r\n→ handoff to Resource Recommendation\r\n\r\nNo frontend, backend, API, database, dataset, or AI model implementation is included.\r\n\r\n## Validation\r\n\r\n- git diff --check: pass\r\n- documentation-only change",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/6",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-19T13:00:01Z",
+      "updated_at": "2026-09-19T13:00:39Z",
+      "closed_at": "2026-09-19T13:00:38Z",
+      "merged_at": "2026-09-19T13:00:38Z",
+      "merge_commit_sha": "b8e7413f06300801165312ed72a8390051af85d3",
+      "head": {
+        "ref": "docs/add-basic-ui-design",
+        "sha": "b0925e3490465da1c044a50584658bca98670137",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "3e77645607a1fa9a6db426a81bcebcfe8615ccfe",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 7,
+      "title": "feat: add basic project risk UI",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/7",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-19T14:21:01Z",
+      "updated_at": "2026-09-19T14:21:17Z",
+      "closed_at": "2026-09-19T14:21:17Z",
+      "merged_at": "2026-09-19T14:21:17Z",
+      "merge_commit_sha": "794045ee27106065e36a30d5bfabfce1c724e9f1",
+      "head": {
+        "ref": "feat/add-basic-risk-ui",
+        "sha": "0b089182ed1c6d825f4a6043fec39452f2ffbab9",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "b8e7413f06300801165312ed72a8390051af85d3",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 8,
+      "title": "docs: add resource recommendation and what-if UI design",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/8",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-19T14:50:28Z",
+      "updated_at": "2026-09-19T14:50:38Z",
+      "closed_at": "2026-09-19T14:50:37Z",
+      "merged_at": "2026-09-19T14:50:37Z",
+      "merge_commit_sha": "641e43f6fa41df5e9f32b5c520f3b9e70104beb7",
+      "head": {
+        "ref": "docs/add-resource-recommendation-ui-design",
+        "sha": "39140f68b5d1d0d9427e72b6d9b159444387eeaa",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "794045ee27106065e36a30d5bfabfce1c724e9f1",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 9,
+      "title": "feat: add resource recommendation and what-if UI",
+      "body": "[[chec](feat: add resource recommendation and what-if UI)](feat: add resource recommendation and what-if UI)",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/9",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CrissNguyenKhanh",
+        "html_url": "https://github.com/CrissNguyenKhanh"
+      },
+      "created_at": "2026-09-19T17:18:34Z",
+      "updated_at": "2026-09-20T09:58:19Z",
+      "closed_at": "2026-09-20T09:58:19Z",
+      "merged_at": "2026-09-20T09:58:19Z",
+      "merge_commit_sha": "19a4e31cade728151ea58b4e4bb848864c2db9d6",
+      "head": {
+        "ref": "feat/add-resource-recommendation-ui",
+        "sha": "9c2b2343345a80a4732cda0038da71d5db059030",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "641e43f6fa41df5e9f32b5c520f3b9e70104beb7",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 10,
+      "title": "Docs/add resource simulation UI",
+      "body": "docs: add simulation and decision UI design",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/10",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CrissNguyenKhanh",
+        "html_url": "https://github.com/CrissNguyenKhanh"
+      },
+      "created_at": "2026-09-27T02:03:37Z",
+      "updated_at": "2026-09-27T05:01:13Z",
+      "closed_at": "2026-09-27T05:01:13Z",
+      "merged_at": "2026-09-27T05:01:13Z",
+      "merge_commit_sha": "f3745d2c839af72203cd9ef3890dee11cc1bc859",
+      "head": {
+        "ref": "docs/add-resource-simulation-ui",
+        "sha": "9590983fb665e22b5d89b5e10d69ae264cff7d5d",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "19a4e31cade728151ea58b4e4bb848864c2db9d6",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 11,
+      "title": "docs: add RMS-AI MVP conceptual data contract",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/11",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-27T07:07:20Z",
+      "updated_at": "2026-09-27T07:07:40Z",
+      "closed_at": "2026-09-27T07:07:40Z",
+      "merged_at": "2026-09-27T07:07:40Z",
+      "merge_commit_sha": "f6b45e29da8e7d9250d43f91a197149b22a79ef3",
+      "head": {
+        "ref": "docs/add-mvp-data-contract",
+        "sha": "51246c67174d9bed07cefe76e5b471a72bac073d",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "f3745d2c839af72203cd9ef3890dee11cc1bc859",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 12,
+      "title": "docs: add RMS-AI system architecture and initial API contracts",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/12",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-09-27T08:02:02Z",
+      "updated_at": "2026-09-27T08:02:18Z",
+      "closed_at": "2026-09-27T08:02:18Z",
+      "merged_at": "2026-09-27T08:02:18Z",
+      "merge_commit_sha": "ac8e1778849b618985e4440771d32eb343998973",
+      "head": {
+        "ref": "docs/add-system-architecture-api-contracts",
+        "sha": "e3ab47b15f5d6a0e5b9aa5e8f60744b6e91426fe",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "f6b45e29da8e7d9250d43f91a197149b22a79ef3",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 13,
+      "title": "docs: add RMS-AI database design and allocation constraints",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/13",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-04T13:17:08Z",
+      "updated_at": "2026-10-04T13:24:42Z",
+      "closed_at": "2026-10-04T13:24:42Z",
+      "merged_at": "2026-10-04T13:24:42Z",
+      "merge_commit_sha": "6997c8f0fe3cd65af8da7c7e5e7dea65473e365c",
+      "head": {
+        "ref": "docs/add-database-design",
+        "sha": "7b9476bfc13416e1171c08ee2cfaeae48e8a5d11",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "ac8e1778849b618985e4440771d32eb343998973",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 14,
+      "title": "feat: add Project Sprint Task backend foundation",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/14",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-04T14:02:15Z",
+      "updated_at": "2026-10-04T14:02:42Z",
+      "closed_at": "2026-10-04T14:02:42Z",
+      "merged_at": "2026-10-04T14:02:42Z",
+      "merge_commit_sha": "e2ec90483c45168f876ec18508d3502b81d85931",
+      "head": {
+        "ref": "feat/add-project-sprint-task-foundation",
+        "sha": "711a1ccd147ca1267c21d501381186227ff2c381",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "6997c8f0fe3cd65af8da7c7e5e7dea65473e365c",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 15,
+      "title": "feat: add employee skill backend foundation",
+      "body": "## Tóm tắt\n\nHoàn thiện phần backend/data foundation của Khánh trong RMS-AI Milestone 4.\n\n### Employee\n\n- UUID technical identifier\n- `displayName`\n- create / list / detail API\n- trim và validation dữ liệu đầu vào\n\n### Skill\n\n- UUID technical identifier\n- `name`\n- create / list / detail API\n- không tự áp đặt unique/taxonomy chưa được xác nhận\n\n### EmployeeSkill\n\n- quan hệ Employee ↔ Skill\n- composite primary key:\n  - `employeeId`\n  - `skillId`\n- không generated ID\n- duplicate assignment trả `409 Conflict`\n- xử lý duplicate race từ MySQL `ER_DUP_ENTRY`\n- không có skill level/evidence/confidence\n\n### Migration\n\nMigration mới chỉ tạo:\n\n- `employees`\n- `skills`\n- `employee_skills`\n\nForeign key:\n\n- `employee_skills.employeeId -> employees.id`\n- `employee_skills.skillId -> skills.id`\n\nCả hai dùng `ON DELETE RESTRICT`.\n\nMigration Project/Sprint/Task cũ không bị sửa.\n\n### Database config\n\nSau thay đổi:\n\n- 6 entities\n- 2 migrations\n- explicit registration\n- `synchronize: false`\n- `migrationsRun: false`\n- không `autoLoadEntities`\n- không glob\n\n### API mới\n\n- `POST /employees`\n- `GET /employees`\n- `GET /employees/:employeeId`\n- `POST /skills`\n- `GET /skills`\n- `GET /skills/:skillId`\n- `POST /employees/:employeeId/skills`\n- `GET /employees/:employeeId/skills`\n\n### Validation\n\n- UUID không hợp lệ → `400`\n- body không hợp lệ → `400`\n- Employee/Skill không tồn tại → `404`\n- duplicate EmployeeSkill → `409`\n\n### Kiểm thử\n\n- `npm test` — PASS, 8 files / 35 tests\n- `npm run test:e2e` — PASS, 5 tests\n- `npm run build` — PASS\n- `npm run lint` — PASS\n- `git diff --cached --check` — PASS\n\nE2E hiện là HTTP/application integration với persistence boundary được mock,\nchưa phải MySQL runtime integration test.\n\n### Ngoài phạm vi\n\nKhông triển khai:\n\n- ProjectAllocation\n- ProjectSkillRequirement\n- Availability\n- Workload\n- Utilization\n- Bench\n- Resource Matching\n- Recommendation\n- Optimization\n- Simulation\n- Risk Prediction\n- PM Apply\n- Frontend",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/15",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-11T05:04:20Z",
+      "updated_at": "2026-10-11T05:05:09Z",
+      "closed_at": "2026-10-11T05:05:09Z",
+      "merged_at": "2026-10-11T05:05:09Z",
+      "merge_commit_sha": "e1b9e5b87f2938928f9ccfea683980d531202894",
+      "head": {
+        "ref": "feat/add-employee-skill-foundation",
+        "sha": "96f4e5543a17951fe8175d65918b861ea145eccb",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "e2ec90483c45168f876ec18508d3502b81d85931",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 16,
+      "title": "feat: redesign frontend product foundation",
+      "body": "## Tổng quan\n\nHoàn thiện M4.5 — Frontend Product Foundation cho RMS-AI.\n\n## Thay đổi chính\n\n- Thêm App Shell và global navigation.\n- Thêm Tổng quan vận hành.\n- Thêm workspace Dự án.\n- Thêm foundation cho workspace Nhân sự.\n- Redesign Trung tâm rủi ro và Chi tiết rủi ro.\n- Redesign Resource Recommendation thành ranked list.\n- Redesign What-if Simulation / Decision.\n- Đồng bộ visual language theo hướng calm, editorial, decision-support.\n- Giữ rõ mock/TBD/PROPOSED UI, không tạo business semantics mới.\n- Bổ sung responsive và accessibility cơ bản.\n- Thêm tài liệu thiết kế Tổng quan vận hành.\n\n## Validation\n\n- npm run lint — PASS\n- npm run build — PASS\n- Runtime review — PASS\n- git diff --check — PASS\n\n## Scope\n\nKhông thay đổi:\n- backend\n- ai-service\n- authentication / RBAC\n- API contract\n- database schema\n- AI formula / business rules",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/16",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-11T05:47:01Z",
+      "updated_at": "2026-10-11T05:47:15Z",
+      "closed_at": "2026-10-11T05:47:15Z",
+      "merged_at": "2026-10-11T05:47:15Z",
+      "merge_commit_sha": "f219dfd012d47de556da851af139c6fa6eabeb78",
+      "head": {
+        "ref": "feat/redesign-frontend-product-shell",
+        "sha": "63832333cfde50ec54c28bfb47e8374006e1121f",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "e1b9e5b87f2938928f9ccfea683980d531202894",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 17,
+      "title": "docs: add course chapter progress tracking",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/17",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-11T06:08:44Z",
+      "updated_at": "2026-10-11T06:08:54Z",
+      "closed_at": "2026-10-11T06:08:54Z",
+      "merged_at": "2026-10-11T06:08:54Z",
+      "merge_commit_sha": "78bf015a8c746eae0187e20da1f0acdd1134c17c",
+      "head": {
+        "ref": "docs/add-course-chapter-tracking",
+        "sha": "5f8afd5174ebbb9fb713cb5e7073cb4ba143fd31",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "f219dfd012d47de556da851af139c6fa6eabeb78",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 18,
+      "title": "docs: standardize project documentation in Vietnamese",
+      "body": "## Tổng quan\n\nChuẩn hóa tài liệu chính thức của RMS-AI sang tiếng Việt để thống nhất ngôn ngữ\ntrong toàn bộ repository.\n\n## Phạm vi\n\n- Việt hóa README gốc, Frontend và Backend.\n- Việt hóa tài liệu Chapter 1, 3 và 4.\n- Việt hóa README theo dõi Chapter 3–9.\n- Việt hóa MVP Data Contract và các tài liệu thiết kế liên quan.\n- Chuẩn hóa thuật ngữ và trạng thái tài liệu.\n\n## Giữ nguyên\n\n- Requirement semantics.\n- API/DB/AI contract.\n- Identifier, route, JSON field và code symbol.\n- Git history và technical command.\n- Source code.\n\n## Validation\n\n- git diff --check — PASS\n- git diff --cached --check — PASS\n- Relative-link audit — PASS\n- English residue audit — PASS",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/18",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-11T15:15:50Z",
+      "updated_at": "2026-10-11T15:16:42Z",
+      "closed_at": "2026-10-11T15:16:42Z",
+      "merged_at": "2026-10-11T15:16:42Z",
+      "merge_commit_sha": "d9ef1561d0f772aa5b17846873414613225d1464",
+      "head": {
+        "ref": "docs/vietnamize-project-documentation",
+        "sha": "755983106ca7b3880c234e8e51d1ed549c92ab64",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "78bf015a8c746eae0187e20da1f0acdd1134c17c",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 19,
+      "title": "docs: define three-role product requirements",
+      "body": "## Tổng quan\n\nMở rộng requirement RMS-AI từ PM-only thành mô hình 3 role:\n\n- PM — người dùng chính và người ra quyết định.\n- HR — quản lý dữ liệu nguồn lực trong phạm vi RMS-AI.\n- DEV — xem ngữ cảnh công việc và kỹ năng của bản thân.\n\n## Thay đổi chính\n\n- Cập nhật PRD cho actor model DEV / PM / HR.\n- Giữ nguyên core AI decision flow:\n  Risk → Recommendation → Simulation → PM Decision.\n- Giữ US-01 → US-04.\n- Thêm US-05 cho HR.\n- Thêm US-06 cho DEV.\n- Thêm US-07 cho role-aware workspace.\n- Bổ sung Acceptance Criteria tương ứng.\n- Làm rõ cross-role data flow và scope boundary.\n\n## Guardrails\n\n- AI hỗ trợ, PM quyết định.\n- Simulation không thay đổi phân bổ thật.\n- Decision không đồng nghĩa Successful Application.\n- Không mở rộng RMS-AI thành HRIS/ERP.\n- Không chốt Auth/RBAC implementation.\n- Không chốt availability/workload/bench/allocation semantics.\n\n## Validation\n\n- git diff --check — PASS\n- git diff --cached --check — PASS\n- Requirement consistency audit — PASS",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/19",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-17T15:07:57Z",
+      "updated_at": "2026-10-17T15:08:36Z",
+      "closed_at": "2026-10-17T15:08:35Z",
+      "merged_at": "2026-10-17T15:08:35Z",
+      "merge_commit_sha": "41db43e31f66cd32bf451d80eae7c74d8ef3d773",
+      "head": {
+        "ref": "docs/define-three-role-product-requirements",
+        "sha": "057270dbfaca91a53163de61bdc398d1abb232e5",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "d9ef1561d0f772aa5b17846873414613225d1464",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 20,
+      "title": "feat: add three-role workspace prototype",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/20",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-10-18T16:47:15Z",
+      "updated_at": "2026-10-18T16:47:30Z",
+      "closed_at": "2026-10-18T16:47:30Z",
+      "merged_at": "2026-10-18T16:47:30Z",
+      "merge_commit_sha": "1fa4d4768622d9c0a6c9b1d316ac554367fb429d",
+      "head": {
+        "ref": "feat/add-three-role-workspaces",
+        "sha": "5effe2c1638a41ebc6f4f7b1f5e0a8b937884d73",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "41db43e31f66cd32bf451d80eae7c74d8ef3d773",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 21,
+      "title": "Cập nhật giao diện và đề xuất nhân sự theo kỹ năng, giờ trống",
+      "body": "Cập nhật giao diện PM, HR và DEV. PM có thể tìm nhân sự theo kỹ năng, tuần và số giờ cần hỗ trợ từ màn chi tiết dự án. Mỗi ứng viên là một phương án riêng. Hệ thống chỉ đọc giờ trống khi lập đề xuất.\n\nKiểm thử do tác giả chạy trên milestone gồm 55 unit test và 11 e2e backend, 10 test frontend, build và lint hai phía. Smoke test trên MySQL cho kết quả An Mây đáp ứng 8/8 giờ và Bình Sương 4/8 giờ.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/21",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-11-19T08:10:30Z",
+      "updated_at": "2026-11-19T08:10:48Z",
+      "closed_at": "2026-11-19T08:10:48Z",
+      "merged_at": "2026-11-19T08:10:48Z",
+      "merge_commit_sha": "616f4173934e93d468a8b6a9d984d7e1a14a9c1a",
+      "head": {
+        "ref": "feat/pm-resource-recommendations",
+        "sha": "83e13b019bef169628f709c96aa962ca87ccf08b",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "ff1ab1f4e1b4650e5487635e39ce66f8b38f03b2",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 22,
+      "title": "chore: finalize Spec Kit adoption for RMS-AI",
+      "body": "## Phạm vi\n\n- Tích hợp GitHub Spec Kit 1.4.4 cho Codex, phê chuẩn Constitution 1.0.0 và ghi nhận Hybrid SDD.\n- Giữ LF cho scaffold do manifest quản lý. Cập nhật README, tiến độ học phần và quyết định What-if ở phạm vi PROPOSED DEMO.\n- Diff gồm 37 file cấu hình và tài liệu đã được duyệt.\n\n## Kiểm tra\n\n- Staged diff và `git diff --cached --check` đạt. Checkout cách ly giữ 22/22 SHA-256, `specify integration status` trả `ok`.\n- AI service trong `.venv` đạt `pip check`, 9/9 unit test và 5/5 smoke HTTP. Kiểm tra kết nối và schema MariaDB dev chỉ đọc đạt.\n- Mốc này kết thúc ở hồ sơ tích hợp. What-if chưa triển khai.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/22",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-11-24T17:14:17Z",
+      "updated_at": "2026-11-24T17:15:23Z",
+      "closed_at": "2026-11-24T17:15:23Z",
+      "merged_at": "2026-11-24T17:15:23Z",
+      "merge_commit_sha": "e45d4c6c5532dc578787f40127be21f0351de512",
+      "head": {
+        "ref": "chore/adopt-spec-kit",
+        "sha": "6b1add100059e2fd7f73608a91592d61638f5648",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "616f4173934e93d468a8b6a9d984d7e1a14a9c1a",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 23,
+      "title": "feat: add read-only What-if resource allocation simulation",
+      "body": "## Phạm vi\n- What-if 001 từ đề xuất nhân sự của dự án đến kết quả mô phỏng chỉ đọc.\n- Giữ phạm vi 33 file đã duyệt ở Gate 3, gồm 8 artifact Spec Kit.\n\n## Bằng chứng\n- Gate 3 đã phê duyệt. Regression trước đó: Backend unit 83/83, HTTP E2E 16/16, Frontend 27/27, build và lint đều đạt.\n- Smoke sau bản sửa timeout chạy trên Chrome, NestJS và MariaDB dev. Timeout khoảng 10 giây giữ đầu vào, retry thành công, phản hồi muộn không ghi đè kết quả mới. SHA-256 các hàng nguồn trước/sau trùng nhau. Bằng chứng được ghi trong Chapter 8.\n- Staged diff, whitespace và phạm vi đã kiểm tra.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/23",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-11-24T18:10:16Z",
+      "updated_at": "2026-11-24T18:11:12Z",
+      "closed_at": "2026-11-24T18:11:12Z",
+      "merged_at": "2026-11-24T18:11:11Z",
+      "merge_commit_sha": "75404caf5de104dd0e1fb15e232e9bd4f2101776",
+      "head": {
+        "ref": "codex/001-what-if-simulation",
+        "sha": "c6440b0dcad90291c42653690762f1d15ce5b209",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "e45d4c6c5532dc578787f40127be21f0351de512",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 24,
+      "title": "Milestone 002 — Authentication & RBAC",
+      "body": "## Milestone 002 — Authentication & RBAC\n\nGate 3 đã được người phụ trách phê duyệt. Hoàn thành **34/34 tác vụ**, với 94 tệp đã review và đủ 8 artifact Spec Kit.\n\n- Tích hợp Login/Logout, phiên opaque có thu hồi, scrypt, giới hạn lượt đăng nhập và kiểm tra Origin.\n- Backend thực thi role PM/HR/DEV và quyền Project qua Sprint/Task. What-if vẫn chỉ đọc và kiểm quyền Project trước khi kiểm proof.\n- Thêm xác thực dịch vụ FastAPI và giữ model Risk hiện có.\n\n## Kiểm chứng\n\n- **167/167 test tự động đạt**. Backend unit 96/96, HTTP E2E với test double 27/27, Frontend 34/34, FastAPI 10/10. Bảo toàn **126 ca hồi quy baseline**. Build và lint hai phía đạt.\n- **25/25 endpoint NestJS**, **73 lượt HTTP runtime**. Chrome kiểm PM, HR và DEV trên MariaDB clone.\n- Migration cộng thêm trên `rms_ai_auth002_clone` và `rms_ai_auth002_recovery`. Snapshot sáu bảng nghiệp vụ khớp trước/sau, kể cả sau khi chạy lại DDL bị gián đoạn. Database dev gốc chưa chạy migration.\n- Thuộc tính cookie HTTPS được kiểm qua HTTP E2E. Runtime Chrome dùng loopback. Hạn mức đăng nhập trong bộ nhớ áp dụng cho MVP chạy **một Backend process**.\n\n[Bằng chứng Gate 3](https://github.com/CongHien05/rms-ai/blob/531d25928adee35df0917d1773e39aaa65a1acad/chapter-08-ai-software-testing/README.md#kiểm-chứng-authentication--rbac-002-2026-11-26) · [Danh sách 94 tệp](https://github.com/CongHien05/rms-ai/blob/531d25928adee35df0917d1773e39aaa65a1acad/chapter-09-ai-technical-documentation/README.md#danh-sách-dự-kiến-commit)",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/24",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-11-25T18:25:57Z",
+      "updated_at": "2026-11-25T18:26:53Z",
+      "closed_at": "2026-11-25T18:26:53Z",
+      "merged_at": "2026-11-25T18:26:52Z",
+      "merge_commit_sha": "cd9d810838dee350d862a0d2c324f30dedeabef1",
+      "head": {
+        "ref": "codex/002-auth-rbac",
+        "sha": "531d25928adee35df0917d1773e39aaa65a1acad",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "75404caf5de104dd0e1fb15e232e9bd4f2101776",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 25,
+      "title": "feat(decisions): implement persistent PM decision workflow",
+      "body": "## Phạm vi\n\n- Milestone 003, Gate 3 đã được duyệt. Baseline `cd9d810838dee350d862a0d2c324f30dedeabef1`. Phạm vi 52 file, gồm 8 artifact Spec Kit.\n- PM có thể ACCEPT hoặc REJECT lượt What-if đủ điều kiện. Backend xác minh bằng chứng có chữ ký, kiểm danh tính, quyền Project, availability và Skill trước khi ghi mới. Lịch sử giữ PM quyết định ban đầu và hiển thị cho PM hiện phụ trách.\n- ACCEPT và REJECT chỉ ghi quyết định. Cả hai giữ nguyên dữ liệu nguồn lực và phân bổ thật.\n\n## Minh chứng Gate 3\n\n- 20/20 task, 188/188 automated tests đạt, bảo toàn 167 ca hồi quy baseline. Backend và Frontend đạt build và lint.\n- 16/16 AT và 4/4 SC đạt. Đã chạy 53 lượt HTTP runtime trên NestJS và MariaDB, cùng luồng Chrome qua Vite.\n- Migration cộng thêm và chạy lại sau gián đoạn DDL bảo toàn 8/8 bảng trên MariaDB clone. Database dev gốc chưa migration.\n- Cùng lựa chọn đồng thời trả 201/200, lựa chọn đối nghịch trả 201/409, mỗi lượt lưu một bản ghi. Đã kiểm rollback, restart và retry idempotent sau khi mất phản hồi và availability thay đổi.\n- Kiểm tra diff và whitespace đạt. Kịch bản tạo lỗi chỉ dùng trong bộ thử nghiệm trên clone.\n\n[Minh chứng kiểm thử](chapter-08-ai-software-testing/README.md#kiểm-chứng-pm-decision-workflow-003-2026-11-26) · [Bàn giao Gate 3](chapter-09-ai-technical-documentation/README.md#bàn-giao-gate-3-pm-decision-workflow-003-2026-11-26)",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/25",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-11-26T15:40:32Z",
+      "updated_at": "2026-11-26T15:41:11Z",
+      "closed_at": "2026-11-26T15:41:11Z",
+      "merged_at": "2026-11-26T15:41:11Z",
+      "merge_commit_sha": "b5c5dde5c4f5f3996467bed23409c96fd9799f9d",
+      "head": {
+        "ref": "codex/003-pm-decision-workflow",
+        "sha": "86318b5526822fddf0a0e6ed723758ddb16b87a1",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "cd9d810838dee350d862a0d2c324f30dedeabef1",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 26,
+      "title": "feat(allocations): apply accepted PM decisions atomically",
+      "body": "## Phạm vi\n\nÁp dụng quyết định ACCEPT của PM vào ProjectAllocation bằng transaction. Phạm vi Gate 3 gồm 69 file, đủ 8 artifact Spec Kit và hoàn thành 24/24 task. AI Risk Prediction Enhancement 004 và Resource Optimization 005 vẫn ngoài phạm vi.\n\n## Minh chứng Gate 3\n\n- 201/201 automated tests đạt, gồm baseline hồi quy 188 test. Đạt 15/15 AT và 4/4 SC.\n- 70 lượt kiểm HTTP runtime trên 30 endpoint NestJS. Đồng thời giữa hai Project trả 201/409. Đồng thời cùng decisionId trả 201/200 và cùng một allocation ID.\n- HR, Recommendation, What-if, PM Decision và Apply dùng phép tính giờ trống còn lại nhất quán, giữ số thập phân và phân biệt dữ liệu thiếu, zero và âm.\n- Evidence v2 được ký cho Apply. Dữ liệu legacy vẫn tương thích với luồng đọc và không đủ điều kiện Apply.\n- Đã xác minh allocation/APPLIED nguyên tử, rollback, mất phản hồi sau commit, kết quả commit chưa xác nhận, reconciliation và retry sau restart.\n- Migration và kiểm chứng recovery trên MariaDB clone bảo toàn 9/9 bảng baseline. Database dev gốc chưa chạy migration.\n- Chrome runtime đạt ở 1280px và 390px.\n\n[Xem minh chứng kiểm thử](chapter-08-ai-software-testing/README.md#kiểm-chứng-apply-allocation-006-2026-11-27) · [Xem bàn giao Gate 3](chapter-09-ai-technical-documentation/README.md#bàn-giao-gate-3-apply-allocation-006-2026-11-27)",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/26",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-11-27T03:49:53Z",
+      "updated_at": "2026-11-27T03:50:38Z",
+      "closed_at": "2026-11-27T03:50:38Z",
+      "merged_at": "2026-11-27T03:50:38Z",
+      "merge_commit_sha": "9d78646968606f67d404c7c95e5a2ee7e4a95a1a",
+      "head": {
+        "ref": "codex/006-apply-allocation",
+        "sha": "902b70fb511dae6813f4443b3e099c0ebe87d2f2",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "b5c5dde5c4f5f3996467bed23409c96fd9799f9d",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 27,
+      "title": "feat(optimization): add exact resource allocation for PM projects",
+      "body": "## Thay đổi\n\n- Thêm API chỉ đọc và giao diện tối ưu nhiều Skill trong một tuần cho PM phụ trách Project.\n- Dùng Dinic và BigInt, xác minh min-cut và phân xử đồng hạng giữ nguyên tổng luồng.\n- Giữ D1–D4 và contract 001/003/006. Mỗi gợi ý đi qua What-if, ACCEPT và Apply riêng. Bản nháp giữ khóa khi GET chỉ thấy `NOT_APPLIED` và chỉ giảm giờ một lần theo allocation ID đã xác nhận.\n\n## Kiểm thử và runtime\n\n- **286/286 test**: 179 Backend unit, 50 HTTP E2E, 47 Frontend và 10 AI. Build, lint và diff check đạt. Mã nguồn, test và manifest của commit khớp bằng chứng Final Review.\n- **100 lượt HTTP** trên MariaDB clone. Kiểm tra Chrome 1280/390 px từ chia giờ đến Apply, GET đối chiếu và tính lại. Giữ 31 route, 12 bảng và không có migration.\n- B01–B03 và 64 ca seed khớp oracle. B02 đạt 10 giờ so với 8 giờ của mỗi baseline, tăng 25% trên riêng fixture đó.\n- Tại 500 Employee, 30 Skill và 15.000 cạnh, solver p95 101,91 ms và API p95 160,74 ms. Kiểm worker dừng thật với hạn 2 giây.\n\n## Giới hạn\n\n- Benchmark chạy trong môi trường kiểm thử. Báo cáo giữ hai lượt solver đo chồng tải vượt ngưỡng (563,96 và 510,84 ms). Chưa benchmark production.\n- Maximum Flow tối ưu tổng giờ đáp ứng. Mốc AI Risk Prediction 004 vẫn chờ duyệt dataset.\n- Giờ exact không round-trip qua 001 vẫn giữ trong 005 và chặn chuyển What-if có giải thích.\n\n[Minh chứng kiểm thử](https://github.com/CongHien05/rms-ai/blob/b2281a5b49cd9e248673911caebc67b95ece5986/chapter-08-ai-software-testing/README.md#kiểm-chứng-resource-allocation-optimization-005-2026-12-03) · [Kết quả benchmark](https://github.com/CongHien05/rms-ai/blob/b2281a5b49cd9e248673911caebc67b95ece5986/specs/005-resource-allocation-optimization/benchmark-results.md)",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/27",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CrissNguyenKhanh",
+        "html_url": "https://github.com/CrissNguyenKhanh"
+      },
+      "created_at": "2026-12-03T16:09:51Z",
+      "updated_at": "2026-12-03T16:10:45Z",
+      "closed_at": "2026-12-03T16:10:45Z",
+      "merged_at": "2026-12-03T16:10:45Z",
+      "merge_commit_sha": "7ddfb09abe7f0f242255a61a6ef12a3647bf2e18",
+      "head": {
+        "ref": "codex/005-resource-allocation-optimization",
+        "sha": "b2281a5b49cd9e248673911caebc67b95ece5986",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "9d78646968606f67d404c7c95e5a2ee7e4a95a1a",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 28,
+      "title": "Milestone 004 — AI Risk Prediction Enhancement",
+      "body": "## Phạm vi\n\n- Hiển thị ước lượng có ít nhất một Task đang mở tại ngày D, đến hạn trong D+1…D+7, chưa hoàn thành vào cuối ngày đến hạn. Runtime lấy snapshot lúc PM đánh giá và tính ngày theo giờ Việt Nam.\n- Giữ `synthetic-logreg-v1` ở phạm vi **PROPOSED DEMO**. Mô hình Logistic Regression được huấn luyện bằng dữ liệu tổng hợp. Hiệu năng và calibration trên dữ liệu thật chưa được xác minh.\n- Thêm explanation tùy chọn khi `scored`. Mỗi đóng góp có dấu bằng hệ số nhân giá trị feature của cùng lượt inference. Intercept và tổng đóng góp tái tạo logit, sigmoid tái tạo xác suất. UI hiển thị yếu tố làm tăng hoặc giảm điểm mô hình, bỏ đóng góp bằng 0 và tránh diễn giải quan hệ nhân quả.\n- Giữ tương thích API cũ/mới. NestJS và Frontend xác thực response. Core sai đi qua luồng lỗi và retry. Explanation thiếu hoặc sai vẫn giữ điểm hợp lệ.\n\n## Kiểm thử và nghiệm thu\n\n- **311/311 test** gồm 191 Backend unit, 52 Backend HTTP E2E, 53 Frontend và 15 AI Service. Build, lint và diff check đạt. Kiểm số học XAI khớp **1.734/1.734** snapshot.\n- Chrome E2E với Vite, NestJS, MariaDB và FastAPI thật kiểm scored, các trạng thái không chấm điểm, ba cấu hình cũ/mới, chuyển Project, lỗi dịch vụ, retry và recovery. Invalid JSON và timeout dùng upstream HTTP double.\n- RBAC xác nhận quyền PM chủ Project và từ chối PM ngoài Project, HR, DEV. Số dòng và SHA-256 khớp trước/sau trên cả bốn bảng nghiệp vụ trong khoảng đo Risk.\n- SHA-256 của `model.json`, `input-schema.json` và `metrics.json` giữ nguyên. Phạm vi đạt 13/13 tác vụ.\n\n## Post-MVP\n\n- AC-US-01-01 về dự báo bàn giao Project vẫn mở.\n- Real-data training và đánh giá calibration trên dữ liệu thật thuộc Post-MVP.\n\n[Bằng chứng Final Review](https://github.com/CongHien05/rms-ai/blob/8595bb2499f87e926201b07345e4fee581545e6d/chapter-08-ai-software-testing/README.md#final-review-ai-risk-prediction-enhancement-004-2026-12-04) · [Ma trận nghiệm thu](https://github.com/CongHien05/rms-ai/blob/8595bb2499f87e926201b07345e4fee581545e6d/specs/004-ai-risk-prediction-enhancement/plan.md#ma-trận-fr-acceptance-criteria-và-kiểm-thử)",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/28",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-04T15:25:02Z",
+      "updated_at": "2026-12-04T15:26:04Z",
+      "closed_at": "2026-12-04T15:26:04Z",
+      "merged_at": "2026-12-04T15:26:03Z",
+      "merge_commit_sha": "f259bc7727908c6ef2c9a0684f41c6a56cbe5848",
+      "head": {
+        "ref": "codex/004-ai-risk-prediction-enhancement",
+        "sha": "8595bb2499f87e926201b07345e4fee581545e6d",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "7ddfb09abe7f0f242255a61a6ef12a3647bf2e18",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 29,
+      "title": "Milestone 007 — MVP Finalization",
+      "body": "## Phạm vi\n\n- PM mặc định mở danh sách Project thật. Prototype có lối vào riêng và không ghi dữ liệu nghiệp vụ.\n- Thêm CLI fixture cho schema demo cô lập, kiểm rollback và chạy lại. Deadline và tuần Availability được tính theo ngày diễn tập ở Việt Nam.\n- Gom nhóm thao tác lịch sử, đồng bộ README và Chapter 3–9, thêm kiến trúc, ERD, sequence, runbook Windows và kịch bản bảo vệ.\n\n## Nghiệm thu và demo\n\n- 14/14 tác vụ, 4/4 P0, 2/2 P1. P2 deferred. **317/317 test**, build/lint đạt, ba SHA-256 artifact giữ nguyên.\n- Browser E2E dùng Chrome, Vite, NestJS, MariaDB và FastAPI thật. Cùng Project đi qua Risk/XAI, Recommendation/Optimization, What-if, quyết định, Apply và reload. Kiểm RBAC, Apply replay, quỹ giờ HR và workspace DEV.\n\n## Giới hạn\n\n- AC-US-01-01 **OPEN**, AC-US-05-02 **PARTIAL**, AC-US-06-02 **NOT IMPLEMENTED**.\n- Real-data training và calibration thuộc Post-MVP. Repo chưa có rubric chính thức để xác minh toàn bộ tiêu chí học phần.\n\n[Bằng chứng Gate 3](https://github.com/CongHien05/rms-ai/blob/7ebcdd4c5e71ca8a11f65f64e8ea09d1ee449df9/chapter-08-ai-software-testing/README.md#milestone-007--kiểm-chứng-gate-3) · [Kịch bản bảo vệ](https://github.com/CongHien05/rms-ai/blob/7ebcdd4c5e71ca8a11f65f64e8ea09d1ee449df9/specs/007-mvp-finalization/demo-rehearsal.md)",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/29",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-04T16:24:17Z",
+      "updated_at": "2026-12-04T16:25:05Z",
+      "closed_at": "2026-12-04T16:25:05Z",
+      "merged_at": "2026-12-04T16:25:05Z",
+      "merge_commit_sha": "e2400b8e11c1ad4c5e84d6ca2917a080b04ee2c4",
+      "head": {
+        "ref": "codex/007-mvp-finalization",
+        "sha": "7ebcdd4c5e71ca8a11f65f64e8ea09d1ee449df9",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "f259bc7727908c6ef2c9a0684f41c6a56cbe5848",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 30,
+      "title": "Milestone 008 — RMS-AI Workspace V4",
+      "body": "## Phạm vi\n\n- Phát hành giao diện V4 đã được Technical Lead duyệt cho PM, HR và DEV.\n- Cập nhật hồ sơ 008 và CLI seed showcase local kèm test.\n\n## Final Review\n\n- Commit `459213d39aa91d769623c9c960fd52326e5b9de3`, cây Git `7a5978d0f60bec8b7212cefa056fe59def74494e`.\n- 326/326 ca đạt trên snapshot release. Frontend 61, Backend unit 198, Backend HTTP E2E 52, AI 15.\n- Frontend và Backend build/lint đạt. Ba SHA-256 AI khớp tham chiếu 004.\n- Chrome 158 chạy lại luồng PM, HR và DEV trên MariaDB 10.4.32 showcase riêng với Vite, NestJS và FastAPI. Kiểm What-if, ACCEPT/REJECT, Apply, replay, reload, lịch sử và quỹ 16/2/14 giờ. Kiểm 45 ảnh tại 1920, 1366 và 390 px.\n- Kiểm phạm vi 49 tệp, liên kết tài liệu và whitespace. Hồ sơ Audit 009 được giữ tại local để bàn giao riêng.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/30",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CrissNguyenKhanh",
+        "html_url": "https://github.com/CrissNguyenKhanh"
+      },
+      "created_at": "2026-12-05T05:47:40Z",
+      "updated_at": "2026-12-05T05:48:01Z",
+      "closed_at": "2026-12-05T05:48:01Z",
+      "merged_at": "2026-12-05T05:48:01Z",
+      "merge_commit_sha": "61173abff4779f022e507abf5618d7e72c03fb5c",
+      "head": {
+        "ref": "codex/008-professional-ui-ux",
+        "sha": "459213d39aa91d769623c9c960fd52326e5b9de3",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "e2400b8e11c1ad4c5e84d6ca2917a080b04ee2c4",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 31,
+      "title": "Milestone 009 — HR & DEV Workspace Completion",
+      "body": "## Phạm vi P0\n\n- HR tạo Employee/Skill, gắn Skill và cập nhật Availability tuần hiện tại. Recommendation và Optimization đọc dữ liệu mới sau commit.\n- DEV đọc quỹ giờ và Allocation đã Apply của mình. Principal cung cấp Employee identity. Chỉ chiếu tên Project/Skill của dòng phân bổ thuộc chính DEV. Quyền Project/Sprint/Task và quyết định PM giữ nguyên.\n- 14/14 tác vụ và 13/13 ca nghiệm thu P0. Giao diện giữ Design System V4.\n\n## Transaction và tính nhất quán\n\n- HR PATCH và Apply khóa cùng hàng Employee. Sau khi lấy khóa, HR kiểm lại tuần, giá trị kỳ vọng và tổng Allocation bằng decimal exact. Kiểm 0 khác chưa khai báo, legacy 0,301 giờ, cả hai thứ tự tranh khóa, rollback, lock timeout và request chờ khóa qua mốc đổi tuần.\n- Slot tương lai legacy được giữ. Rollover giữ Allocation lịch sử. Khi khai báo lịch sử hết hiệu lực, declared/remaining trả null.\n- Giữ semantics 001/003/005/006. Quyết định stale bị chặn khi dùng để Apply. Replay Apply đã thành công trả cùng ID. REJECT, ACCEPT chưa Apply và Apply thất bại không xuất hiện như Allocation của DEV.\n\n## Final Review\n\n- Baseline `61173abff4779f022e507abf5618d7e72c03fb5c`, commit ứng viên `4f5dd706f2155f7fabe0f13c54a86b0b539fb57f`, tree `f7f39e49692791737e57271ec5f19addb3b7d9ea`.\n- 343/343 test đạt, giữ 326 ca baseline. Build/lint Frontend và Backend đạt. Ba SHA-256 Windows khớp 004 và blob AI trùng baseline.\n- Chạy lại MariaDB 10.4.32 và Chrome 158 với hai showcase riêng. Luồng HR → PM Risk, Recommendation/Optimization, What-if, ACCEPT và Apply → DEV, kiểm sau reload: 11 giờ khai báo, 2 giờ phân bổ, 9 giờ còn lại. DEV thứ hai không thấy phân bổ của người khác. Lưu 10 ảnh 1366×768 và 390×844.\n- Kiểm whitespace, 143 liên kết/anchor và 48 tệp thuộc phạm vi. Cấu hình máy, credentials, dump, cache và ảnh chạy thử giữ ngoài Git.\n\n## Giới hạn\n\nAC-US-05-02 đạt trong phạm vi 009. AC-US-06-02 vẫn OPEN cho 010 và AC-US-06-04 chưa triển khai. Rename/unlink deferred. Availability ghi một slot tuần hiện tại. Huấn luyện và hiệu chỉnh AI trên dữ liệu thật thuộc Post-MVP.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/31",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CrissNguyenKhanh",
+        "html_url": "https://github.com/CrissNguyenKhanh"
+      },
+      "created_at": "2026-12-05T06:38:14Z",
+      "updated_at": "2026-12-05T06:38:40Z",
+      "closed_at": "2026-12-05T06:38:39Z",
+      "merged_at": "2026-12-05T06:38:39Z",
+      "merge_commit_sha": "3383bc3bb0f1a018d7b9e2ed909d51559b442565",
+      "head": {
+        "ref": "codex/009-hr-dev-workspace",
+        "sha": "4f5dd706f2155f7fabe0f13c54a86b0b539fb57f",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "61173abff4779f022e507abf5618d7e72c03fb5c",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 32,
+      "title": "Milestone 010 — Task Assignment & Closed-loop Workflow",
+      "body": "## Phạm vi và yêu cầu\n\n- PM chủ Project giao, đổi hoặc bỏ một assignee trên Task chưa DONE. Employee nhận mới có tài khoản DEV hoạt động và Allocation đã Apply của đúng Project trong tuần Việt Nam hiện tại.\n- DEV xem Task của mình và cập nhật status theo ma trận. AC-US-06-02 và AC-US-06-04 đạt trong phạm vi 010. AC-US-05-02 đạt trong phạm vi 009.\n\n## Migration, concurrency và RBAC\n\n- Clone MariaDB 10.4.32 nâng từ 8 lên 9 migration. Giữ 18 Task legacy chưa phân công và Allocation lịch sử. Kiểm FK/index, snapshot restore, down/up, recovery và fixture 007, showcase 008/009. Schema down có thể xóa Assignment/revision mới. Khôi phục production cần backup/restore đã kiểm chứng.\n- Mọi đường ghi Task xác minh scope dưới khóa và yêu cầu expectedRevision. Kiểm cả hai thứ tự PM edit/reassign/unassign và DEV update, stale 409, mất phân công 404, no-op, rollback, timeout và chuyển tuần. Apply và Availability giữ dữ liệu và quy trình hiện hành.\n- PM PATCH, Frontend và caller/test đã đồng bộ revision. Các assertion ownership, Task/Sprint, status, deadline, giờ và omit/null của 343 test baseline được giữ.\n\n## Kiểm chứng\n\n- 18/18 task P0, 11/11 FR, 11/11 AC và 16/16 AT. 347/347 automated tests, build/lint Frontend/Backend, ba checksum AI và kiểm diff/link đạt.\n- Manifest đã khớp 276 tệp nguồn/kiểm thử và 10 tệp bằng chứng. Kết quả Gate 3 trên MariaDB và Chrome/FastAPI áp dụng cho mã ứng viên. Báo cáo chi tiết tại Chapter 8.\n- Chrome ba vai trò xác minh Recommendation/Optimization, What-if, ACCEPT, Apply, Assignment, DEV chuyển DONE và PM refresh. Sprint 0/2 → 1/2. Hai snapshot trên cùng Project cho kết quả scored 56,96% và 17,01% với fixture synthetic. Giữ nhãn kết quả cũ và không ghi Allocation/Availability từ Task.\n\n## Bàn giao\n\nProject delivery prediction còn OPEN. Availability nhiều tuần chưa hỗ trợ. HR rename/unlink deferred. Huấn luyện và hiệu chỉnh AI bằng dữ liệu thật thuộc Post-MVP. Feature & UI Freeze có hiệu lực sau merge đã xác minh. Hồ sơ local gồm JSON, manifest và tám ảnh, giữ ngoài Git.\r\n",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/32",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-05T07:49:25Z",
+      "updated_at": "2026-12-05T07:49:58Z",
+      "closed_at": "2026-12-05T07:49:58Z",
+      "merged_at": "2026-12-05T07:49:58Z",
+      "merge_commit_sha": "f1028ec6b613240cf6fd286263b3a528703a6637",
+      "head": {
+        "ref": "codex/010-task-assignment-closed-loop",
+        "sha": "aef60dfa2dd21d45b1c2ff0803227b9b3238834b",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "3383bc3bb0f1a018d7b9e2ed909d51559b442565",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 33,
+      "title": "RMS-AI final documentation release",
+      "body": "## Phạm vi\n\nĐồng bộ README, COURSE_PROGRESS, truy vết yêu cầu 010 và hướng dẫn khởi động, diễn tập, bàn giao. Giữ nội dung lịch sử 007 và các giới hạn Post-MVP. Feature & UI Freeze tiếp tục có hiệu lực.\n\n## Kiểm chứng\n\n- 11 tệp Markdown, 201 liên kết nội bộ và git diff --check đạt.\n- Cây mã ứng dụng, schema và ba artifact AI khớp release 010. Tái sử dụng bằng chứng 347/347 tests.\n- Tài khoản, mật khẩu, dump, cấu hình và evidence local nằm ngoài PR.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/33",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-05T19:43:24Z",
+      "updated_at": "2026-12-05T19:43:29Z",
+      "closed_at": "2026-12-05T19:43:29Z",
+      "merged_at": "2026-12-05T19:43:29Z",
+      "merge_commit_sha": "1f532f361fc3505e9c2df6d3502634da7317bb9b",
+      "head": {
+        "ref": "codex/final-product-documentation",
+        "sha": "6b866c4a4e02268b569e005581f3b789e607074c",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "f1028ec6b613240cf6fd286263b3a528703a6637",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 34,
+      "title": "Milestone 011 — AI Risk Intelligence & Portfolio Dashboard",
+      "body": "## Yêu cầu và phạm vi P0\n\n- 16/16 task, 13/13 FR/AC và 20/20 AT. Lưu và xem lại assessment, detail/XAI, comparison, trend và Portfolio Dashboard V4.\n- Portfolio chỉ tổng hợp Project của PM đang đăng nhập, gồm Sprint/Task, tiến độ DONE và latest assessment. Đường đọc chỉ dùng dữ liệu đã lưu. Prototype giữ lối vào riêng.\n\n## Migration, persistence và concurrency\n\n- `AddRiskAssessments1791280000000` nâng schema 010 từ 9 lên 10 migration. Áp dụng trước Backend 011. Đã kiểm backup/restore, down/up, khóa ngoại, chỉ mục, unique và digest dữ liệu legacy trên clone.\n- Lưu immutable assessment, canonical bytes/SHA-256, provenance và timestamp. Inference thực thi ngoài transaction ghi. Chỉ trả thành công sau commit. `down` xóa lịch sử 011, ưu tiên giữ schema additive khi rollback ứng dụng.\n- Unique Project–Actor–Request giới hạn một bản ghi đã commit. Đã kiểm duplicate, replay, lỗi ghi và mất xác nhận commit. Latest theo capture timestamp và ID.\n\n## Freshness và RBAC\n\n- Freshness theo snapshot, ngày Việt Nam và model/schema tại thời điểm đọc. PM owner mới đọc được history/detail/comparison. Giữ tương thích caller 010 và cách ly PM/HR/DEV.\n- So sánh định lượng chỉ khi tương thích. Unscored giữ xác suất trống và ngắt trend. XAI diễn giải điểm mô hình, chưa xác lập quan hệ nhân quả.\n\n## Kiểm chứng và giới hạn\n\n- Gate 3 đạt **357/357** và giữ đủ 347 ca baseline. Final Review xác minh manifest, build/lint hai app, SHA-256 cả ba AI artifact và nội dung đã stage.\n- MariaDB/Chrome/FastAPI thật, cả hai chiều tương thích 010/011. Final Review chạy thêm DEV đổi trạng thái khi inference chờ, phản hồi lịch sử đến muộn khi đổi Project và đảo chiều comparison. Migration chỉ chạy trên clone.\n- `synthetic-logreg-v1` giữ phạm vi demo Task D+1–D+7. Dự báo bàn giao Project vẫn OPEN, chưa có scheduled inference và Availability nhiều tuần.\n\n[Release notes và Final Review](https://github.com/CongHien05/rms-ai/blob/9b09288c20ed0e152d14a8ff30145e884d1948d0/chapter-09-ai-technical-documentation/docs/milestone-011-release-notes.md)\r\n",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/34",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-05T20:53:36Z",
+      "updated_at": "2026-12-05T20:53:55Z",
+      "closed_at": "2026-12-05T20:53:55Z",
+      "merged_at": "2026-12-05T20:53:55Z",
+      "merge_commit_sha": "527a20eb294881a7bf48517cfa0eb9f8783397b1",
+      "head": {
+        "ref": "codex/011-ai-risk-intelligence",
+        "sha": "9b09288c20ed0e152d14a8ff30145e884d1948d0",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "1f532f361fc3505e9c2df6d3502634da7317bb9b",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 35,
+      "title": "Milestone 012 — Multi-week Resource Planning",
+      "body": "## Phạm vi\n- Hoàn tất D012-01–D012-06 trên baseline 011 `527a20eb294881a7bf48517cfa0eb9f8783397b1`. Đạt 18/18 P0, 13/13 FR/AC và 20/20 AT.\n- HR duy trì quỹ Employee–Week cho W0…W+3 theo giờ Việt Nam. Dashboard tổng hợp bốn tuần, gồm quỹ đã khai báo, Allocation của toàn roster, remaining, tỷ lệ và các trạng thái capacity.\n- PM chọn tuần chung cho Recommendation, Optimization và What-if. Future Apply giữ tuần từ Decision và cùng receipt khi replay. DEV đọc quỹ và Allocation theo Employee từ phiên. Task Assignment chỉ dùng Allocation tuần hiện tại.\n\n## Dữ liệu, concurrency và tương thích\n- Migration additive 10→11 dùng PK ghép, FK RESTRICT, index theo tuần và backfill exact. Đã kiểm clone 011 giữ `0.301h`, zero/missing, dữ liệu lịch sử, Task Assignment và Risk Assessment. Backup/restore, rollback trước delta và migrate lại đều đạt. Guard từ chối rollback khi có thêm tuần, revision đổi hoặc digest lệch.\n- Account → Employee vẫn là thứ tự khóa HR. Apply dùng cùng Employee row lock, kiểm quỹ exact và giữ idempotency. Revision chặn ABA. MariaDB xác nhận lock waits, deadlock, lock timeout, rollover và đối chiếu lost ACK.\n- UI 011 đọc roster Backend 012, writer thiếu revision nhận 428. UI 012 đọc được Backend 011 và khóa sửa quỹ khi thiếu revision. PM/DEV giữ hợp đồng API và RBAC hiện hành.\n\n## Kiểm chứng\n- 364/364 test tự động gồm 71 Frontend, 223 Backend unit, 55 HTTP E2E dùng doubles và 15 AI. Giữ 357 ca baseline. Backend/Frontend build và lint, ba checksum AI, Git diff và 241 liên kết đều đạt.\n- Chrome 1366×768 và 390 px với MariaDB 10.4.32 và FastAPI thật. Xác minh HR → PM → Future Apply → HR/DEV, W0 giữ nguyên, 010 closed-loop và Risk History/XAI/Trend/Portfolio 011.\n- Cây ứng viên đã review `7c99f8d690e12e182d322da002b62cfba268f21f`. Xem [bảng 20 AT](https://github.com/CongHien05/rms-ai/blob/c239a3082667237d9f0ec6ba4d12b8a944fb4b4b/chapter-08-ai-software-testing/README.md#milestone-012--kiểm-chứng-gate-3) và [release notes](https://github.com/CongHien05/rms-ai/blob/c239a3082667237d9f0ec6ba4d12b8a944fb4b4b/chapter-09-ai-technical-documentation/docs/milestone-012-release-notes.md).\n\n## Giới hạn\nProject delivery prediction vẫn OPEN. Risk dùng `synthetic-logreg-v1`, real-data training/calibration thuộc Post-MVP. Scheduled inference chưa có. Solver chạy từng tuần và HR rename/unlink tiếp tục deferred.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/35",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-05T21:43:50Z",
+      "updated_at": "2026-12-05T21:44:46Z",
+      "closed_at": "2026-12-05T21:44:46Z",
+      "merged_at": "2026-12-05T21:44:46Z",
+      "merge_commit_sha": "e7a623051e105c58b0ce1ebcca58428c332d11b2",
+      "head": {
+        "ref": "codex/012-multi-week-resource-planning",
+        "sha": "c239a3082667237d9f0ec6ba4d12b8a944fb4b4b",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "527a20eb294881a7bf48517cfa0eb9f8783397b1",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 36,
+      "title": "Enterprise UI/UX và dữ liệu demo RMS-AI",
+      "body": "## Phạm vi\n\n- Cập nhật giao diện PM, HR và DEV trên nền Milestone 012.\n- Thêm bộ dữ liệu Enterprise Showcase, script nạp và tài liệu tái lập.\n- Xác nhận phiên API thuộc schema showcase đã chọn trước khi nạp dữ liệu. Dùng `AI_SERVICE_URL` của Backend để kiểm tra FastAPI.\n\n## Kiểm chứng khi rà soát\n\n- 368/368 test tự động đạt, gồm 75 frontend, 223 backend unit, 55 backend HTTP E2E và 15 AI. Frontend và backend đều đạt build/lint.\n- Ba ca smoke với HTTP local và kết nối DB giả lập đạt, gồm chặn lệch schema, tiếp tục khi đúng schema và `--verify-only` chỉ đọc.\n- `git diff --check`, kiểm cú pháp script và 202 đường dẫn tương đối trong tài liệu thay đổi đều đạt.\n- Kết quả browser và MariaDB thực tế được ghi trong báo cáo của nhánh. Lượt rà soát này chưa chạy lại hai phần đó.",
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/36",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-07T14:10:31Z",
+      "updated_at": "2026-12-07T14:10:50Z",
+      "closed_at": "2026-12-07T14:10:50Z",
+      "merged_at": "2026-12-07T14:10:50Z",
+      "merge_commit_sha": "39afb99c8c4fa766dbfee3a94b220ac13355f2c5",
+      "head": {
+        "ref": "feat/enterprise-ui-ux-showcase",
+        "sha": "84b396ad738e15cf27d83194106cee0cbae4d8d9",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "e7a623051e105c58b0ce1ebcca58428c332d11b2",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    },
+    {
+      "number": 37,
+      "title": "Feat/enterprise UI ux showcase",
+      "body": null,
+      "source_url": "https://github.com/CongHien05/rms-ai/pull/37",
+      "state": "closed",
+      "merged": true,
+      "author": {
+        "login": "CongHien05",
+        "html_url": "https://github.com/CongHien05"
+      },
+      "created_at": "2026-12-07T14:37:55Z",
+      "updated_at": "2026-12-07T14:38:16Z",
+      "closed_at": "2026-12-07T14:38:16Z",
+      "merged_at": "2026-12-07T14:38:16Z",
+      "merge_commit_sha": "f46e9d6dfa068cdda6ea9ed032b27fc817308303",
+      "head": {
+        "ref": "feat/enterprise-ui-ux-showcase",
+        "sha": "65c85f4e48ae5a0445701e3656a119acc3154b95",
+        "repository": "CongHien05/rms-ai"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "39afb99c8c4fa766dbfee3a94b220ac13355f2c5",
+        "repository": "CongHien05/rms-ai"
+      },
+      "labels": [],
+      "assignees": [],
+      "milestone": null,
+      "discussion_entries": []
+    }
+  ],
+  "exported_at_utc": "2026-12-09T19:49:38Z"
+}

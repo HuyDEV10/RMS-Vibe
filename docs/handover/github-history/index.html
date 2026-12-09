@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồ sơ GitHub gốc · RMS-Vibe</title>
+<style>
+:root{color-scheme:light;font:16px/1.65 system-ui,sans-serif;color:#172b3a;background:#f3f6f9}body{max-width:1080px;margin:0 auto;padding:32px 20px}h1,h2,h3{line-height:1.25}h1{font-size:2.1rem}a{color:#075db2}section,article,.notice{background:white;border:1px solid #d7e0e8;border-radius:12px;padding:22px;margin:22px 0}.notice{border-left:5px solid #18756a}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #d7e0e8;vertical-align:top}th{background:#eaf0f5}pre{font:14px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:16px;border-radius:8px}code{overflow-wrap:anywhere}dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}.badge{display:inline-block;padding:2px 10px;border-radius:20px;background:#e7efff;color:#234e84;font-size:.85rem}.muted{color:#526879}.top{font-size:.9rem}summary{cursor:pointer;font-weight:600}@media(max-width:650px){body{padding:18px 10px}dl{display:block}dd{margin-bottom:10px}th,td{padding:7px}h1{font-size:1.65rem}}@media print{body{max-width:none;background:white}article{break-inside:avoid}.top{display:none}}
+</style>
+</head>
+<body id="top">
+<h1>Hồ sơ GitHub trước khi tách dự án</h1>
+<p>Nguồn: <a href="https://github.com/CongHien05/rms-ai">CongHien05/rms-ai</a> · Repo tiếp tục phát triển: <a href="https://github.com/HuyDEV10/RMS-Vibe">HuyDEV10/RMS-Vibe</a></p>
+<p class="muted">Chụp dữ liệu: 2026-12-09T19:49:38Z (UTC). 1 Issue đang mở, 0 Issue đã đóng, 36 PR đã merge. Dùng Ctrl+F để tìm trong hồ sơ.</p>
+<div class="notice"><strong>Phạm vi bản lưu</strong><p>Trang này và <a href="history.json">history.json</a> giữ nội dung, tác giả, thời điểm và trạng thái được đọc từ nguồn. Đây là hồ sơ tài liệu; không tạo lại Issue hoặc Pull Request trong giao diện GitHub. Ngày và người thao tác gốc là dữ liệu tham chiếu, không phải tác giả/ngày của commit lưu hồ sơ. Không thiết lập đồng bộ với nguồn.</p><p>Đã kiểm tra 36 luồng thảo luận PR: không có mục bình luận hoặc review được API trả về. Issue #5 cũng không có bình luận. File đính kèm không được tải vào bản lưu; URL gốc trong mô tả vẫn được giữ.</p></div>
+<section><h2>Mục lục</h2><p><a href="#issue-5">Issue #5 và đánh giá bàn giao</a> · <a href="issue-5-assessment.txt">Bản đánh giá dạng văn bản</a></p><table><thead><tr><th>PR gốc</th><th>Tiêu đề</th><th>Tác giả</th><th>Merge lúc (UTC)</th></tr></thead><tbody>
+<tr><td><a href="#pr-1">#1</a></td><td>chore: initialize RMS-AI base project</td><td>CongHien05</td><td>09/08/2026 03:57:33</td></tr>
+<tr><td><a href="#pr-2">#2</a></td><td>Docs/initial prd</td><td>CongHien05</td><td>09/09/2026 14:29:37</td></tr>
+<tr><td><a href="#pr-3">#3</a></td><td>docs: refine RMS-AI PRD after requirement review</td><td>CongHien05</td><td>09/09/2026 14:50:43</td></tr>
+<tr><td><a href="#pr-4">#4</a></td><td>docs: add RMS-AI user stories and acceptance criteria</td><td>CrissNguyenKhanh</td><td>09/13/2026 14:26:44</td></tr>
+<tr><td><a href="#pr-6">#6</a></td><td>docs: add PM risk UI flow and wireframes</td><td>CongHien05</td><td>09/19/2026 13:00:38</td></tr>
+<tr><td><a href="#pr-7">#7</a></td><td>feat: add basic project risk UI</td><td>CongHien05</td><td>09/19/2026 14:21:17</td></tr>
+<tr><td><a href="#pr-8">#8</a></td><td>docs: add resource recommendation and what-if UI design</td><td>CongHien05</td><td>09/19/2026 14:50:37</td></tr>
+<tr><td><a href="#pr-9">#9</a></td><td>feat: add resource recommendation and what-if UI</td><td>CrissNguyenKhanh</td><td>09/20/2026 09:58:19</td></tr>
+<tr><td><a href="#pr-10">#10</a></td><td>Docs/add resource simulation UI</td><td>CrissNguyenKhanh</td><td>09/27/2026 05:01:13</td></tr>
+<tr><td><a href="#pr-11">#11</a></td><td>docs: add RMS-AI MVP conceptual data contract</td><td>CongHien05</td><td>09/27/2026 07:07:40</td></tr>
+<tr><td><a href="#pr-12">#12</a></td><td>docs: add RMS-AI system architecture and initial API contracts</td><td>CongHien05</td><td>09/27/2026 08:02:18</td></tr>
+<tr><td><a href="#pr-13">#13</a></td><td>docs: add RMS-AI database design and allocation constraints</td><td>CongHien05</td><td>10/04/2026 13:24:42</td></tr>
+<tr><td><a href="#pr-14">#14</a></td><td>feat: add Project Sprint Task backend foundation</td><td>CongHien05</td><td>10/04/2026 14:02:42</td></tr>
+<tr><td><a href="#pr-15">#15</a></td><td>feat: add employee skill backend foundation</td><td>CongHien05</td><td>10/11/2026 05:05:09</td></tr>
+<tr><td><a href="#pr-16">#16</a></td><td>feat: redesign frontend product foundation</td><td>CongHien05</td><td>10/11/2026 05:47:15</td></tr>
+<tr><td><a href="#pr-17">#17</a></td><td>docs: add course chapter progress tracking</td><td>CongHien05</td><td>10/11/2026 06:08:54</td></tr>
+<tr><td><a href="#pr-18">#18</a></td><td>docs: standardize project documentation in Vietnamese</td><td>CongHien05</td><td>10/11/2026 15:16:42</td></tr>
+<tr><td><a href="#pr-19">#19</a></td><td>docs: define three-role product requirements</td><td>CongHien05</td><td>10/17/2026 15:08:35</td></tr>
+<tr><td><a href="#pr-20">#20</a></td><td>feat: add three-role workspace prototype</td><td>CongHien05</td><td>10/18/2026 16:47:30</td></tr>
+<tr><td><a href="#pr-21">#21</a></td><td>Cập nhật giao diện v&#224; đề xuất nh&#226;n sự theo kỹ năng, giờ trống</td><td>CongHien05</td><td>11/19/2026 08:10:48</td></tr>
+<tr><td><a href="#pr-22">#22</a></td><td>chore: finalize Spec Kit adoption for RMS-AI</td><td>CongHien05</td><td>11/24/2026 17:15:23</td></tr>
+<tr><td><a href="#pr-23">#23</a></td><td>feat: add read-only What-if resource allocation simulation</td><td>CongHien05</td><td>11/24/2026 18:11:11</td></tr>
+<tr><td><a href="#pr-24">#24</a></td><td>Milestone 002 — Authentication &amp; RBAC</td><td>CongHien05</td><td>11/25/2026 18:26:52</td></tr>
+<tr><td><a href="#pr-25">#25</a></td><td>feat(decisions): implement persistent PM decision workflow</td><td>CongHien05</td><td>11/26/2026 15:41:11</td></tr>
+<tr><td><a href="#pr-26">#26</a></td><td>feat(allocations): apply accepted PM decisions atomically</td><td>CongHien05</td><td>11/27/2026 03:50:38</td></tr>
+<tr><td><a href="#pr-27">#27</a></td><td>feat(optimization): add exact resource allocation for PM projects</td><td>CrissNguyenKhanh</td><td>12/03/2026 16:10:45</td></tr>
+<tr><td><a href="#pr-28">#28</a></td><td>Milestone 004 — AI Risk Prediction Enhancement</td><td>CongHien05</td><td>12/04/2026 15:26:03</td></tr>
+<tr><td><a href="#pr-29">#29</a></td><td>Milestone 007 — MVP Finalization</td><td>CongHien05</td><td>12/04/2026 16:25:05</td></tr>
+<tr><td><a href="#pr-30">#30</a></td><td>Milestone 008 — RMS-AI Workspace V4</td><td>CrissNguyenKhanh</td><td>12/05/2026 05:48:01</td></tr>
+<tr><td><a href="#pr-31">#31</a></td><td>Milestone 009 — HR &amp; DEV Workspace Completion</td><td>CrissNguyenKhanh</td><td>12/05/2026 06:38:39</td></tr>
+<tr><td><a href="#pr-32">#32</a></td><td>Milestone 010 — Task Assignment &amp; Closed-loop Workflow</td><td>CongHien05</td><td>12/05/2026 07:49:58</td></tr>
+<tr><td><a href="#pr-33">#33</a></td><td>RMS-AI final documentation release</td><td>CongHien05</td><td>12/05/2026 19:43:29</td></tr>
+<tr><td><a href="#pr-34">#34</a></td><td>Milestone 011 — AI Risk Intelligence &amp; Portfolio Dashboard</td><td>CongHien05</td><td>12/05/2026 20:53:55</td></tr>
+<tr><td><a href="#pr-35">#35</a></td><td>Milestone 012 — Multi-week Resource Planning</td><td>CongHien05</td><td>12/05/2026 21:44:46</td></tr>
+<tr><td><a href="#pr-36">#36</a></td><td>Enterprise UI/UX v&#224; dữ liệu demo RMS-AI</td><td>CongHien05</td><td>12/07/2026 14:10:50</td></tr>
+<tr><td><a href="#pr-37">#37</a></td><td>Feat/enterprise UI ux showcase</td><td>CongHien05</td><td>12/07/2026 14:38:16</td></tr>
+</tbody></table></section>
+<section id="issue-5"><h2>Issue #5 · docs: define RMS-AI user stories and acceptance criteria</h2><p><span class="badge">Nguồn vẫn Open</span> · <a href="https://github.com/CongHien05/rms-ai/issues/5">Xem Issue gốc</a></p>
+<p><strong>Đề xuất cho RMS-Vibe:</strong> lưu làm lịch sử; không tạo lại công việc viết ba tài liệu thành một Issue đang mở. <a href="https://github.com/CongHien05/rms-ai/pull/4">PR #4</a> đã merge ngày 13/09/2026 và commit merge có trong main của repo mới. Các tài liệu User Stories, Acceptance Criteria và prompt đều đã có trong Chapter 3. Issue nguồn có thể chưa được cập nhật trạng thái; chưa có xác nhận từ người quản lý nguồn.</p><p>Đánh giá này xác nhận tài liệu và lịch sử Git. Nó không chứng nhận mọi TBD nghiệp vụ đã được chốt hoặc mọi tiêu chí runtime đã được kiểm thử. Nếu nhóm cần xử lý TBD, tạo công việc mới với phạm vi cụ thể sau khi đối chiếu tài liệu hiện hành.</p>
+<h3>Mô tả gốc (Markdown)</h3><pre>## Mục ti&#234;u
+
+X&#226;y dựng t&#224;i liệu User Needs, User Stories v&#224; Acceptance Criteria cho RMS-AI MVP dựa tr&#234;n PRD hiện tại.
+
+## Phạm vi
+
+- X&#225;c định nhu cầu ch&#237;nh của PM
+- X&#226;y dựng User Stories cho luồng MVP
+- X&#226;y dựng Acceptance Criteria c&#243; thể kiểm thử
+- Th&#234;m traceability từ User Stories về PRD
+- Lưu prompt artifact phục vụ khả năng t&#225;i lập quy tr&#236;nh ph&#226;n t&#237;ch requirement
+
+## MVP flow
+
+Risk Prediction
+→ Resource Recommendation
+→ Allocation Simulation
+→ PM Decision
+
+## Deliverables
+
+- `docs/user-stories.md`
+- `docs/acceptance-criteria.md`
+- `prompts/generate-user-stories.prompt.md`
+
+## Out of scope
+
+- Kh&#244;ng sửa source code
+- Kh&#244;ng thiết kế database/API/UI
+- Kh&#244;ng chọn model ML
+- Kh&#244;ng mở rộng th&#224;nh HR system hoặc full project management system
+
+## Acceptance
+
+- [ ] User Stories truy vết được về PRD
+- [ ] Mỗi User Story c&#243; Acceptance Criteria tương ứng
+- [ ] Kh&#244;ng tự tạo business rule chưa được x&#225;c nhận
+- [ ] Simulation kh&#244;ng l&#224;m thay đổi allocation thật
+- [ ] PM vẫn l&#224; người quyết định cuối c&#249;ng
+- [ ] PRD kh&#244;ng bị sửa</pre><p>Tác giả gốc: CrissNguyenKhanh · Tạo lúc: 09/13/2026 14:23:45</p></section>
+<article id="pr-1"><h2>PR #1 · chore: initialize RMS-AI base project</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/1">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/08/2026 03:57:23</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/08/2026 03:57:33</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/08/2026 03:57:33</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/08/2026 03:57:33</dd>
+<dt>Nh&#225;nh</dt><dd>chore/initialize-codebase → main</dd>
+<dt>Head SHA</dt><dd>529f5d2f5afe2089ead8232c57184b40802c7631</dd>
+<dt>Base SHA</dt><dd>0a9a2d0bd9af0b6ac04c2d579a355c84e6613fd6</dd>
+<dt>Merge commit SHA</dt><dd>ff79c61fc9ec7946c70c2ef9e71d2470c2015ef9</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Summary
+
+Initialize the Week 1 RMS-AI base project.
+
+## Included
+
+- React + TypeScript + Vite frontend
+- NestJS + TypeScript backend
+- FastAPI AI service
+- Backend GET /health
+- AI service GET /health
+- Root .gitignore
+- Local development instructions
+
+## Validation
+
+- Frontend build passed
+- Backend build passed
+- Backend unit tests passed
+- Backend e2e tests passed
+- FastAPI compile/import validation passed
+- AI service health endpoint passed
+
+## Out of Scope
+
+- Database
+- Authentication
+- RMS-AI business features
+- AI/ML models
+- Docker
+- CI/CD</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-2"><h2>PR #2 · Docs/initial prd</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/2">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/09/2026 14:29:21</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/09/2026 14:29:37</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/09/2026 14:29:37</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/09/2026 14:29:37</dd>
+<dt>Nh&#225;nh</dt><dd>docs/initial-prd → main</dd>
+<dt>Head SHA</dt><dd>5c0253da47d47c3b85c720b44ffdc8daf0a54fb8</dd>
+<dt>Base SHA</dt><dd>ff79c61fc9ec7946c70c2ef9e71d2470c2015ef9</dd>
+<dt>Merge commit SHA</dt><dd>e06ba037f96d83780980146c14e9452c69c854d5</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-3"><h2>PR #3 · docs: refine RMS-AI PRD after requirement review</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/3">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/09/2026 14:50:34</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/09/2026 14:50:43</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/09/2026 14:50:43</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/09/2026 14:50:43</dd>
+<dt>Nh&#225;nh</dt><dd>docs/review-prd-v0.1 → main</dd>
+<dt>Head SHA</dt><dd>d2ab3989d271c0ab965539be014247ba9df3defe</dd>
+<dt>Base SHA</dt><dd>e06ba037f96d83780980146c14e9452c69c854d5</dd>
+<dt>Merge commit SHA</dt><dd>4416dd2e019e288703ef520bea1e1749c9f27d77</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-4"><h2>PR #4 · docs: add RMS-AI user stories and acceptance criteria</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/4">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CrissNguyenKhanh</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/13/2026 13:40:32</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/13/2026 14:26:44</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/13/2026 14:26:44</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/13/2026 14:26:44</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-user-stories → main</dd>
+<dt>Head SHA</dt><dd>497312056ff324080fbc07f6a62ffb5d0defe516</dd>
+<dt>Base SHA</dt><dd>4416dd2e019e288703ef520bea1e1749c9f27d77</dd>
+<dt>Merge commit SHA</dt><dd>3e77645607a1fa9a6db426a81bcebcfe8615ccfe</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Summary
+
+Add User Needs, User Stories, Acceptance Criteria, and reusable prompt for RMS-AI MVP based on the current PRD.
+
+## Files added
+
+- `docs/user-stories.md`
+- `docs/acceptance-criteria.md`
+- `prompts/generate-user-stories.prompt.md`
+
+## Notes
+
+- Documentation only
+- No source code changes
+- No dependency changes
+- `PRD.md` was not modified
+- Unresolved business rules remain marked as TBD</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-6"><h2>PR #6 · docs: add PM risk UI flow and wireframes</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/6">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/19/2026 13:00:01</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/19/2026 13:00:39</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/19/2026 13:00:38</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/19/2026 13:00:38</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-basic-ui-design → main</dd>
+<dt>Head SHA</dt><dd>b0925e3490465da1c044a50584658bca98670137</dd>
+<dt>Base SHA</dt><dd>3e77645607a1fa9a6db426a81bcebcfe8615ccfe</dd>
+<dt>Merge commit SHA</dt><dd>b8e7413f06300801165312ed72a8390051af85d3</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Summary
+
+Add the initial low-fidelity UI design for the PM risk workflow.
+
+Includes:
+- PM User Flow
+- Project Risk Overview wireframe
+- Project Risk Detail wireframe
+- insufficient-data state
+- requirement traceability
+- TBD/open questions
+- handoff to Resource Recommendation
+
+## Scope
+
+This PR only covers Hiền&#39;s UI design scope:
+
+PM User Flow
+→ Project Risk Overview
+→ Project Risk Detail
+→ handoff to Resource Recommendation
+
+No frontend, backend, API, database, dataset, or AI model implementation is included.
+
+## Validation
+
+- git diff --check: pass
+- documentation-only change</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-7"><h2>PR #7 · feat: add basic project risk UI</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/7">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/19/2026 14:21:01</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/19/2026 14:21:17</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/19/2026 14:21:17</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/19/2026 14:21:17</dd>
+<dt>Nh&#225;nh</dt><dd>feat/add-basic-risk-ui → main</dd>
+<dt>Head SHA</dt><dd>0b089182ed1c6d825f4a6043fec39452f2ffbab9</dd>
+<dt>Base SHA</dt><dd>b8e7413f06300801165312ed72a8390051af85d3</dd>
+<dt>Merge commit SHA</dt><dd>794045ee27106065e36a30d5bfabfce1c724e9f1</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-8"><h2>PR #8 · docs: add resource recommendation and what-if UI design</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/8">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/19/2026 14:50:28</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/19/2026 14:50:38</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/19/2026 14:50:37</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/19/2026 14:50:37</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-resource-recommendation-ui-design → main</dd>
+<dt>Head SHA</dt><dd>39140f68b5d1d0d9427e72b6d9b159444387eeaa</dd>
+<dt>Base SHA</dt><dd>794045ee27106065e36a30d5bfabfce1c724e9f1</dd>
+<dt>Merge commit SHA</dt><dd>641e43f6fa41df5e9f32b5c520f3b9e70104beb7</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-9"><h2>PR #9 · feat: add resource recommendation and what-if UI</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/9">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CrissNguyenKhanh</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/19/2026 17:18:34</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/20/2026 09:58:19</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/20/2026 09:58:19</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/20/2026 09:58:19</dd>
+<dt>Nh&#225;nh</dt><dd>feat/add-resource-recommendation-ui → main</dd>
+<dt>Head SHA</dt><dd>9c2b2343345a80a4732cda0038da71d5db059030</dd>
+<dt>Base SHA</dt><dd>641e43f6fa41df5e9f32b5c520f3b9e70104beb7</dd>
+<dt>Merge commit SHA</dt><dd>19a4e31cade728151ea58b4e4bb848864c2db9d6</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>[[chec](feat: add resource recommendation and what-if UI)](feat: add resource recommendation and what-if UI)</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-10"><h2>PR #10 · Docs/add resource simulation UI</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/10">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CrissNguyenKhanh</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/27/2026 02:03:37</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/27/2026 05:01:13</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/27/2026 05:01:13</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/27/2026 05:01:13</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-resource-simulation-ui → main</dd>
+<dt>Head SHA</dt><dd>9590983fb665e22b5d89b5e10d69ae264cff7d5d</dd>
+<dt>Base SHA</dt><dd>19a4e31cade728151ea58b4e4bb848864c2db9d6</dd>
+<dt>Merge commit SHA</dt><dd>f3745d2c839af72203cd9ef3890dee11cc1bc859</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>docs: add simulation and decision UI design</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-11"><h2>PR #11 · docs: add RMS-AI MVP conceptual data contract</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/11">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/27/2026 07:07:20</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/27/2026 07:07:40</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/27/2026 07:07:40</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/27/2026 07:07:40</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-mvp-data-contract → main</dd>
+<dt>Head SHA</dt><dd>51246c67174d9bed07cefe76e5b471a72bac073d</dd>
+<dt>Base SHA</dt><dd>f3745d2c839af72203cd9ef3890dee11cc1bc859</dd>
+<dt>Merge commit SHA</dt><dd>f6b45e29da8e7d9250d43f91a197149b22a79ef3</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-12"><h2>PR #12 · docs: add RMS-AI system architecture and initial API contracts</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/12">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>09/27/2026 08:02:02</dd>
+<dt>Cập nhật (UTC)</dt><dd>09/27/2026 08:02:18</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>09/27/2026 08:02:18</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>09/27/2026 08:02:18</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-system-architecture-api-contracts → main</dd>
+<dt>Head SHA</dt><dd>e3ab47b15f5d6a0e5b9aa5e8f60744b6e91426fe</dd>
+<dt>Base SHA</dt><dd>f6b45e29da8e7d9250d43f91a197149b22a79ef3</dd>
+<dt>Merge commit SHA</dt><dd>ac8e1778849b618985e4440771d32eb343998973</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-13"><h2>PR #13 · docs: add RMS-AI database design and allocation constraints</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/13">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/04/2026 13:17:08</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/04/2026 13:24:42</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/04/2026 13:24:42</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/04/2026 13:24:42</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-database-design → main</dd>
+<dt>Head SHA</dt><dd>7b9476bfc13416e1171c08ee2cfaeae48e8a5d11</dd>
+<dt>Base SHA</dt><dd>ac8e1778849b618985e4440771d32eb343998973</dd>
+<dt>Merge commit SHA</dt><dd>6997c8f0fe3cd65af8da7c7e5e7dea65473e365c</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-14"><h2>PR #14 · feat: add Project Sprint Task backend foundation</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/14">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/04/2026 14:02:15</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/04/2026 14:02:42</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/04/2026 14:02:42</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/04/2026 14:02:42</dd>
+<dt>Nh&#225;nh</dt><dd>feat/add-project-sprint-task-foundation → main</dd>
+<dt>Head SHA</dt><dd>711a1ccd147ca1267c21d501381186227ff2c381</dd>
+<dt>Base SHA</dt><dd>6997c8f0fe3cd65af8da7c7e5e7dea65473e365c</dd>
+<dt>Merge commit SHA</dt><dd>e2ec90483c45168f876ec18508d3502b81d85931</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-15"><h2>PR #15 · feat: add employee skill backend foundation</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/15">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/11/2026 05:04:20</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/11/2026 05:05:09</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/11/2026 05:05:09</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/11/2026 05:05:09</dd>
+<dt>Nh&#225;nh</dt><dd>feat/add-employee-skill-foundation → main</dd>
+<dt>Head SHA</dt><dd>96f4e5543a17951fe8175d65918b861ea145eccb</dd>
+<dt>Base SHA</dt><dd>e2ec90483c45168f876ec18508d3502b81d85931</dd>
+<dt>Merge commit SHA</dt><dd>e1b9e5b87f2938928f9ccfea683980d531202894</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## T&#243;m tắt
+
+Ho&#224;n thiện phần backend/data foundation của Kh&#225;nh trong RMS-AI Milestone 4.
+
+### Employee
+
+- UUID technical identifier
+- `displayName`
+- create / list / detail API
+- trim v&#224; validation dữ liệu đầu v&#224;o
+
+### Skill
+
+- UUID technical identifier
+- `name`
+- create / list / detail API
+- kh&#244;ng tự &#225;p đặt unique/taxonomy chưa được x&#225;c nhận
+
+### EmployeeSkill
+
+- quan hệ Employee ↔ Skill
+- composite primary key:
+  - `employeeId`
+  - `skillId`
+- kh&#244;ng generated ID
+- duplicate assignment trả `409 Conflict`
+- xử l&#253; duplicate race từ MySQL `ER_DUP_ENTRY`
+- kh&#244;ng c&#243; skill level/evidence/confidence
+
+### Migration
+
+Migration mới chỉ tạo:
+
+- `employees`
+- `skills`
+- `employee_skills`
+
+Foreign key:
+
+- `employee_skills.employeeId -&gt; employees.id`
+- `employee_skills.skillId -&gt; skills.id`
+
+Cả hai d&#249;ng `ON DELETE RESTRICT`.
+
+Migration Project/Sprint/Task cũ kh&#244;ng bị sửa.
+
+### Database config
+
+Sau thay đổi:
+
+- 6 entities
+- 2 migrations
+- explicit registration
+- `synchronize: false`
+- `migrationsRun: false`
+- kh&#244;ng `autoLoadEntities`
+- kh&#244;ng glob
+
+### API mới
+
+- `POST /employees`
+- `GET /employees`
+- `GET /employees/:employeeId`
+- `POST /skills`
+- `GET /skills`
+- `GET /skills/:skillId`
+- `POST /employees/:employeeId/skills`
+- `GET /employees/:employeeId/skills`
+
+### Validation
+
+- UUID kh&#244;ng hợp lệ → `400`
+- body kh&#244;ng hợp lệ → `400`
+- Employee/Skill kh&#244;ng tồn tại → `404`
+- duplicate EmployeeSkill → `409`
+
+### Kiểm thử
+
+- `npm test` — PASS, 8 files / 35 tests
+- `npm run test:e2e` — PASS, 5 tests
+- `npm run build` — PASS
+- `npm run lint` — PASS
+- `git diff --cached --check` — PASS
+
+E2E hiện l&#224; HTTP/application integration với persistence boundary được mock,
+chưa phải MySQL runtime integration test.
+
+### Ngo&#224;i phạm vi
+
+Kh&#244;ng triển khai:
+
+- ProjectAllocation
+- ProjectSkillRequirement
+- Availability
+- Workload
+- Utilization
+- Bench
+- Resource Matching
+- Recommendation
+- Optimization
+- Simulation
+- Risk Prediction
+- PM Apply
+- Frontend</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-16"><h2>PR #16 · feat: redesign frontend product foundation</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/16">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/11/2026 05:47:01</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/11/2026 05:47:15</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/11/2026 05:47:15</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/11/2026 05:47:15</dd>
+<dt>Nh&#225;nh</dt><dd>feat/redesign-frontend-product-shell → main</dd>
+<dt>Head SHA</dt><dd>63832333cfde50ec54c28bfb47e8374006e1121f</dd>
+<dt>Base SHA</dt><dd>e1b9e5b87f2938928f9ccfea683980d531202894</dd>
+<dt>Merge commit SHA</dt><dd>f219dfd012d47de556da851af139c6fa6eabeb78</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Tổng quan
+
+Ho&#224;n thiện M4.5 — Frontend Product Foundation cho RMS-AI.
+
+## Thay đổi ch&#237;nh
+
+- Th&#234;m App Shell v&#224; global navigation.
+- Th&#234;m Tổng quan vận h&#224;nh.
+- Th&#234;m workspace Dự &#225;n.
+- Th&#234;m foundation cho workspace Nh&#226;n sự.
+- Redesign Trung t&#226;m rủi ro v&#224; Chi tiết rủi ro.
+- Redesign Resource Recommendation th&#224;nh ranked list.
+- Redesign What-if Simulation / Decision.
+- Đồng bộ visual language theo hướng calm, editorial, decision-support.
+- Giữ r&#245; mock/TBD/PROPOSED UI, kh&#244;ng tạo business semantics mới.
+- Bổ sung responsive v&#224; accessibility cơ bản.
+- Th&#234;m t&#224;i liệu thiết kế Tổng quan vận h&#224;nh.
+
+## Validation
+
+- npm run lint — PASS
+- npm run build — PASS
+- Runtime review — PASS
+- git diff --check — PASS
+
+## Scope
+
+Kh&#244;ng thay đổi:
+- backend
+- ai-service
+- authentication / RBAC
+- API contract
+- database schema
+- AI formula / business rules</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-17"><h2>PR #17 · docs: add course chapter progress tracking</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/17">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/11/2026 06:08:44</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/11/2026 06:08:54</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/11/2026 06:08:54</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/11/2026 06:08:54</dd>
+<dt>Nh&#225;nh</dt><dd>docs/add-course-chapter-tracking → main</dd>
+<dt>Head SHA</dt><dd>5f8afd5174ebbb9fb713cb5e7073cb4ba143fd31</dd>
+<dt>Base SHA</dt><dd>f219dfd012d47de556da851af139c6fa6eabeb78</dd>
+<dt>Merge commit SHA</dt><dd>78bf015a8c746eae0187e20da1f0acdd1134c17c</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-18"><h2>PR #18 · docs: standardize project documentation in Vietnamese</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/18">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/11/2026 15:15:50</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/11/2026 15:16:42</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/11/2026 15:16:42</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/11/2026 15:16:42</dd>
+<dt>Nh&#225;nh</dt><dd>docs/vietnamize-project-documentation → main</dd>
+<dt>Head SHA</dt><dd>755983106ca7b3880c234e8e51d1ed549c92ab64</dd>
+<dt>Base SHA</dt><dd>78bf015a8c746eae0187e20da1f0acdd1134c17c</dd>
+<dt>Merge commit SHA</dt><dd>d9ef1561d0f772aa5b17846873414613225d1464</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Tổng quan
+
+Chuẩn h&#243;a t&#224;i liệu ch&#237;nh thức của RMS-AI sang tiếng Việt để thống nhất ng&#244;n ngữ
+trong to&#224;n bộ repository.
+
+## Phạm vi
+
+- Việt h&#243;a README gốc, Frontend v&#224; Backend.
+- Việt h&#243;a t&#224;i liệu Chapter 1, 3 v&#224; 4.
+- Việt h&#243;a README theo d&#245;i Chapter 3–9.
+- Việt h&#243;a MVP Data Contract v&#224; c&#225;c t&#224;i liệu thiết kế li&#234;n quan.
+- Chuẩn h&#243;a thuật ngữ v&#224; trạng th&#225;i t&#224;i liệu.
+
+## Giữ nguy&#234;n
+
+- Requirement semantics.
+- API/DB/AI contract.
+- Identifier, route, JSON field v&#224; code symbol.
+- Git history v&#224; technical command.
+- Source code.
+
+## Validation
+
+- git diff --check — PASS
+- git diff --cached --check — PASS
+- Relative-link audit — PASS
+- English residue audit — PASS</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-19"><h2>PR #19 · docs: define three-role product requirements</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/19">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/17/2026 15:07:57</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/17/2026 15:08:36</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/17/2026 15:08:35</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/17/2026 15:08:35</dd>
+<dt>Nh&#225;nh</dt><dd>docs/define-three-role-product-requirements → main</dd>
+<dt>Head SHA</dt><dd>057270dbfaca91a53163de61bdc398d1abb232e5</dd>
+<dt>Base SHA</dt><dd>d9ef1561d0f772aa5b17846873414613225d1464</dd>
+<dt>Merge commit SHA</dt><dd>41db43e31f66cd32bf451d80eae7c74d8ef3d773</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Tổng quan
+
+Mở rộng requirement RMS-AI từ PM-only th&#224;nh m&#244; h&#236;nh 3 role:
+
+- PM — người d&#249;ng ch&#237;nh v&#224; người ra quyết định.
+- HR — quản l&#253; dữ liệu nguồn lực trong phạm vi RMS-AI.
+- DEV — xem ngữ cảnh c&#244;ng việc v&#224; kỹ năng của bản th&#226;n.
+
+## Thay đổi ch&#237;nh
+
+- Cập nhật PRD cho actor model DEV / PM / HR.
+- Giữ nguy&#234;n core AI decision flow:
+  Risk → Recommendation → Simulation → PM Decision.
+- Giữ US-01 → US-04.
+- Th&#234;m US-05 cho HR.
+- Th&#234;m US-06 cho DEV.
+- Th&#234;m US-07 cho role-aware workspace.
+- Bổ sung Acceptance Criteria tương ứng.
+- L&#224;m r&#245; cross-role data flow v&#224; scope boundary.
+
+## Guardrails
+
+- AI hỗ trợ, PM quyết định.
+- Simulation kh&#244;ng thay đổi ph&#226;n bổ thật.
+- Decision kh&#244;ng đồng nghĩa Successful Application.
+- Kh&#244;ng mở rộng RMS-AI th&#224;nh HRIS/ERP.
+- Kh&#244;ng chốt Auth/RBAC implementation.
+- Kh&#244;ng chốt availability/workload/bench/allocation semantics.
+
+## Validation
+
+- git diff --check — PASS
+- git diff --cached --check — PASS
+- Requirement consistency audit — PASS</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-20"><h2>PR #20 · feat: add three-role workspace prototype</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/20">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>10/18/2026 16:47:15</dd>
+<dt>Cập nhật (UTC)</dt><dd>10/18/2026 16:47:30</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>10/18/2026 16:47:30</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>10/18/2026 16:47:30</dd>
+<dt>Nh&#225;nh</dt><dd>feat/add-three-role-workspaces → main</dd>
+<dt>Head SHA</dt><dd>5effe2c1638a41ebc6f4f7b1f5e0a8b937884d73</dd>
+<dt>Base SHA</dt><dd>41db43e31f66cd32bf451d80eae7c74d8ef3d773</dd>
+<dt>Merge commit SHA</dt><dd>1fa4d4768622d9c0a6c9b1d316ac554367fb429d</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-21"><h2>PR #21 · Cập nhật giao diện v&#224; đề xuất nh&#226;n sự theo kỹ năng, giờ trống</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/21">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>11/19/2026 08:10:30</dd>
+<dt>Cập nhật (UTC)</dt><dd>11/19/2026 08:10:48</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>11/19/2026 08:10:48</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>11/19/2026 08:10:48</dd>
+<dt>Nh&#225;nh</dt><dd>feat/pm-resource-recommendations → main</dd>
+<dt>Head SHA</dt><dd>83e13b019bef169628f709c96aa962ca87ccf08b</dd>
+<dt>Base SHA</dt><dd>ff1ab1f4e1b4650e5487635e39ce66f8b38f03b2</dd>
+<dt>Merge commit SHA</dt><dd>616f4173934e93d468a8b6a9d984d7e1a14a9c1a</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>Cập nhật giao diện PM, HR v&#224; DEV. PM c&#243; thể t&#236;m nh&#226;n sự theo kỹ năng, tuần v&#224; số giờ cần hỗ trợ từ m&#224;n chi tiết dự &#225;n. Mỗi ứng vi&#234;n l&#224; một phương &#225;n ri&#234;ng. Hệ thống chỉ đọc giờ trống khi lập đề xuất.
+
+Kiểm thử do t&#225;c giả chạy tr&#234;n milestone gồm 55 unit test v&#224; 11 e2e backend, 10 test frontend, build v&#224; lint hai ph&#237;a. Smoke test tr&#234;n MySQL cho kết quả An M&#226;y đ&#225;p ứng 8/8 giờ v&#224; B&#236;nh Sương 4/8 giờ.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-22"><h2>PR #22 · chore: finalize Spec Kit adoption for RMS-AI</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/22">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>11/24/2026 17:14:17</dd>
+<dt>Cập nhật (UTC)</dt><dd>11/24/2026 17:15:23</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>11/24/2026 17:15:23</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>11/24/2026 17:15:23</dd>
+<dt>Nh&#225;nh</dt><dd>chore/adopt-spec-kit → main</dd>
+<dt>Head SHA</dt><dd>6b1add100059e2fd7f73608a91592d61638f5648</dd>
+<dt>Base SHA</dt><dd>616f4173934e93d468a8b6a9d984d7e1a14a9c1a</dd>
+<dt>Merge commit SHA</dt><dd>e45d4c6c5532dc578787f40127be21f0351de512</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+- T&#237;ch hợp GitHub Spec Kit 1.4.4 cho Codex, ph&#234; chuẩn Constitution 1.0.0 v&#224; ghi nhận Hybrid SDD.
+- Giữ LF cho scaffold do manifest quản l&#253;. Cập nhật README, tiến độ học phần v&#224; quyết định What-if ở phạm vi PROPOSED DEMO.
+- Diff gồm 37 file cấu h&#236;nh v&#224; t&#224;i liệu đ&#227; được duyệt.
+
+## Kiểm tra
+
+- Staged diff v&#224; `git diff --cached --check` đạt. Checkout c&#225;ch ly giữ 22/22 SHA-256, `specify integration status` trả `ok`.
+- AI service trong `.venv` đạt `pip check`, 9/9 unit test v&#224; 5/5 smoke HTTP. Kiểm tra kết nối v&#224; schema MariaDB dev chỉ đọc đạt.
+- Mốc n&#224;y kết th&#250;c ở hồ sơ t&#237;ch hợp. What-if chưa triển khai.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-23"><h2>PR #23 · feat: add read-only What-if resource allocation simulation</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/23">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>11/24/2026 18:10:16</dd>
+<dt>Cập nhật (UTC)</dt><dd>11/24/2026 18:11:12</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>11/24/2026 18:11:12</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>11/24/2026 18:11:11</dd>
+<dt>Nh&#225;nh</dt><dd>codex/001-what-if-simulation → main</dd>
+<dt>Head SHA</dt><dd>c6440b0dcad90291c42653690762f1d15ce5b209</dd>
+<dt>Base SHA</dt><dd>e45d4c6c5532dc578787f40127be21f0351de512</dd>
+<dt>Merge commit SHA</dt><dd>75404caf5de104dd0e1fb15e232e9bd4f2101776</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+- What-if 001 từ đề xuất nh&#226;n sự của dự &#225;n đến kết quả m&#244; phỏng chỉ đọc.
+- Giữ phạm vi 33 file đ&#227; duyệt ở Gate 3, gồm 8 artifact Spec Kit.
+
+## Bằng chứng
+- Gate 3 đ&#227; ph&#234; duyệt. Regression trước đ&#243;: Backend unit 83/83, HTTP E2E 16/16, Frontend 27/27, build v&#224; lint đều đạt.
+- Smoke sau bản sửa timeout chạy tr&#234;n Chrome, NestJS v&#224; MariaDB dev. Timeout khoảng 10 gi&#226;y giữ đầu v&#224;o, retry th&#224;nh c&#244;ng, phản hồi muộn kh&#244;ng ghi đ&#232; kết quả mới. SHA-256 c&#225;c h&#224;ng nguồn trước/sau tr&#249;ng nhau. Bằng chứng được ghi trong Chapter 8.
+- Staged diff, whitespace v&#224; phạm vi đ&#227; kiểm tra.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-24"><h2>PR #24 · Milestone 002 — Authentication &amp; RBAC</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/24">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>11/25/2026 18:25:57</dd>
+<dt>Cập nhật (UTC)</dt><dd>11/25/2026 18:26:53</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>11/25/2026 18:26:53</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>11/25/2026 18:26:52</dd>
+<dt>Nh&#225;nh</dt><dd>codex/002-auth-rbac → main</dd>
+<dt>Head SHA</dt><dd>531d25928adee35df0917d1773e39aaa65a1acad</dd>
+<dt>Base SHA</dt><dd>75404caf5de104dd0e1fb15e232e9bd4f2101776</dd>
+<dt>Merge commit SHA</dt><dd>cd9d810838dee350d862a0d2c324f30dedeabef1</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Milestone 002 — Authentication &amp; RBAC
+
+Gate 3 đ&#227; được người phụ tr&#225;ch ph&#234; duyệt. Ho&#224;n th&#224;nh **34/34 t&#225;c vụ**, với 94 tệp đ&#227; review v&#224; đủ 8 artifact Spec Kit.
+
+- T&#237;ch hợp Login/Logout, phi&#234;n opaque c&#243; thu hồi, scrypt, giới hạn lượt đăng nhập v&#224; kiểm tra Origin.
+- Backend thực thi role PM/HR/DEV v&#224; quyền Project qua Sprint/Task. What-if vẫn chỉ đọc v&#224; kiểm quyền Project trước khi kiểm proof.
+- Th&#234;m x&#225;c thực dịch vụ FastAPI v&#224; giữ model Risk hiện c&#243;.
+
+## Kiểm chứng
+
+- **167/167 test tự động đạt**. Backend unit 96/96, HTTP E2E với test double 27/27, Frontend 34/34, FastAPI 10/10. Bảo to&#224;n **126 ca hồi quy baseline**. Build v&#224; lint hai ph&#237;a đạt.
+- **25/25 endpoint NestJS**, **73 lượt HTTP runtime**. Chrome kiểm PM, HR v&#224; DEV tr&#234;n MariaDB clone.
+- Migration cộng th&#234;m tr&#234;n `rms_ai_auth002_clone` v&#224; `rms_ai_auth002_recovery`. Snapshot s&#225;u bảng nghiệp vụ khớp trước/sau, kể cả sau khi chạy lại DDL bị gi&#225;n đoạn. Database dev gốc chưa chạy migration.
+- Thuộc t&#237;nh cookie HTTPS được kiểm qua HTTP E2E. Runtime Chrome d&#249;ng loopback. Hạn mức đăng nhập trong bộ nhớ &#225;p dụng cho MVP chạy **một Backend process**.
+
+[Bằng chứng Gate 3](https://github.com/CongHien05/rms-ai/blob/531d25928adee35df0917d1773e39aaa65a1acad/chapter-08-ai-software-testing/README.md#kiểm-chứng-authentication--rbac-002-2026-11-26) &#183; [Danh s&#225;ch 94 tệp](https://github.com/CongHien05/rms-ai/blob/531d25928adee35df0917d1773e39aaa65a1acad/chapter-09-ai-technical-documentation/README.md#danh-s&#225;ch-dự-kiến-commit)</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-25"><h2>PR #25 · feat(decisions): implement persistent PM decision workflow</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/25">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>11/26/2026 15:40:32</dd>
+<dt>Cập nhật (UTC)</dt><dd>11/26/2026 15:41:11</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>11/26/2026 15:41:11</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>11/26/2026 15:41:11</dd>
+<dt>Nh&#225;nh</dt><dd>codex/003-pm-decision-workflow → main</dd>
+<dt>Head SHA</dt><dd>86318b5526822fddf0a0e6ed723758ddb16b87a1</dd>
+<dt>Base SHA</dt><dd>cd9d810838dee350d862a0d2c324f30dedeabef1</dd>
+<dt>Merge commit SHA</dt><dd>b5c5dde5c4f5f3996467bed23409c96fd9799f9d</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+- Milestone 003, Gate 3 đ&#227; được duyệt. Baseline `cd9d810838dee350d862a0d2c324f30dedeabef1`. Phạm vi 52 file, gồm 8 artifact Spec Kit.
+- PM c&#243; thể ACCEPT hoặc REJECT lượt What-if đủ điều kiện. Backend x&#225;c minh bằng chứng c&#243; chữ k&#253;, kiểm danh t&#237;nh, quyền Project, availability v&#224; Skill trước khi ghi mới. Lịch sử giữ PM quyết định ban đầu v&#224; hiển thị cho PM hiện phụ tr&#225;ch.
+- ACCEPT v&#224; REJECT chỉ ghi quyết định. Cả hai giữ nguy&#234;n dữ liệu nguồn lực v&#224; ph&#226;n bổ thật.
+
+## Minh chứng Gate 3
+
+- 20/20 task, 188/188 automated tests đạt, bảo to&#224;n 167 ca hồi quy baseline. Backend v&#224; Frontend đạt build v&#224; lint.
+- 16/16 AT v&#224; 4/4 SC đạt. Đ&#227; chạy 53 lượt HTTP runtime tr&#234;n NestJS v&#224; MariaDB, c&#249;ng luồng Chrome qua Vite.
+- Migration cộng th&#234;m v&#224; chạy lại sau gi&#225;n đoạn DDL bảo to&#224;n 8/8 bảng tr&#234;n MariaDB clone. Database dev gốc chưa migration.
+- C&#249;ng lựa chọn đồng thời trả 201/200, lựa chọn đối nghịch trả 201/409, mỗi lượt lưu một bản ghi. Đ&#227; kiểm rollback, restart v&#224; retry idempotent sau khi mất phản hồi v&#224; availability thay đổi.
+- Kiểm tra diff v&#224; whitespace đạt. Kịch bản tạo lỗi chỉ d&#249;ng trong bộ thử nghiệm tr&#234;n clone.
+
+[Minh chứng kiểm thử](chapter-08-ai-software-testing/README.md#kiểm-chứng-pm-decision-workflow-003-2026-11-26) &#183; [B&#224;n giao Gate 3](chapter-09-ai-technical-documentation/README.md#b&#224;n-giao-gate-3-pm-decision-workflow-003-2026-11-26)</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-26"><h2>PR #26 · feat(allocations): apply accepted PM decisions atomically</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/26">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>11/27/2026 03:49:53</dd>
+<dt>Cập nhật (UTC)</dt><dd>11/27/2026 03:50:38</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>11/27/2026 03:50:38</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>11/27/2026 03:50:38</dd>
+<dt>Nh&#225;nh</dt><dd>codex/006-apply-allocation → main</dd>
+<dt>Head SHA</dt><dd>902b70fb511dae6813f4443b3e099c0ebe87d2f2</dd>
+<dt>Base SHA</dt><dd>b5c5dde5c4f5f3996467bed23409c96fd9799f9d</dd>
+<dt>Merge commit SHA</dt><dd>9d78646968606f67d404c7c95e5a2ee7e4a95a1a</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+&#193;p dụng quyết định ACCEPT của PM v&#224;o ProjectAllocation bằng transaction. Phạm vi Gate 3 gồm 69 file, đủ 8 artifact Spec Kit v&#224; ho&#224;n th&#224;nh 24/24 task. AI Risk Prediction Enhancement 004 v&#224; Resource Optimization 005 vẫn ngo&#224;i phạm vi.
+
+## Minh chứng Gate 3
+
+- 201/201 automated tests đạt, gồm baseline hồi quy 188 test. Đạt 15/15 AT v&#224; 4/4 SC.
+- 70 lượt kiểm HTTP runtime tr&#234;n 30 endpoint NestJS. Đồng thời giữa hai Project trả 201/409. Đồng thời c&#249;ng decisionId trả 201/200 v&#224; c&#249;ng một allocation ID.
+- HR, Recommendation, What-if, PM Decision v&#224; Apply d&#249;ng ph&#233;p t&#237;nh giờ trống c&#242;n lại nhất qu&#225;n, giữ số thập ph&#226;n v&#224; ph&#226;n biệt dữ liệu thiếu, zero v&#224; &#226;m.
+- Evidence v2 được k&#253; cho Apply. Dữ liệu legacy vẫn tương th&#237;ch với luồng đọc v&#224; kh&#244;ng đủ điều kiện Apply.
+- Đ&#227; x&#225;c minh allocation/APPLIED nguy&#234;n tử, rollback, mất phản hồi sau commit, kết quả commit chưa x&#225;c nhận, reconciliation v&#224; retry sau restart.
+- Migration v&#224; kiểm chứng recovery tr&#234;n MariaDB clone bảo to&#224;n 9/9 bảng baseline. Database dev gốc chưa chạy migration.
+- Chrome runtime đạt ở 1280px v&#224; 390px.
+
+[Xem minh chứng kiểm thử](chapter-08-ai-software-testing/README.md#kiểm-chứng-apply-allocation-006-2026-11-27) &#183; [Xem b&#224;n giao Gate 3](chapter-09-ai-technical-documentation/README.md#b&#224;n-giao-gate-3-apply-allocation-006-2026-11-27)</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-27"><h2>PR #27 · feat(optimization): add exact resource allocation for PM projects</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/27">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CrissNguyenKhanh</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/03/2026 16:09:51</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/03/2026 16:10:45</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/03/2026 16:10:45</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/03/2026 16:10:45</dd>
+<dt>Nh&#225;nh</dt><dd>codex/005-resource-allocation-optimization → main</dd>
+<dt>Head SHA</dt><dd>b2281a5b49cd9e248673911caebc67b95ece5986</dd>
+<dt>Base SHA</dt><dd>9d78646968606f67d404c7c95e5a2ee7e4a95a1a</dd>
+<dt>Merge commit SHA</dt><dd>7ddfb09abe7f0f242255a61a6ef12a3647bf2e18</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Thay đổi
+
+- Th&#234;m API chỉ đọc v&#224; giao diện tối ưu nhiều Skill trong một tuần cho PM phụ tr&#225;ch Project.
+- D&#249;ng Dinic v&#224; BigInt, x&#225;c minh min-cut v&#224; ph&#226;n xử đồng hạng giữ nguy&#234;n tổng luồng.
+- Giữ D1–D4 v&#224; contract 001/003/006. Mỗi gợi &#253; đi qua What-if, ACCEPT v&#224; Apply ri&#234;ng. Bản nh&#225;p giữ kh&#243;a khi GET chỉ thấy `NOT_APPLIED` v&#224; chỉ giảm giờ một lần theo allocation ID đ&#227; x&#225;c nhận.
+
+## Kiểm thử v&#224; runtime
+
+- **286/286 test**: 179 Backend unit, 50 HTTP E2E, 47 Frontend v&#224; 10 AI. Build, lint v&#224; diff check đạt. M&#227; nguồn, test v&#224; manifest của commit khớp bằng chứng Final Review.
+- **100 lượt HTTP** tr&#234;n MariaDB clone. Kiểm tra Chrome 1280/390 px từ chia giờ đến Apply, GET đối chiếu v&#224; t&#237;nh lại. Giữ 31 route, 12 bảng v&#224; kh&#244;ng c&#243; migration.
+- B01–B03 v&#224; 64 ca seed khớp oracle. B02 đạt 10 giờ so với 8 giờ của mỗi baseline, tăng 25% tr&#234;n ri&#234;ng fixture đ&#243;.
+- Tại 500 Employee, 30 Skill v&#224; 15.000 cạnh, solver p95 101,91 ms v&#224; API p95 160,74 ms. Kiểm worker dừng thật với hạn 2 gi&#226;y.
+
+## Giới hạn
+
+- Benchmark chạy trong m&#244;i trường kiểm thử. B&#225;o c&#225;o giữ hai lượt solver đo chồng tải vượt ngưỡng (563,96 v&#224; 510,84 ms). Chưa benchmark production.
+- Maximum Flow tối ưu tổng giờ đ&#225;p ứng. Mốc AI Risk Prediction 004 vẫn chờ duyệt dataset.
+- Giờ exact kh&#244;ng round-trip qua 001 vẫn giữ trong 005 v&#224; chặn chuyển What-if c&#243; giải th&#237;ch.
+
+[Minh chứng kiểm thử](https://github.com/CongHien05/rms-ai/blob/b2281a5b49cd9e248673911caebc67b95ece5986/chapter-08-ai-software-testing/README.md#kiểm-chứng-resource-allocation-optimization-005-2026-12-03) &#183; [Kết quả benchmark](https://github.com/CongHien05/rms-ai/blob/b2281a5b49cd9e248673911caebc67b95ece5986/specs/005-resource-allocation-optimization/benchmark-results.md)</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-28"><h2>PR #28 · Milestone 004 — AI Risk Prediction Enhancement</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/28">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/04/2026 15:25:02</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/04/2026 15:26:04</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/04/2026 15:26:04</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/04/2026 15:26:03</dd>
+<dt>Nh&#225;nh</dt><dd>codex/004-ai-risk-prediction-enhancement → main</dd>
+<dt>Head SHA</dt><dd>8595bb2499f87e926201b07345e4fee581545e6d</dd>
+<dt>Base SHA</dt><dd>7ddfb09abe7f0f242255a61a6ef12a3647bf2e18</dd>
+<dt>Merge commit SHA</dt><dd>f259bc7727908c6ef2c9a0684f41c6a56cbe5848</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+- Hiển thị ước lượng c&#243; &#237;t nhất một Task đang mở tại ng&#224;y D, đến hạn trong D+1…D+7, chưa ho&#224;n th&#224;nh v&#224;o cuối ng&#224;y đến hạn. Runtime lấy snapshot l&#250;c PM đ&#225;nh gi&#225; v&#224; t&#237;nh ng&#224;y theo giờ Việt Nam.
+- Giữ `synthetic-logreg-v1` ở phạm vi **PROPOSED DEMO**. M&#244; h&#236;nh Logistic Regression được huấn luyện bằng dữ liệu tổng hợp. Hiệu năng v&#224; calibration tr&#234;n dữ liệu thật chưa được x&#225;c minh.
+- Th&#234;m explanation t&#249;y chọn khi `scored`. Mỗi đ&#243;ng g&#243;p c&#243; dấu bằng hệ số nh&#226;n gi&#225; trị feature của c&#249;ng lượt inference. Intercept v&#224; tổng đ&#243;ng g&#243;p t&#225;i tạo logit, sigmoid t&#225;i tạo x&#225;c suất. UI hiển thị yếu tố l&#224;m tăng hoặc giảm điểm m&#244; h&#236;nh, bỏ đ&#243;ng g&#243;p bằng 0 v&#224; tr&#225;nh diễn giải quan hệ nh&#226;n quả.
+- Giữ tương th&#237;ch API cũ/mới. NestJS v&#224; Frontend x&#225;c thực response. Core sai đi qua luồng lỗi v&#224; retry. Explanation thiếu hoặc sai vẫn giữ điểm hợp lệ.
+
+## Kiểm thử v&#224; nghiệm thu
+
+- **311/311 test** gồm 191 Backend unit, 52 Backend HTTP E2E, 53 Frontend v&#224; 15 AI Service. Build, lint v&#224; diff check đạt. Kiểm số học XAI khớp **1.734/1.734** snapshot.
+- Chrome E2E với Vite, NestJS, MariaDB v&#224; FastAPI thật kiểm scored, c&#225;c trạng th&#225;i kh&#244;ng chấm điểm, ba cấu h&#236;nh cũ/mới, chuyển Project, lỗi dịch vụ, retry v&#224; recovery. Invalid JSON v&#224; timeout d&#249;ng upstream HTTP double.
+- RBAC x&#225;c nhận quyền PM chủ Project v&#224; từ chối PM ngo&#224;i Project, HR, DEV. Số d&#242;ng v&#224; SHA-256 khớp trước/sau tr&#234;n cả bốn bảng nghiệp vụ trong khoảng đo Risk.
+- SHA-256 của `model.json`, `input-schema.json` v&#224; `metrics.json` giữ nguy&#234;n. Phạm vi đạt 13/13 t&#225;c vụ.
+
+## Post-MVP
+
+- AC-US-01-01 về dự b&#225;o b&#224;n giao Project vẫn mở.
+- Real-data training v&#224; đ&#225;nh gi&#225; calibration tr&#234;n dữ liệu thật thuộc Post-MVP.
+
+[Bằng chứng Final Review](https://github.com/CongHien05/rms-ai/blob/8595bb2499f87e926201b07345e4fee581545e6d/chapter-08-ai-software-testing/README.md#final-review-ai-risk-prediction-enhancement-004-2026-12-04) &#183; [Ma trận nghiệm thu](https://github.com/CongHien05/rms-ai/blob/8595bb2499f87e926201b07345e4fee581545e6d/specs/004-ai-risk-prediction-enhancement/plan.md#ma-trận-fr-acceptance-criteria-v&#224;-kiểm-thử)</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-29"><h2>PR #29 · Milestone 007 — MVP Finalization</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/29">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/04/2026 16:24:17</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/04/2026 16:25:05</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/04/2026 16:25:05</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/04/2026 16:25:05</dd>
+<dt>Nh&#225;nh</dt><dd>codex/007-mvp-finalization → main</dd>
+<dt>Head SHA</dt><dd>7ebcdd4c5e71ca8a11f65f64e8ea09d1ee449df9</dd>
+<dt>Base SHA</dt><dd>f259bc7727908c6ef2c9a0684f41c6a56cbe5848</dd>
+<dt>Merge commit SHA</dt><dd>e2400b8e11c1ad4c5e84d6ca2917a080b04ee2c4</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+- PM mặc định mở danh s&#225;ch Project thật. Prototype c&#243; lối v&#224;o ri&#234;ng v&#224; kh&#244;ng ghi dữ liệu nghiệp vụ.
+- Th&#234;m CLI fixture cho schema demo c&#244; lập, kiểm rollback v&#224; chạy lại. Deadline v&#224; tuần Availability được t&#237;nh theo ng&#224;y diễn tập ở Việt Nam.
+- Gom nh&#243;m thao t&#225;c lịch sử, đồng bộ README v&#224; Chapter 3–9, th&#234;m kiến tr&#250;c, ERD, sequence, runbook Windows v&#224; kịch bản bảo vệ.
+
+## Nghiệm thu v&#224; demo
+
+- 14/14 t&#225;c vụ, 4/4 P0, 2/2 P1. P2 deferred. **317/317 test**, build/lint đạt, ba SHA-256 artifact giữ nguy&#234;n.
+- Browser E2E d&#249;ng Chrome, Vite, NestJS, MariaDB v&#224; FastAPI thật. C&#249;ng Project đi qua Risk/XAI, Recommendation/Optimization, What-if, quyết định, Apply v&#224; reload. Kiểm RBAC, Apply replay, quỹ giờ HR v&#224; workspace DEV.
+
+## Giới hạn
+
+- AC-US-01-01 **OPEN**, AC-US-05-02 **PARTIAL**, AC-US-06-02 **NOT IMPLEMENTED**.
+- Real-data training v&#224; calibration thuộc Post-MVP. Repo chưa c&#243; rubric ch&#237;nh thức để x&#225;c minh to&#224;n bộ ti&#234;u ch&#237; học phần.
+
+[Bằng chứng Gate 3](https://github.com/CongHien05/rms-ai/blob/7ebcdd4c5e71ca8a11f65f64e8ea09d1ee449df9/chapter-08-ai-software-testing/README.md#milestone-007--kiểm-chứng-gate-3) &#183; [Kịch bản bảo vệ](https://github.com/CongHien05/rms-ai/blob/7ebcdd4c5e71ca8a11f65f64e8ea09d1ee449df9/specs/007-mvp-finalization/demo-rehearsal.md)</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-30"><h2>PR #30 · Milestone 008 — RMS-AI Workspace V4</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/30">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CrissNguyenKhanh</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/05/2026 05:47:40</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/05/2026 05:48:01</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/05/2026 05:48:01</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/05/2026 05:48:01</dd>
+<dt>Nh&#225;nh</dt><dd>codex/008-professional-ui-ux → main</dd>
+<dt>Head SHA</dt><dd>459213d39aa91d769623c9c960fd52326e5b9de3</dd>
+<dt>Base SHA</dt><dd>e2400b8e11c1ad4c5e84d6ca2917a080b04ee2c4</dd>
+<dt>Merge commit SHA</dt><dd>61173abff4779f022e507abf5618d7e72c03fb5c</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+- Ph&#225;t h&#224;nh giao diện V4 đ&#227; được Technical Lead duyệt cho PM, HR v&#224; DEV.
+- Cập nhật hồ sơ 008 v&#224; CLI seed showcase local k&#232;m test.
+
+## Final Review
+
+- Commit `459213d39aa91d769623c9c960fd52326e5b9de3`, c&#226;y Git `7a5978d0f60bec8b7212cefa056fe59def74494e`.
+- 326/326 ca đạt tr&#234;n snapshot release. Frontend 61, Backend unit 198, Backend HTTP E2E 52, AI 15.
+- Frontend v&#224; Backend build/lint đạt. Ba SHA-256 AI khớp tham chiếu 004.
+- Chrome 158 chạy lại luồng PM, HR v&#224; DEV tr&#234;n MariaDB 10.4.32 showcase ri&#234;ng với Vite, NestJS v&#224; FastAPI. Kiểm What-if, ACCEPT/REJECT, Apply, replay, reload, lịch sử v&#224; quỹ 16/2/14 giờ. Kiểm 45 ảnh tại 1920, 1366 v&#224; 390 px.
+- Kiểm phạm vi 49 tệp, li&#234;n kết t&#224;i liệu v&#224; whitespace. Hồ sơ Audit 009 được giữ tại local để b&#224;n giao ri&#234;ng.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-31"><h2>PR #31 · Milestone 009 — HR &amp; DEV Workspace Completion</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/31">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CrissNguyenKhanh</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/05/2026 06:38:14</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/05/2026 06:38:40</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/05/2026 06:38:39</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/05/2026 06:38:39</dd>
+<dt>Nh&#225;nh</dt><dd>codex/009-hr-dev-workspace → main</dd>
+<dt>Head SHA</dt><dd>4f5dd706f2155f7fabe0f13c54a86b0b539fb57f</dd>
+<dt>Base SHA</dt><dd>61173abff4779f022e507abf5618d7e72c03fb5c</dd>
+<dt>Merge commit SHA</dt><dd>3383bc3bb0f1a018d7b9e2ed909d51559b442565</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi P0
+
+- HR tạo Employee/Skill, gắn Skill v&#224; cập nhật Availability tuần hiện tại. Recommendation v&#224; Optimization đọc dữ liệu mới sau commit.
+- DEV đọc quỹ giờ v&#224; Allocation đ&#227; Apply của m&#236;nh. Principal cung cấp Employee identity. Chỉ chiếu t&#234;n Project/Skill của d&#242;ng ph&#226;n bổ thuộc ch&#237;nh DEV. Quyền Project/Sprint/Task v&#224; quyết định PM giữ nguy&#234;n.
+- 14/14 t&#225;c vụ v&#224; 13/13 ca nghiệm thu P0. Giao diện giữ Design System V4.
+
+## Transaction v&#224; t&#237;nh nhất qu&#225;n
+
+- HR PATCH v&#224; Apply kh&#243;a c&#249;ng h&#224;ng Employee. Sau khi lấy kh&#243;a, HR kiểm lại tuần, gi&#225; trị kỳ vọng v&#224; tổng Allocation bằng decimal exact. Kiểm 0 kh&#225;c chưa khai b&#225;o, legacy 0,301 giờ, cả hai thứ tự tranh kh&#243;a, rollback, lock timeout v&#224; request chờ kh&#243;a qua mốc đổi tuần.
+- Slot tương lai legacy được giữ. Rollover giữ Allocation lịch sử. Khi khai b&#225;o lịch sử hết hiệu lực, declared/remaining trả null.
+- Giữ semantics 001/003/005/006. Quyết định stale bị chặn khi d&#249;ng để Apply. Replay Apply đ&#227; th&#224;nh c&#244;ng trả c&#249;ng ID. REJECT, ACCEPT chưa Apply v&#224; Apply thất bại kh&#244;ng xuất hiện như Allocation của DEV.
+
+## Final Review
+
+- Baseline `61173abff4779f022e507abf5618d7e72c03fb5c`, commit ứng vi&#234;n `4f5dd706f2155f7fabe0f13c54a86b0b539fb57f`, tree `f7f39e49692791737e57271ec5f19addb3b7d9ea`.
+- 343/343 test đạt, giữ 326 ca baseline. Build/lint Frontend v&#224; Backend đạt. Ba SHA-256 Windows khớp 004 v&#224; blob AI tr&#249;ng baseline.
+- Chạy lại MariaDB 10.4.32 v&#224; Chrome 158 với hai showcase ri&#234;ng. Luồng HR → PM Risk, Recommendation/Optimization, What-if, ACCEPT v&#224; Apply → DEV, kiểm sau reload: 11 giờ khai b&#225;o, 2 giờ ph&#226;n bổ, 9 giờ c&#242;n lại. DEV thứ hai kh&#244;ng thấy ph&#226;n bổ của người kh&#225;c. Lưu 10 ảnh 1366&#215;768 v&#224; 390&#215;844.
+- Kiểm whitespace, 143 li&#234;n kết/anchor v&#224; 48 tệp thuộc phạm vi. Cấu h&#236;nh m&#225;y, credentials, dump, cache v&#224; ảnh chạy thử giữ ngo&#224;i Git.
+
+## Giới hạn
+
+AC-US-05-02 đạt trong phạm vi 009. AC-US-06-02 vẫn OPEN cho 010 v&#224; AC-US-06-04 chưa triển khai. Rename/unlink deferred. Availability ghi một slot tuần hiện tại. Huấn luyện v&#224; hiệu chỉnh AI tr&#234;n dữ liệu thật thuộc Post-MVP.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-32"><h2>PR #32 · Milestone 010 — Task Assignment &amp; Closed-loop Workflow</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/32">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/05/2026 07:49:25</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/05/2026 07:49:58</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/05/2026 07:49:58</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/05/2026 07:49:58</dd>
+<dt>Nh&#225;nh</dt><dd>codex/010-task-assignment-closed-loop → main</dd>
+<dt>Head SHA</dt><dd>aef60dfa2dd21d45b1c2ff0803227b9b3238834b</dd>
+<dt>Base SHA</dt><dd>3383bc3bb0f1a018d7b9e2ed909d51559b442565</dd>
+<dt>Merge commit SHA</dt><dd>f1028ec6b613240cf6fd286263b3a528703a6637</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi v&#224; y&#234;u cầu
+
+- PM chủ Project giao, đổi hoặc bỏ một assignee tr&#234;n Task chưa DONE. Employee nhận mới c&#243; t&#224;i khoản DEV hoạt động v&#224; Allocation đ&#227; Apply của đ&#250;ng Project trong tuần Việt Nam hiện tại.
+- DEV xem Task của m&#236;nh v&#224; cập nhật status theo ma trận. AC-US-06-02 v&#224; AC-US-06-04 đạt trong phạm vi 010. AC-US-05-02 đạt trong phạm vi 009.
+
+## Migration, concurrency v&#224; RBAC
+
+- Clone MariaDB 10.4.32 n&#226;ng từ 8 l&#234;n 9 migration. Giữ 18 Task legacy chưa ph&#226;n c&#244;ng v&#224; Allocation lịch sử. Kiểm FK/index, snapshot restore, down/up, recovery v&#224; fixture 007, showcase 008/009. Schema down c&#243; thể x&#243;a Assignment/revision mới. Kh&#244;i phục production cần backup/restore đ&#227; kiểm chứng.
+- Mọi đường ghi Task x&#225;c minh scope dưới kh&#243;a v&#224; y&#234;u cầu expectedRevision. Kiểm cả hai thứ tự PM edit/reassign/unassign v&#224; DEV update, stale 409, mất ph&#226;n c&#244;ng 404, no-op, rollback, timeout v&#224; chuyển tuần. Apply v&#224; Availability giữ dữ liệu v&#224; quy tr&#236;nh hiện h&#224;nh.
+- PM PATCH, Frontend v&#224; caller/test đ&#227; đồng bộ revision. C&#225;c assertion ownership, Task/Sprint, status, deadline, giờ v&#224; omit/null của 343 test baseline được giữ.
+
+## Kiểm chứng
+
+- 18/18 task P0, 11/11 FR, 11/11 AC v&#224; 16/16 AT. 347/347 automated tests, build/lint Frontend/Backend, ba checksum AI v&#224; kiểm diff/link đạt.
+- Manifest đ&#227; khớp 276 tệp nguồn/kiểm thử v&#224; 10 tệp bằng chứng. Kết quả Gate 3 tr&#234;n MariaDB v&#224; Chrome/FastAPI &#225;p dụng cho m&#227; ứng vi&#234;n. B&#225;o c&#225;o chi tiết tại Chapter 8.
+- Chrome ba vai tr&#242; x&#225;c minh Recommendation/Optimization, What-if, ACCEPT, Apply, Assignment, DEV chuyển DONE v&#224; PM refresh. Sprint 0/2 → 1/2. Hai snapshot tr&#234;n c&#249;ng Project cho kết quả scored 56,96% v&#224; 17,01% với fixture synthetic. Giữ nh&#227;n kết quả cũ v&#224; kh&#244;ng ghi Allocation/Availability từ Task.
+
+## B&#224;n giao
+
+Project delivery prediction c&#242;n OPEN. Availability nhiều tuần chưa hỗ trợ. HR rename/unlink deferred. Huấn luyện v&#224; hiệu chỉnh AI bằng dữ liệu thật thuộc Post-MVP. Feature &amp; UI Freeze c&#243; hiệu lực sau merge đ&#227; x&#225;c minh. Hồ sơ local gồm JSON, manifest v&#224; t&#225;m ảnh, giữ ngo&#224;i Git.
+</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-33"><h2>PR #33 · RMS-AI final documentation release</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/33">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/05/2026 19:43:24</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/05/2026 19:43:29</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/05/2026 19:43:29</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/05/2026 19:43:29</dd>
+<dt>Nh&#225;nh</dt><dd>codex/final-product-documentation → main</dd>
+<dt>Head SHA</dt><dd>6b866c4a4e02268b569e005581f3b789e607074c</dd>
+<dt>Base SHA</dt><dd>f1028ec6b613240cf6fd286263b3a528703a6637</dd>
+<dt>Merge commit SHA</dt><dd>1f532f361fc3505e9c2df6d3502634da7317bb9b</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+Đồng bộ README, COURSE_PROGRESS, truy vết y&#234;u cầu 010 v&#224; hướng dẫn khởi động, diễn tập, b&#224;n giao. Giữ nội dung lịch sử 007 v&#224; c&#225;c giới hạn Post-MVP. Feature &amp; UI Freeze tiếp tục c&#243; hiệu lực.
+
+## Kiểm chứng
+
+- 11 tệp Markdown, 201 li&#234;n kết nội bộ v&#224; git diff --check đạt.
+- C&#226;y m&#227; ứng dụng, schema v&#224; ba artifact AI khớp release 010. T&#225;i sử dụng bằng chứng 347/347 tests.
+- T&#224;i khoản, mật khẩu, dump, cấu h&#236;nh v&#224; evidence local nằm ngo&#224;i PR.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-34"><h2>PR #34 · Milestone 011 — AI Risk Intelligence &amp; Portfolio Dashboard</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/34">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/05/2026 20:53:36</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/05/2026 20:53:55</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/05/2026 20:53:55</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/05/2026 20:53:55</dd>
+<dt>Nh&#225;nh</dt><dd>codex/011-ai-risk-intelligence → main</dd>
+<dt>Head SHA</dt><dd>9b09288c20ed0e152d14a8ff30145e884d1948d0</dd>
+<dt>Base SHA</dt><dd>1f532f361fc3505e9c2df6d3502634da7317bb9b</dd>
+<dt>Merge commit SHA</dt><dd>527a20eb294881a7bf48517cfa0eb9f8783397b1</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Y&#234;u cầu v&#224; phạm vi P0
+
+- 16/16 task, 13/13 FR/AC v&#224; 20/20 AT. Lưu v&#224; xem lại assessment, detail/XAI, comparison, trend v&#224; Portfolio Dashboard V4.
+- Portfolio chỉ tổng hợp Project của PM đang đăng nhập, gồm Sprint/Task, tiến độ DONE v&#224; latest assessment. Đường đọc chỉ d&#249;ng dữ liệu đ&#227; lưu. Prototype giữ lối v&#224;o ri&#234;ng.
+
+## Migration, persistence v&#224; concurrency
+
+- `AddRiskAssessments1791280000000` n&#226;ng schema 010 từ 9 l&#234;n 10 migration. &#193;p dụng trước Backend 011. Đ&#227; kiểm backup/restore, down/up, kh&#243;a ngoại, chỉ mục, unique v&#224; digest dữ liệu legacy tr&#234;n clone.
+- Lưu immutable assessment, canonical bytes/SHA-256, provenance v&#224; timestamp. Inference thực thi ngo&#224;i transaction ghi. Chỉ trả th&#224;nh c&#244;ng sau commit. `down` x&#243;a lịch sử 011, ưu ti&#234;n giữ schema additive khi rollback ứng dụng.
+- Unique Project–Actor–Request giới hạn một bản ghi đ&#227; commit. Đ&#227; kiểm duplicate, replay, lỗi ghi v&#224; mất x&#225;c nhận commit. Latest theo capture timestamp v&#224; ID.
+
+## Freshness v&#224; RBAC
+
+- Freshness theo snapshot, ng&#224;y Việt Nam v&#224; model/schema tại thời điểm đọc. PM owner mới đọc được history/detail/comparison. Giữ tương th&#237;ch caller 010 v&#224; c&#225;ch ly PM/HR/DEV.
+- So s&#225;nh định lượng chỉ khi tương th&#237;ch. Unscored giữ x&#225;c suất trống v&#224; ngắt trend. XAI diễn giải điểm m&#244; h&#236;nh, chưa x&#225;c lập quan hệ nh&#226;n quả.
+
+## Kiểm chứng v&#224; giới hạn
+
+- Gate 3 đạt **357/357** v&#224; giữ đủ 347 ca baseline. Final Review x&#225;c minh manifest, build/lint hai app, SHA-256 cả ba AI artifact v&#224; nội dung đ&#227; stage.
+- MariaDB/Chrome/FastAPI thật, cả hai chiều tương th&#237;ch 010/011. Final Review chạy th&#234;m DEV đổi trạng th&#225;i khi inference chờ, phản hồi lịch sử đến muộn khi đổi Project v&#224; đảo chiều comparison. Migration chỉ chạy tr&#234;n clone.
+- `synthetic-logreg-v1` giữ phạm vi demo Task D+1–D+7. Dự b&#225;o b&#224;n giao Project vẫn OPEN, chưa c&#243; scheduled inference v&#224; Availability nhiều tuần.
+
+[Release notes v&#224; Final Review](https://github.com/CongHien05/rms-ai/blob/9b09288c20ed0e152d14a8ff30145e884d1948d0/chapter-09-ai-technical-documentation/docs/milestone-011-release-notes.md)
+</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-35"><h2>PR #35 · Milestone 012 — Multi-week Resource Planning</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/35">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/05/2026 21:43:50</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/05/2026 21:44:46</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/05/2026 21:44:46</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/05/2026 21:44:46</dd>
+<dt>Nh&#225;nh</dt><dd>codex/012-multi-week-resource-planning → main</dd>
+<dt>Head SHA</dt><dd>c239a3082667237d9f0ec6ba4d12b8a944fb4b4b</dd>
+<dt>Base SHA</dt><dd>527a20eb294881a7bf48517cfa0eb9f8783397b1</dd>
+<dt>Merge commit SHA</dt><dd>e7a623051e105c58b0ce1ebcca58428c332d11b2</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+- Ho&#224;n tất D012-01–D012-06 tr&#234;n baseline 011 `527a20eb294881a7bf48517cfa0eb9f8783397b1`. Đạt 18/18 P0, 13/13 FR/AC v&#224; 20/20 AT.
+- HR duy tr&#236; quỹ Employee–Week cho W0…W+3 theo giờ Việt Nam. Dashboard tổng hợp bốn tuần, gồm quỹ đ&#227; khai b&#225;o, Allocation của to&#224;n roster, remaining, tỷ lệ v&#224; c&#225;c trạng th&#225;i capacity.
+- PM chọn tuần chung cho Recommendation, Optimization v&#224; What-if. Future Apply giữ tuần từ Decision v&#224; c&#249;ng receipt khi replay. DEV đọc quỹ v&#224; Allocation theo Employee từ phi&#234;n. Task Assignment chỉ d&#249;ng Allocation tuần hiện tại.
+
+## Dữ liệu, concurrency v&#224; tương th&#237;ch
+- Migration additive 10→11 d&#249;ng PK gh&#233;p, FK RESTRICT, index theo tuần v&#224; backfill exact. Đ&#227; kiểm clone 011 giữ `0.301h`, zero/missing, dữ liệu lịch sử, Task Assignment v&#224; Risk Assessment. Backup/restore, rollback trước delta v&#224; migrate lại đều đạt. Guard từ chối rollback khi c&#243; th&#234;m tuần, revision đổi hoặc digest lệch.
+- Account → Employee vẫn l&#224; thứ tự kh&#243;a HR. Apply d&#249;ng c&#249;ng Employee row lock, kiểm quỹ exact v&#224; giữ idempotency. Revision chặn ABA. MariaDB x&#225;c nhận lock waits, deadlock, lock timeout, rollover v&#224; đối chiếu lost ACK.
+- UI 011 đọc roster Backend 012, writer thiếu revision nhận 428. UI 012 đọc được Backend 011 v&#224; kh&#243;a sửa quỹ khi thiếu revision. PM/DEV giữ hợp đồng API v&#224; RBAC hiện h&#224;nh.
+
+## Kiểm chứng
+- 364/364 test tự động gồm 71 Frontend, 223 Backend unit, 55 HTTP E2E d&#249;ng doubles v&#224; 15 AI. Giữ 357 ca baseline. Backend/Frontend build v&#224; lint, ba checksum AI, Git diff v&#224; 241 li&#234;n kết đều đạt.
+- Chrome 1366&#215;768 v&#224; 390 px với MariaDB 10.4.32 v&#224; FastAPI thật. X&#225;c minh HR → PM → Future Apply → HR/DEV, W0 giữ nguy&#234;n, 010 closed-loop v&#224; Risk History/XAI/Trend/Portfolio 011.
+- C&#226;y ứng vi&#234;n đ&#227; review `7c99f8d690e12e182d322da002b62cfba268f21f`. Xem [bảng 20 AT](https://github.com/CongHien05/rms-ai/blob/c239a3082667237d9f0ec6ba4d12b8a944fb4b4b/chapter-08-ai-software-testing/README.md#milestone-012--kiểm-chứng-gate-3) v&#224; [release notes](https://github.com/CongHien05/rms-ai/blob/c239a3082667237d9f0ec6ba4d12b8a944fb4b4b/chapter-09-ai-technical-documentation/docs/milestone-012-release-notes.md).
+
+## Giới hạn
+Project delivery prediction vẫn OPEN. Risk d&#249;ng `synthetic-logreg-v1`, real-data training/calibration thuộc Post-MVP. Scheduled inference chưa c&#243;. Solver chạy từng tuần v&#224; HR rename/unlink tiếp tục deferred.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-36"><h2>PR #36 · Enterprise UI/UX v&#224; dữ liệu demo RMS-AI</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/36">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/07/2026 14:10:31</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/07/2026 14:10:50</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/07/2026 14:10:50</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/07/2026 14:10:50</dd>
+<dt>Nh&#225;nh</dt><dd>feat/enterprise-ui-ux-showcase → main</dd>
+<dt>Head SHA</dt><dd>84b396ad738e15cf27d83194106cee0cbae4d8d9</dd>
+<dt>Base SHA</dt><dd>e7a623051e105c58b0ce1ebcca58428c332d11b2</dd>
+<dt>Merge commit SHA</dt><dd>39afb99c8c4fa766dbfee3a94b220ac13355f2c5</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre>## Phạm vi
+
+- Cập nhật giao diện PM, HR v&#224; DEV tr&#234;n nền Milestone 012.
+- Th&#234;m bộ dữ liệu Enterprise Showcase, script nạp v&#224; t&#224;i liệu t&#225;i lập.
+- X&#225;c nhận phi&#234;n API thuộc schema showcase đ&#227; chọn trước khi nạp dữ liệu. D&#249;ng `AI_SERVICE_URL` của Backend để kiểm tra FastAPI.
+
+## Kiểm chứng khi r&#224; so&#225;t
+
+- 368/368 test tự động đạt, gồm 75 frontend, 223 backend unit, 55 backend HTTP E2E v&#224; 15 AI. Frontend v&#224; backend đều đạt build/lint.
+- Ba ca smoke với HTTP local v&#224; kết nối DB giả lập đạt, gồm chặn lệch schema, tiếp tục khi đ&#250;ng schema v&#224; `--verify-only` chỉ đọc.
+- `git diff --check`, kiểm c&#250; ph&#225;p script v&#224; 202 đường dẫn tương đối trong t&#224;i liệu thay đổi đều đạt.
+- Kết quả browser v&#224; MariaDB thực tế được ghi trong b&#225;o c&#225;o của nh&#225;nh. Lượt r&#224; so&#225;t n&#224;y chưa chạy lại hai phần đ&#243;.</pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<article id="pr-37"><h2>PR #37 · Feat/enterprise UI ux showcase</h2><p><span class="badge">Merged tại nguồn</span> · <a href="https://github.com/CongHien05/rms-ai/pull/37">Xem PR gốc</a></p><dl>
+<dt>T&#225;c giả gốc</dt><dd>CongHien05</dd>
+<dt>Tạo l&#250;c (UTC)</dt><dd>12/07/2026 14:37:55</dd>
+<dt>Cập nhật (UTC)</dt><dd>12/07/2026 14:38:16</dd>
+<dt>Đ&#243;ng l&#250;c (UTC)</dt><dd>12/07/2026 14:38:16</dd>
+<dt>Merge l&#250;c (UTC)</dt><dd>12/07/2026 14:38:16</dd>
+<dt>Nh&#225;nh</dt><dd>feat/enterprise-ui-ux-showcase → main</dd>
+<dt>Head SHA</dt><dd>65c85f4e48ae5a0445701e3656a119acc3154b95</dd>
+<dt>Base SHA</dt><dd>39afb99c8c4fa766dbfee3a94b220ac13355f2c5</dd>
+<dt>Merge commit SHA</dt><dd>f46e9d6dfa068cdda6ea9ed032b27fc817308303</dd>
+</dl><h3>Mô tả gốc (Markdown)</h3><pre></pre><p class="top"><a href="#top">Về đầu trang</a></p></article>
+<footer class="muted">Bản lưu một lần trong RMS-Vibe. Nội dung gốc được giữ để đối chiếu; phát triển sau bàn giao diễn ra độc lập.</footer></body></html>
