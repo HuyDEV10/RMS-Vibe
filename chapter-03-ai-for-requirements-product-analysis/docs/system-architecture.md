@@ -44,7 +44,7 @@ Nguồn định hướng kỹ thuật:
 
 - `AGENTS.md`.
 - `README.md`.
-- `.local/HIEN_CODEX_PLAN.md`.
+- [Thông tin nhóm hiện hành](../../CONTRIBUTORS.md). Kế hoạch cục bộ trước bàn giao không được lưu trong repo; không dùng làm nguồn phân công hiện hành.
 - Mã nguồn và cấu hình hiện có trong `frontend/`, `backend/`, `ai-service/`.
 
 | Trạng thái | Ý nghĩa |

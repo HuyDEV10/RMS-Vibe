@@ -6,10 +6,11 @@ Tài liệu này mô tả thiết kế giao diện độ trung thực thấp cho
 MVP: PM chọn dự án, xem ước lượng rủi ro và các yếu tố giải thích chính, sau đó
 cân nhắc chuyển sang đề xuất nhân sự.
 
-Phạm vi của Hiền gồm Luồng người dùng của PM, Tổng quan rủi ro dự án và Chi tiết
+Phần thiết kế rủi ro do nhóm Nguyễn Đăng Đức Huy và Nguyễn Văn Khang phụ trách
+gồm Luồng người dùng của PM, Tổng quan rủi ro dự án và Chi tiết
 rủi ro dự án. Điểm kết thúc là hành động **Yêu cầu đề xuất nhân sự**. Kết quả đề
 xuất nhân sự, mô phỏng giả định và quyết định chấp nhận/từ chối thuộc phạm vi
-tiếp nối của Khánh.
+tiếp nối của nhóm.
 
 Đây là tài liệu yêu cầu và wireframe độ trung thực thấp, không phải đặc tả UI
 production. Tài liệu không xác nhận AI hoặc chức năng nghiệp vụ đã được triển
@@ -45,7 +46,7 @@ Bắt đầu
   -> Xem các yếu tố giải thích chính
   -> Quyết định có tiếp tục hay không
   -> Yêu cầu đề xuất nhân sự
-  -> Chuyển sang phạm vi của Khánh
+  -> Chuyển sang phạm vi tiếp nối của nhóm
 ```
 
 | Bước | PM nhìn thấy | PM thực hiện | Hệ thống phản hồi | Bước tiếp theo |
@@ -53,7 +54,7 @@ Bắt đầu
 | 1. Bắt đầu | Khu vực Rủi ro dự án và tập dự án được cung cấp; phạm vi dự án là TBD | Mở khu vực Rủi ro dự án | Hiển thị Tổng quan hoặc trạng thái chưa thể đánh giá | Xem Tổng quan |
 | 2. Tổng quan | Ngữ cảnh dự án và đánh giá rủi ro của từng dự án; cách biểu diễn rủi ro là TBD | Quét danh sách và chọn dự án cần điều tra | Ghi nhận dự án được chọn | Mở Chi tiết |
 | 3. Chi tiết | Ngữ cảnh dự án, đánh giá rủi ro và các yếu tố giải thích chính | Xem và hiểu kết quả ở mức sản phẩm | Giữ nguyên dữ liệu phân bổ, không tự quyết định thay PM | Cân nhắc tiếp tục |
-| 4. Chuyển tiếp | Hành động yêu cầu đề xuất nhân sự cho dự án hiện tại | Chọn **Yêu cầu đề xuất nhân sự** | Chuyển tiếp dự án đang được xem xét; không định nghĩa hợp đồng dữ liệu | Phạm vi của Khánh |
+| 4. Chuyển tiếp | Hành động yêu cầu đề xuất nhân sự cho dự án hiện tại | Chọn **Yêu cầu đề xuất nhân sự** | Chuyển tiếp dự án đang được xem xét; không định nghĩa hợp đồng dữ liệu | Phạm vi tiếp nối của nhóm |
 
 ## 4. Tổng quan rủi ro dự án
 
@@ -161,7 +162,7 @@ prototype không được dùng làm quyết định nghiệp vụ.
 
 ## 7. Chuyển sang Đề xuất nhân sự
 
-Điểm kết thúc phần Hiền là hành động **Yêu cầu đề xuất nhân sự** trên màn hình
+Điểm kết thúc phần thiết kế rủi ro là hành động **Yêu cầu đề xuất nhân sự** trên màn hình
 Chi tiết rủi ro dự án.
 
 Ngữ cảnh tối thiểu ở góc nhìn luồng là **dự án hiện đang được PM xem xét**. Tài
@@ -173,7 +174,7 @@ Prototype có thể cung cấp điều hướng phục vụ review nếu ghi rõ
 xác nhận quyền tiếp tục trong sản phẩm production.
 
 Phần tiếp theo — Đề xuất nhân sự, Mô phỏng giả định, xem tác động và Chấp
-nhận/Từ chối — thuộc phạm vi của Khánh.
+nhận/Từ chối — thuộc phạm vi tiếp nối của nhóm.
 
 ## 8. TBD / Câu hỏi mở
 

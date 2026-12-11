@@ -1,5 +1,7 @@
 # Chapter 6 — AI Lập trình
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 ## Triển khai Milestone 009
 
 Technical Lead duyệt Gate 2 và người phụ trách mở P0, hoãn rename và unlink.

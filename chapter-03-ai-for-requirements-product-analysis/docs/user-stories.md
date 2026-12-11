@@ -4,7 +4,7 @@
 
 Chuyển yêu cầu trong PRD thành nhu cầu, hành vi người dùng và User Stories phục vụ phân tích, kiểm thử và triển khai MVP sau khi các quyết định cần thiết được chốt. Đây không phải tài liệu thiết kế kỹ thuật.
 
-Tài liệu phân tích thuộc Chapter 3, phần việc của Khánh: nhu cầu người dùng, User Stories và Acceptance Criteria. Nguồn phạm vi là [PRD v0.1](PRD.md); tiêu chí tương ứng nằm trong [acceptance-criteria.md](acceptance-criteria.md).
+Tài liệu phân tích thuộc Chapter 3, phần việc của nhóm Nguyễn Đăng Đức Huy và Nguyễn Văn Khang: nhu cầu người dùng, User Stories và Acceptance Criteria. Nguồn phạm vi là [PRD v0.1](PRD.md); tiêu chí tương ứng nằm trong [acceptance-criteria.md](acceptance-criteria.md).
 
 PRD vẫn ghi trạng thái bản nháp; phạm vi v0.1 được người giao việc xác nhận đã được nhóm chốt. Tài liệu này không xác nhận chức năng đã được triển khai và không thay thế PRD. Việc duyệt kế hoạch phân tích không đồng nghĩa duyệt mọi hành vi đề xuất hoặc quyết định còn thiếu.
 

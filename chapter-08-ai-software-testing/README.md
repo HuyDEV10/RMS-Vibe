@@ -1,5 +1,7 @@
 # Chapter 8 — AI trong Kiểm thử Phần mềm
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 ## Milestone 012 — Kiểm chứng Gate 3
 
 **Gate 3 PASS · 06/12/2026.** Đạt 18/18 P0, 13/13 FR/AC và 20/20 AT trên baseline 011 `527a20e`. Bộ test tự động đạt **364/364**, gồm 357 ca baseline và 7 ca mới. Frontend 71, Backend unit 223, HTTP E2E dùng doubles 55, AI 15. Backend/Frontend build, lint và ba SHA-256 AI đạt. [Runner và lệnh](../specs/012-multi-week-resource-planning/quickstart.md) · [Release notes](../chapter-09-ai-technical-documentation/docs/milestone-012-release-notes.md).

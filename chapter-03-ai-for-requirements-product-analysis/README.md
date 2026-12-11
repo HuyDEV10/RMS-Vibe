@@ -1,5 +1,7 @@
 # Chapter 3 — AI trong Phân tích Yêu cầu & Sản phẩm
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 Các mốc dưới đây lưu quyết định và kết quả theo thời điểm review. Kết quả 011 bổ sung truy vết từ US-011-01–03 đến bằng chứng nghiệm thu. [Ma trận yêu cầu hiện hành 011](docs/mvp-traceability-current.md).
 
 ## Quyết định Gate 2 Milestone 010

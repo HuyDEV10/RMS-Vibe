@@ -1,9 +1,21 @@
 # Contributors & AI Tools Attribution
 
-## Thành viên phát triển & Quản lý dự án
+## Nhóm thực hiện hiện hành
 
-- **CongHien05** (`Công Hiền`) — Thiết kế kiến trúc, đặc tả Hybrid SDD, backend NestJS, AI service và duyệt nghiệm thu các milestone `001`–`012`.
-- **CRISS NGUYEN** — Đồng phát triển, phối hợp review và tích hợp nhánh phát hành UI/UX & Enterprise Showcase.
+Học phần **AI Product Development: End to End**; repository [HuyDEV10/RMS-Vibe](https://github.com/HuyDEV10/RMS-Vibe).
+
+| Thành viên | MSSV | GitHub |
+| :--- | :--- | :--- |
+| Nguyễn Đăng Đức Huy | 24IT104 | [HuyDEV10](https://github.com/HuyDEV10) |
+| Nguyễn Văn Khang | 23IT121 | [khgngx](https://github.com/khgngx) |
+
+Hai thành viên cùng phụ trách phát triển, rà soát, kiểm chứng và hoàn thiện dự án cùng hồ sơ học phần. Phân công chi tiết do nhóm thống nhất; tài liệu này không tự gán lại tác giả của từng commit hoặc các lần nghiệm thu trước bàn giao.
+
+## Phạm vi cập nhật thông tin nhóm
+
+Theo xác nhận của Nguyễn Đăng Đức Huy ngày 12/12/2026, hai thành viên trước bàn giao đã đồng ý cập nhật thông tin giới thiệu dự án sang nhóm hiện hành. Thông tin nhóm được dùng cho README, tài liệu học phần, metadata package và giao diện giới thiệu.
+
+Tên tác giả, URL, SHA, thời điểm và nội dung Issue/PR trong [hồ sơ bàn giao GitHub](docs/handover/github-history/README.txt) là dữ liệu nguồn lịch sử. Chúng không đại diện cho nhóm hiện hành. Lịch sử Git và ghi công công nghệ, thư viện, dữ liệu bên thứ ba giữ đúng nguồn; không diễn giải các minh chứng kiểm thử cũ thành kết quả nhóm vừa chạy lại.
 
 ## Công cụ AI tham gia xây dựng (`AI-Assisted Engineering`)
 

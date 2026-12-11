@@ -2,7 +2,7 @@
 
 **Gate 2 · 05/12/2026** · Nhánh `codex/009-hr-dev-workspace` · Baseline 008 `61173abff4779f022e507abf5618d7e72c03fb5c`.
 
-Người phụ trách xác nhận D1–D7 trong yêu cầu Gate 2 sau review có điều kiện của Technical Lead. 008 đã merge qua PR #30 và xác minh release. Tree `7a5978d0f60bec8b7212cefa056fe59def74494e` là cây đã đạt 326 ca, build/lint, Chrome và ba checksum AI. Đây là bằng chứng baseline. Các AC và AT của 009 chờ thực thi ở Gate 3. [GitHub merge](https://github.com/CongHien05/rms-ai/commit/61173abff4779f022e507abf5618d7e72c03fb5c) · [Gate 1 Audit](../../chapter-09-ai-technical-documentation/docs/milestone-009-hr-dev-audit.md) · [V4](../008-professional-ui-ux/visual-refinement-v4.md)
+Người phụ trách xác nhận D1–D7 trong yêu cầu Gate 2 sau review có điều kiện của Technical Lead. 008 đã merge qua PR #30 và xác minh release. Tree `7a5978d0f60bec8b7212cefa056fe59def74494e` là cây đã đạt 326 ca, build/lint, Chrome và ba checksum AI. Đây là bằng chứng baseline. Các AC và AT của 009 chờ thực thi ở Gate 3. [GitHub merge](https://github.com/HuyDEV10/RMS-Vibe/commit/61173abff4779f022e507abf5618d7e72c03fb5c) · [Gate 1 Audit](../../chapter-09-ai-technical-documentation/docs/milestone-009-hr-dev-audit.md) · [V4](../008-professional-ui-ux/visual-refinement-v4.md)
 
 ## Kịch bản người dùng và kiểm thử
 

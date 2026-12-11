@@ -1,3 +1,7 @@
+# RMS-AI Backend
+
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
@@ -190,13 +194,21 @@ Nest là dự án mã nguồn mở theo giấy phép MIT và được duy trì n
 cùng cộng đồng hỗ trợ. Xem [thông tin hỗ trợ NestJS](https://docs.nestjs.com/support)
 để biết thêm chi tiết.
 
-## Thông tin liên hệ
+## Liên hệ nhóm RMS-Vibe
 
-- Tác giả - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
+- Nguyễn Đăng Đức Huy — MSSV: 24IT104 — [HuyDEV10](https://github.com/HuyDEV10).
+- Nguyễn Văn Khang — MSSV: 23IT121 — [khgngx](https://github.com/khgngx).
+- Repository: [HuyDEV10/RMS-Vibe](https://github.com/HuyDEV10/RMS-Vibe).
+
+## Thông tin framework NestJS
+
+- Tác giả NestJS - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
 - Website - [https://nestjs.com](https://nestjs.com/)
 - Twitter - [@nestframework](https://twitter.com/nestframework)
 
-## Giấy phép
+## Giấy phép framework
+
+Metadata của RMS-AI Backend hiện là `UNLICENSED`; repo chưa có LICENSE chung. Thông tin dưới đây chỉ áp dụng cho framework NestJS.
 
 Nest sử dụng [giấy phép MIT](https://github.com/nestjs/nest/blob/master/LICENSE).
 

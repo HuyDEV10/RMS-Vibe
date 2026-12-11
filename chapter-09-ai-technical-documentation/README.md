@@ -1,5 +1,11 @@
 # Chapter 9 — AI trong việc sinh tài liệu kỹ thuật
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
+## Cập nhật thông tin nhóm (12/12/2026 · Đã được phép commit/push)
+
+Đã rà soát 540 tệp ở baseline, thống nhất thông tin Huy và Khang trên tài liệu, metadata và màn hình đăng nhập. Frontend đạt 75/75 test, lint, TypeScript và build bằng config loader native. Browser visual chưa xác minh do giới hạn môi trường. [Phạm vi, bằng chứng và giới hạn](docs/team-attribution-audit.md). Huy đã cho phép commit/push lên nhánh riêng; trạng thái milestone chức năng không đổi.
+
 ## Bàn giao Enterprise Showcase Data & Final Product Polish (2026-12-07 · Chờ review)
 
 - **Mục tiêu**: Mở rộng môi trường showcase `rms_ai_showcase_008_local` lên quy mô doanh nghiệp giả lập (`4` PM, `2` HR, `24` DEV, `30` Employee, `31` Skill, `20` Project, `73` Sprint, `360` Task, `106` Risk Assessment, `124` PM Decision, `96` Allocation) thông qua cơ chế chính thức của repository, kết hợp tối ưu UX bảng/tìm kiếm/lọc/phân trang/responsive cho dữ liệu lớn.

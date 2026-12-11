@@ -1,7 +1,8 @@
-# React + TypeScript + Vite
+# RMS-AI Frontend
 
-Thư mục này cung cấp cấu hình tối thiểu để chạy React trong Vite với HMR và một
-số quy tắc Oxlint.
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
+Frontend RMS-AI cung cấp workspace PM, HR và DEV, xây dựng bằng React, TypeScript và Vite. Cấu hình hỗ trợ HMR và Oxlint.
 
 Hiện có hai plugin chính thức:
 

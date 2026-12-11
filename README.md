@@ -16,6 +16,17 @@ Hệ thống quản lý nguồn lực, đánh giá rủi ro trễ hạn và hỗ
 
 ---
 
+## Nhóm thực hiện
+
+Học phần **AI Product Development: End to End**.
+
+| Thành viên | MSSV | GitHub |
+| :--- | :--- | :--- |
+| Nguyễn Đăng Đức Huy | 24IT104 | [HuyDEV10](https://github.com/HuyDEV10) |
+| Nguyễn Văn Khang | 23IT121 | [khgngx](https://github.com/khgngx) |
+
+Thông tin nhóm và phạm vi bàn giao: [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## Tổng quan
 
 Trong các dự án phần mềm, quản lý tiến độ và phân bổ nhân sự thường bị tách rời. PM có thể phát hiện Task có nguy cơ trễ hạn nhưng vẫn cần biết ai có kỹ năng phù hợp, còn bao nhiêu giờ làm việc và phương án điều chỉnh có khả thi hay không.
@@ -116,7 +127,7 @@ Tập kiểm thử gồm 424 snapshot có thể chấm điểm từ 145 dự án
 ## Cấu trúc repository
 
 ```text
-rms-ai/
+RMS-Vibe/
 ├── frontend/          # React / TypeScript / Vite
 ├── backend/           # NestJS / TypeORM / migrations / tests
 ├── ai-service/        # FastAPI / model artifacts / training / tests
@@ -137,8 +148,8 @@ Hướng dẫn dưới đây dành cho Windows PowerShell. Dùng Node.js 24 LTS 
 ### 1. Clone và cài đặt
 
 ```powershell
-git clone https://github.com/CongHien05/rms-ai.git
-cd rms-ai
+git clone https://github.com/HuyDEV10/RMS-Vibe.git
+cd RMS-Vibe
 
 cd backend
 npm ci --engine-strict
@@ -259,7 +270,7 @@ Kiểm thử MariaDB và Chrome cần môi trường cô lập như [Quickstart 
 
 ## Hồ sơ bàn giao từ repo gốc
 
-Đã lưu hồ sơ 1 Issue và 36 PR đã merge từ `CongHien05/rms-ai`, kèm nguồn, tác giả và thời điểm gốc. Xem [hướng dẫn](docs/handover/github-history/README.txt), [dữ liệu JSON](docs/handover/github-history/history.json), [đánh giá Issue #5](docs/handover/github-history/issue-5-assessment.txt) và [trang HTML tra cứu](docs/handover/github-history/index.html) (tải về rồi mở bằng trình duyệt).
+Hồ sơ này là dữ liệu lịch sử trước bàn giao, không phải danh sách thành viên hiện hành. Đã lưu 1 Issue và 36 PR đã merge từ repo nguồn, kèm nguồn, tác giả và thời điểm gốc. Xem [hướng dẫn](docs/handover/github-history/README.txt), [dữ liệu JSON](docs/handover/github-history/history.json), [đánh giá Issue #5](docs/handover/github-history/issue-5-assessment.txt) và [trang HTML tra cứu](docs/handover/github-history/index.html) (tải về rồi mở bằng trình duyệt).
 
 Đây là bản lưu tài liệu một lần; các Issue và PR gốc tiếp tục nằm ở repo nguồn.
 
@@ -267,8 +278,8 @@ Kiểm thử MariaDB và Chrome cần môi trường cô lập như [Quickstart 
 
 | Thành viên / Công cụ | Vai trò |
 | :--- | :--- |
-| [CongHien05](https://github.com/CongHien05) — Công Hiền | Kiến trúc, Hybrid SDD, backend, AI service và duyệt nghiệm thu milestone 001–012. |
-| CRISS NGUYEN | Đồng phát triển, phối hợp review và tích hợp UI/UX & Enterprise Showcase. |
+| [Nguyễn Đăng Đức Huy](https://github.com/HuyDEV10) — MSSV: 24IT104 | Đồng phụ trách phát triển, rà soát và hoàn thiện RMS-Vibe cho học phần. |
+| [Nguyễn Văn Khang](https://github.com/khgngx) — MSSV: 23IT121 | Đồng phụ trách phát triển, rà soát và hoàn thiện RMS-Vibe cho học phần. |
 | Codex | Hỗ trợ phân tích đặc tả, triển khai và kiểm chứng các milestone. |
 | Antigravity | Cải tổ Design System, Enterprise Showcase và kiểm thử phát hành. |
 | Cursor | Hỗ trợ chỉnh sửa, tái cấu trúc mã nguồn và phát triển cục bộ. |
@@ -281,6 +292,8 @@ Quy trình Hybrid SDD: đặc tả → kế hoạch → tác vụ → triển kh
 
 **RMS-AI · Risk intelligence meets resource planning**
 
-Đồ án Xây dựng ứng dụng bằng AI end-to-end
+Đồ án AI Product Development: End to End
+
+Nguyễn Đăng Đức Huy — 24IT104 · Nguyễn Văn Khang — 23IT121
 
 </div>

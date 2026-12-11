@@ -1,5 +1,7 @@
 # Chapter 7 — Tái cấu trúc & Review Mã nguồn cùng AI
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 ## Review Milestone 008
 
 V3 tiếp tục review viền focus, thứ tự điều hướng dọc, Project isolation và độ mới khi quay lại từ Apply. Test bổ sung kiểm điều hướng Workspace, số giờ thiếu chính xác và điều kiện an toàn của seed showcase. [Nghiệm thu V3](../specs/008-professional-ui-ux/visual-revision-v3.md).

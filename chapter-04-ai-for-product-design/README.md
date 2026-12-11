@@ -1,5 +1,7 @@
 # Chapter 4 — AI trong Thiết kế Sản phẩm
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 ## Cải tổ UI/UX Frontend trên nền 012 (2026-12-06 — Chờ review)
 
 - **Mục tiêu**: Nâng cấp giao diện `frontend/` lên chuẩn Enterprise SaaS, khắc phục các lỗi bố cục desktop (`1366×768`) và mobile (`390×844`), biểu đồ XAI/Risk history, drawer chỉnh sửa và sự nhất quán giữa các vai trò trên baseline Milestone `012` (`e7a623051e105c58b0ce1ebcca58428c332d11b2`).
