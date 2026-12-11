@@ -44,7 +44,7 @@ Nguồn thiết kế hỗ trợ:
 
 Nguồn trạng thái kho mã nguồn:
 
-- `AGENTS.md`, `README.md`, `.local/KHANH_CODEX_PLAN.md`.
+- `AGENTS.md`, `README.md`, [thông tin nhóm](../../CONTRIBUTORS.md). Kế hoạch cục bộ trước bàn giao không được lưu trong repo; không dùng làm nguồn phân công hiện hành.
 - `backend/package.json`, `backend/src/app.module.ts`.
 - `ai-service/requirements.txt`, `ai-service/main.py`.
 - Mã nguồn bản mẫu trong `frontend/src/`.
@@ -234,7 +234,7 @@ nhật ký thay đổi hoặc luồng công việc kiểu Jira.
 
 ### 8.4. Kết luận mức sẵn sàng cho nền tảng dự án
 
-Sau khi branch này merge, Hiền có thể triển khai nền tảng gồm định danh, tên và
+Sau khi branch này merge, nhóm có thể triển khai nền tảng gồm định danh, tên và
 quan hệ Project -> Sprint -> Task. Trường tiến độ, trạng thái, công sức và đầu
 vào rủi ro chưa nên được dùng làm đặc trưng AI hoặc điều kiện nghiệp vụ cho tới
 khi TBD-01 và TBD-02 được chốt.
@@ -542,8 +542,8 @@ Các trường nội bộ này không nên tự động được đưa vào DTO 
 | Lịch sử | BỊ CHẶN | Không có yêu cầu bắt buộc lưu |
 | Công nghệ lưu trữ | SẴN SÀNG | MySQL + TypeORM + `@nestjs/typeorm` + `mysql2` đã được nhóm phê duyệt; phiên bản gói chính xác vẫn TBD |
 
-Kết luận: sau khi branch này merge, Hiền có thể bắt đầu nền tảng
-Project/Sprint/Task với các trường đủ căn cứ. Khánh có thể bắt đầu nền tảng
+Kết luận: sau khi branch này merge, nhóm có thể bắt đầu nền tảng
+Project/Sprint/Task với các trường đủ căn cứ. Nhóm có thể bắt đầu nền tảng
 `Employee`/`Skill` sau khi nền tảng đó merge và có thể tạo quan hệ
 `EmployeeSkill` tối thiểu mà không thêm mức kỹ năng. `ProjectAllocation` vận
 hành, đặc trưng AI, quy tắc phân bổ, nhân sự chờ phân bổ/mức sử dụng, lưu lịch sử

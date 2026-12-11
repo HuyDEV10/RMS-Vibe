@@ -1,5 +1,7 @@
 # Chapter 5 — AI trong Thiết kế & Kiến trúc Phần mềm
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 ## Kiến trúc MVP hiện hành
 
 012 bổ sung ERD quỹ giờ Employee–Week, snapshot tổng hợp và khóa Employee chia sẻ giữa HR và Apply. Hồ sơ 011 mô tả lưu trữ Risk, freshness và dashboard PM. Addendum 007 và UML B1 ghi lại các baseline lịch sử. [Kiến trúc và ERD 012](docs/resource-planning-architecture-012.md) · [Kiến trúc và ERD 011](docs/risk-intelligence-architecture-011.md) · [Kiến trúc 007](docs/mvp-architecture-007.md).

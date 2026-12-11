@@ -1,5 +1,7 @@
 # RMS-AI Enterprise Showcase Seed Suite
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. Xem [thông tin nhóm](../../CONTRIBUTORS.md).
+
 Bộ script tái lập dữ liệu doanh nghiệp giả lập cho môi trường showcase `rms_ai_showcase_008_*` thông qua cơ chế chính thức của repository (`AccountOperations.issue`, REST API của NestJS, và suy luận AI thật từ FastAPI).
 
 ## Cấu trúc thư mục

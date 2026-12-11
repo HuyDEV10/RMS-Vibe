@@ -1,5 +1,7 @@
 # Baseline trễ hạn Task — PROPOSED DEMO
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
+
 Để kiểm luồng RMS-AI qua FastAPI, NestJS, Vite và MariaDB showcase, dùng [runbook Windows hiện hành](../chapter-09-ai-technical-documentation/docs/product-walkthrough.md#khởi-động-windows). Phạm vi nghiên cứu trên dữ liệu thật và calibration thuộc Post-MVP.
 
 Mô hình ước lượng liệu có ít nhất một Task đang mở tại D, đến hạn từ D+1 đến

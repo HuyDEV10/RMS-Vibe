@@ -46,9 +46,9 @@ Giới hạn:
 
 | Thuộc tính | Giá trị |
 | --- | --- |
-| Repository | `https://github.com/CongHien05/rms-ai.git` |
+| Repository hiện hành | `https://github.com/HuyDEV10/RMS-Vibe.git`; chứa lịch sử baseline trước bàn giao bên dưới |
 | Nhánh | `main` |
-| Baseline commit khi bắt đầu Giai đoạn B | `1fa4d47` — `Merge pull request #20 from CongHien05/feat/add-three-role-workspaces` |
+| Baseline commit khi bắt đầu Giai đoạn B | `1fa4d47` — merge PR #20, nhánh `feat/add-three-role-workspaces` (baseline trước bàn giao) |
 | HEAD tại final re-review | `3d9ae40` — `end day`; đã chứa các revision Giai đoạn B và bản sửa responsive |
 | Working tree khi bắt đầu final re-review | Clean; `git status --short`, `git diff --check` và `git diff --stat` không có output |
 | Ngày AI chuẩn bị hồ sơ | 2026-10-25 |

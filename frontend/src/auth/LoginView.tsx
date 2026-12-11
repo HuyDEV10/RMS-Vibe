@@ -56,7 +56,14 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         </p>
       </section>
 
-      <main className="auth-layout">{children}</main>
+      <main className="auth-layout">
+        {children}
+        <footer className="auth-team" aria-label="Nhóm thực hiện">
+          <p>AI Product Development: End to End</p>
+          <p><a href="https://github.com/HuyDEV10">Nguyễn Đăng Đức Huy</a> · MSSV: 24IT104</p>
+          <p><a href="https://github.com/khgngx">Nguyễn Văn Khang</a> · MSSV: 23IT121</p>
+        </footer>
+      </main>
     </div>
   )
 }

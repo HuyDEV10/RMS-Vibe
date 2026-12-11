@@ -1,5 +1,25 @@
 {
   "name": "frontend",
+  "author": "Nguyễn Đăng Đức Huy — MSSV: 24IT104; Nguyễn Văn Khang — MSSV: 23IT121",
+  "contributors": [
+    {
+      "name": "Nguyễn Đăng Đức Huy — MSSV: 24IT104",
+      "url": "https://github.com/HuyDEV10"
+    },
+    {
+      "name": "Nguyễn Văn Khang — MSSV: 23IT121",
+      "url": "https://github.com/khgngx"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HuyDEV10/RMS-Vibe.git",
+    "directory": "frontend"
+  },
+  "homepage": "https://github.com/HuyDEV10/RMS-Vibe#readme",
+  "bugs": {
+    "url": "https://github.com/HuyDEV10/RMS-Vibe/issues"
+  },
   "private": true,
   "version": "0.0.0",
   "type": "module",

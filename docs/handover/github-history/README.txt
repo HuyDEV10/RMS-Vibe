@@ -1,5 +1,11 @@
 HỒ SƠ GITHUB GỐC CỦA RMS-VIBE
 
+Nhóm tiếp nhận hiện hành:
+- Nguyễn Đăng Đức Huy — MSSV: 24IT104 — https://github.com/HuyDEV10
+- Nguyễn Văn Khang — MSSV: 23IT121 — https://github.com/khgngx
+
+Hồ sơ bên dưới lưu dữ liệu trước bàn giao; không phải danh sách tác giả hiện hành.
+
 Nguồn: https://github.com/CongHien05/rms-ai
 Đích: https://github.com/HuyDEV10/RMS-Vibe
 

@@ -12,7 +12,7 @@ Prompt này được tạo để hỗ trợ khả năng tái lập quy trình ph
 - Instruction repository, hướng dẫn chapter và các constraint do người giao việc cung cấp.
 - Các artifact yêu cầu đã có, nếu tồn tại; không suy đoán tài liệu hoặc quyết định chưa được cung cấp.
 
-Khi áp dụng cho RMS-AI, đọc `AGENTS.md`, `README.md`, `.local/KHANH_CODEX_PLAN.md`, `chapter-03-ai-for-requirements-product-analysis/GUIDELINE.md` và `chapter-03-ai-for-requirements-product-analysis/docs/PRD.md`. Báo rõ tài liệu thiếu/rỗng hoặc xung đột trạng thái. Không suy ra ownership từ tên branch hoặc file rỗng.
+Khi áp dụng cho RMS-AI, đọc `AGENTS.md`, `README.md`, `CONTRIBUTORS.md`, `chapter-03-ai-for-requirements-product-analysis/GUIDELINE.md` và `chapter-03-ai-for-requirements-product-analysis/docs/PRD.md`. Báo rõ tài liệu thiếu/rỗng hoặc xung đột trạng thái. Không suy ra ownership từ tên branch hoặc file rỗng.
 
 ## Prompt
 

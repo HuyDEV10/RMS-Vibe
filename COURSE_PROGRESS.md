@@ -1,5 +1,9 @@
 # RMS-AI — Tiến độ theo đề cương học phần
 
+**Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. Xem [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+Thông tin nhóm được đồng bộ ngày 12/12/2026; [báo cáo rà soát](chapter-09-ai-technical-documentation/docs/team-attribution-audit.md) ghi phạm vi, kiểm tra và các dữ liệu lịch sử được giữ theo nguồn. Thay đổi này không nâng trạng thái nghiệm thu các milestone.
+
 ## Mục đích
 
 Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 3 đến Chapter 9.

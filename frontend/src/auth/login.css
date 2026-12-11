@@ -125,8 +125,27 @@
 
 .auth-layout {
   display: grid;
+  align-content: center;
   place-items: center;
   padding: clamp(24px, 5vw, 64px);
+}
+
+.auth-team {
+  max-width: 420px;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.auth-team p {
+  margin: 4px 0;
+}
+
+.auth-team a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
 .auth-panel {
@@ -190,6 +209,7 @@
   }
 
   .auth-layout {
+    align-content: start;
     align-items: start;
     padding: 24px 16px 40px;
   }
