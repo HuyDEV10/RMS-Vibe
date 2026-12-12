@@ -43,8 +43,8 @@ ban đầu và nền tảng database. Các tài liệu này có trước cấu t
 - [x] Hoàn thiện mô hình hóa hệ thống/UML: use case, class, sequence theo hiện trạng 012 (W3).
 - [x] Ghi nhận mẫu kiến trúc và quyết định lớn thành 6 ADR có nguồn (W3).
 
-Trạng thái hiện tại: **CHỜ REVIEW W3 (issue #44)**. B1 đã được duyệt; ADR và UML chờ
-Khang review PR. Không có capability production mới nào được xác minh trong chương này.
+Trạng thái hiện tại: **HOÀN THÀNH W3 (issue #44)**. B1 đã được duyệt; ADR và UML được Khang
+approve và merge qua PR #61 ngày 12/12/2026. Không có capability production mới nào được xác minh trong chương này.
 
 ### Quyết định review B1 (12/12/2026)
 

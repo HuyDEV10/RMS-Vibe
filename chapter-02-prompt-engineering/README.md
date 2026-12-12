@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Trạng thái | CHỜ REVIEW (W1, issue #41) |
+| Trạng thái | HOÀN THÀNH (W1, issue #41, PR #58 merge ngày 12/12/2026) |
 | Phụ trách | Nguyễn Đăng Đức Huy (luồng A); review: Nguyễn Văn Khang |
 | Ngày | 12/12/2026 |
 
@@ -69,7 +69,7 @@ AI, secret, nhãn trạng thái và quyền quyết định của PM khớp các
 | `git diff --check` | Passed |
 | Link markdown trong `chapter-02-prompt-engineering/` trỏ đúng file | Passed |
 
-## Còn chờ review
+## Kết quả review
 
-- Khang review PR W1.
-- Technical Lead chốt trạng thái Chapter 2 trong `COURSE_PROGRESS.md` sau khi PR được merge.
+- Khang đã approve PR #58; PR merge vào `main` ngày 12/12/2026.
+- Technical Lead chốt Chapter 2 là HOÀN THÀNH trong `COURSE_PROGRESS.md` (Gate 1, issue #40).
