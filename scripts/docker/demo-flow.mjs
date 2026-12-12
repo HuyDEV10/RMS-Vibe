@@ -10,6 +10,7 @@ const env = Object.fromEntries(readFileSync(process.argv[2], 'utf8').split(/\r?\
 const site = `http://localhost:${env.RMS_HTTP_PORT || 8080}`;
 const jars = {};
 const log = [];
+// step() chỉ được gọi sau khi các kiểm tra của bước đó đã qua; lỗi nào cũng dừng script.
 const step = (label, detail = '') => { log.push(`- ${label}: Passed${detail ? ` (${detail})` : ''}`); console.log(log.at(-1)); };
 
 async function http(role, method, path, expect, body) {
@@ -91,8 +92,14 @@ try {
   step('PM ACCEPT', `decision ${d.id}; allocation-results vẫn chưa đổi trước Apply`);
   const applied = await http('pm', 'POST', `/projects/${project.id}/decisions/${d.id}/apply`, 201);
   const ap = applied.data ?? applied;
+  const apStatus = ap.status ?? ap.allocation?.status;
+  const apId = ap.id ?? ap.allocation?.id;
   const replay = await http('pm', 'POST', `/projects/${project.id}/decisions/${d.id}/apply`, 200);
-  step('PM Apply', `status=${ap.status ?? ap.allocation?.status}; gửi lại trả 200, không tạo bản ghi mới (${(replay.data ?? replay).id === ap.id ? 'cùng id' : 'id khác'})`);
+  const rp = replay.data ?? replay;
+  const rpId = rp.id ?? rp.allocation?.id;
+  if (apStatus !== 'APPLIED') throw new Error(`Apply trả status=${apStatus}, mong APPLIED`);
+  if (!apId || rpId !== apId) throw new Error(`Gửi lại Apply trả id ${rpId}, mong cùng id ${apId}`);
+  step('PM Apply', `status=APPLIED, allocation ${apId}; gửi lại trả 200 với cùng id, không tạo bản ghi mới`);
 
   // PM giao Task cho DEV.
   const sprints = await http('pm', 'GET', `/projects/${project.id}/sprints`, 200);

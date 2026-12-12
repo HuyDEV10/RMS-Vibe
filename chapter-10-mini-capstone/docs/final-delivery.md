@@ -16,7 +16,7 @@
 | Đặc tả milestone 001–012 | `specs/` | Phần nền kế thừa |
 | Hồ sơ học phần chương 1–10 | `chapter-*/` | Xem mục 2 |
 | Nhật ký dùng AI | [docs/ai-usage-log.md](../../docs/ai-usage-log.md) | Đang cập nhật theo từng gói |
-| Lỗi AI đã bắt | [docs/ai-errors-caught.md](../../docs/ai-errors-caught.md) | Luồng A có 8 dòng; luồng B ở PR #59 |
+| Lỗi AI đã bắt | [docs/ai-errors-caught.md](../../docs/ai-errors-caught.md) | Có mục Luồng A và Luồng B (luồng B ở PR #59) |
 | Video demo dự phòng | — | Chưa có (#53) |
 
 ## 2. Hồ sơ theo chương
