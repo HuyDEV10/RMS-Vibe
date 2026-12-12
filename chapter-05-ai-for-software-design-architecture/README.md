@@ -55,6 +55,10 @@ truy về source path; MySQL runtime, migration applied và hai integration HTTP
 vẫn ghi `CHƯA XÁC MINH KHI CHẠY`. Con người cần review cách dùng addendum, tên
 pattern, hai sơ đồ và disposition conflict trước khi duyệt B1.
 
+Prompt đã lưu: [P5.1 — rà hồ sơ kiến trúc tìm prompt và lỗi AI](prompts/P5.1-audit-ai-evidence.prompt.md)
+(W2-A, 12/12/2026). Prompt của phần nền kế thừa cho chương này không được lưu. Hai lỗi AI kế thừa
+phát hiện ở Decision Gate 004 được ghi trong [ai-errors-caught.md](../docs/ai-errors-caught.md).
+
 ## 6. Việc tiếp theo
 
 Human reviewer xử lý các mục `B1-DEC-01` đến `B1-DEC-04` và `B1-VIEW-01/02`
