@@ -1,0 +1,123 @@
+# Docker Compose cho RMS-AI (W7): chạy MariaDB, AI Service, backend và frontend bằng một lệnh.
+#
+# Backend chỉ nghe 127.0.0.1 khi AUTH_MODE=local, chỉ gọi AI Service qua http loopback, và seed
+# showcase chỉ nhận DB_HOST loopback. Để giữ nguyên các ràng buộc đó mà không sửa mã ứng dụng,
+# mọi dịch vụ dùng chung network namespace của service `pod` (giống một pod) và gọi nhau qua 127.0.0.1.
+# Chỉ cổng nginx được publish ra máy host, và chỉ trên 127.0.0.1.
+#
+# Bắt đầu: node scripts/docker/generate-env.mjs && docker compose up -d --build --wait
+# Mở http://localhost:8080 (đổi cổng bằng RMS_HTTP_PORT trong .env).
+
+name: rms-ai
+
+x-backend-env: &backend-env
+  DB_HOST: 127.0.0.1
+  DB_PORT: "3306"
+  DB_DATABASE: ${DB_DATABASE:?Thiếu DB_DATABASE, xem .env.example}
+  DB_USERNAME: ${DB_USERNAME:?Thiếu DB_USERNAME}
+  DB_PASSWORD: ${DB_PASSWORD:?Thiếu DB_PASSWORD}
+
+services:
+  pod:
+    image: busybox:1.37
+    command: ["sleep", "2147483647"]
+    init: true
+    ports:
+      - "127.0.0.1:${RMS_HTTP_PORT:-8080}:80"
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.4
+    network_mode: service:pod
+    depends_on: [pod]
+    command:
+      - --bind-address=127.0.0.1
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Thiếu DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  ai-service:
+    build: ./ai-service
+    network_mode: service:pod
+    depends_on: [pod]
+    environment:
+      RISK_SERVICE_TOKEN: ${RISK_SERVICE_TOKEN:?Thiếu RISK_SERVICE_TOKEN}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Chạy một lần: migration rồi seed showcase (bỏ qua seed nếu schema đã có dữ liệu).
+  db-init:
+    build: ./backend
+    network_mode: service:pod
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *backend-env
+      SHOWCASE_PM_PASSWORD: ${SHOWCASE_PM_PASSWORD:?Thiếu SHOWCASE_PM_PASSWORD}
+      SHOWCASE_OTHER_PM_PASSWORD: ${SHOWCASE_OTHER_PM_PASSWORD:?Thiếu SHOWCASE_OTHER_PM_PASSWORD}
+      SHOWCASE_HR_PASSWORD: ${SHOWCASE_HR_PASSWORD:?Thiếu SHOWCASE_HR_PASSWORD}
+      SHOWCASE_DEV_PASSWORD: ${SHOWCASE_DEV_PASSWORD:?Thiếu SHOWCASE_DEV_PASSWORD}
+    volumes:
+      - ./scripts/docker/db-init.sh:/opt/rms/db-init.sh:ro
+    command: ["sh", "/opt/rms/db-init.sh"]
+    restart: "no"
+
+  backend:
+    build: ./backend
+    network_mode: service:pod
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      ai-service:
+        condition: service_healthy
+    environment:
+      <<: *backend-env
+      AI_SERVICE_URL: http://127.0.0.1:8001
+      RISK_SERVICE_TOKEN: ${RISK_SERVICE_TOKEN}
+      RISK_SCORING_PROFILE: "004"
+      WHAT_IF_CONTEXT_SECRET: ${WHAT_IF_CONTEXT_SECRET:?Thiếu WHAT_IF_CONTEXT_SECRET}
+      WHAT_IF_DECISION_SIGNING_KEY: ${WHAT_IF_DECISION_SIGNING_KEY:?Thiếu WHAT_IF_DECISION_SIGNING_KEY}
+      AUTH_MODE: local
+      AUTH_FRONTEND_ORIGIN: http://localhost:${RMS_HTTP_PORT:-8080}
+      # nginx trong cùng namespace là proxy duy nhất được tin.
+      AUTH_TRUSTED_PROXY_IPS: 127.0.0.1
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    network_mode: service:pod
+    depends_on:
+      backend:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  db-data:
