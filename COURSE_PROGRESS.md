@@ -14,7 +14,7 @@ Từ 12/12/2026, dự án vào **feature freeze**: không thêm tính năng, kh�
 
 ## Mục đích
 
-Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 2 đến Chapter 9.
+Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 2 đến Chapter 10.
 Mã nguồn thật được giữ tại `frontend/`, `backend/` và `ai-service/`; các thư mục
 chapter chỉ lưu tài liệu, bằng chứng và trạng thái học tập. Mã nguồn không được
 sao chép vào các thư mục chapter.
@@ -34,6 +34,7 @@ Phiên bản **012 — Multi-week Resource Planning** kế thừa Risk Intellige
 | 7 | Tái cấu trúc & Review Mã nguồn cùng AI | HOÀN THÀNH REVIEW MÃ (W4, issue #45, PR #59, #72) · TÁI CẤU TRÚC CHƯA LÀM (feature freeze) | [Theo dõi Chapter 7](chapter-07-ai-code-review-refactoring/README.md) |
 | 8 | AI trong Kiểm thử Phần mềm | ĐANG THỰC HIỆN | [Theo dõi Chapter 8](chapter-08-ai-software-testing/README.md) |
 | 9 | AI trong việc sinh tài liệu kỹ thuật | ĐANG THỰC HIỆN | [Theo dõi Chapter 9](chapter-09-ai-technical-documentation/README.md) |
+| 10 | Mini capstone: gói bàn giao | BẢN NHÁP (W8-A, issue #49) · chờ Gate 2 và audit #50 | [Theo dõi Chapter 10](chapter-10-mini-capstone/README.md) |
 
 Chapter 3 hoàn thành cơ sở yêu cầu. Chapter 4 đã đóng phạm vi review thiết kế
 với 20 mục UI được duyệt; ngày 13/12/2026 Khang chốt lại 12 `TBD` sau milestone
