@@ -26,15 +26,15 @@ Phiên bản **012 — Multi-week Resource Planning** kế thừa Risk Intellige
 | 2 | Prompt Engineering & Context Engineering | CHỜ REVIEW (W1, issue #41) | [Theo dõi Chapter 2](chapter-02-prompt-engineering/README.md) |
 | 3 | AI trong Phân tích Yêu cầu & Sản phẩm | HOÀN THÀNH | [Theo dõi Chapter 3](chapter-03-ai-for-requirements-product-analysis/README.md) |
 | 4 | AI trong Thiết kế Sản phẩm | HOÀN TẤT REVIEW THIẾT KẾ · 12 TBD GIỮ LẠI | [Theo dõi Chapter 4](chapter-04-ai-for-product-design/README.md) |
-| 5 | AI trong Thiết kế & Kiến trúc Phần mềm | ĐANG THỰC HIỆN | [Theo dõi Chapter 5](chapter-05-ai-for-software-design-architecture/README.md) |
+| 5 | AI trong Thiết kế & Kiến trúc Phần mềm | CHỜ REVIEW (W3, issue #44) · B1 APPROVED | [Theo dõi Chapter 5](chapter-05-ai-for-software-design-architecture/README.md) |
 | 6 | AI Lập trình | ĐANG THỰC HIỆN | [Theo dõi Chapter 6](chapter-06-ai-coding/README.md) |
 | 7 | Tái cấu trúc & Review Mã nguồn cùng AI | ĐANG THỰC HIỆN | [Theo dõi Chapter 7](chapter-07-ai-code-review-refactoring/README.md) |
 | 8 | AI trong Kiểm thử Phần mềm | ĐANG THỰC HIỆN | [Theo dõi Chapter 8](chapter-08-ai-software-testing/README.md) |
 | 9 | AI trong việc sinh tài liệu kỹ thuật | ĐANG THỰC HIỆN | [Theo dõi Chapter 9](chapter-09-ai-technical-documentation/README.md) |
 
 Chapter 3 hoàn thành cơ sở yêu cầu. Chapter 4 đã đóng phạm vi review thiết kế
-với 20 mục UI được duyệt và 12 câu hỏi `TBD` được giữ lại. Chapter 5 B1 vẫn
-chờ duyệt. Trạng thái các chapter phản ánh tiến độ học phần và phạm vi bằng
+với 20 mục UI được duyệt và 12 câu hỏi `TBD` được giữ lại. Chapter 5 B1 được
+duyệt ngày 12/12/2026 là ảnh chụp lịch sử; ADR và UML hiện trạng chờ review (W3). Trạng thái các chapter phản ánh tiến độ học phần và phạm vi bằng
 chứng đã ghi nhận.
 
 ## Tiến độ ngày 2026-11-17

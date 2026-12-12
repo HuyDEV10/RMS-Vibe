@@ -39,13 +39,27 @@ ban đầu và nền tảng database. Các tài liệu này có trước cấu t
 - [x] Hoàn tất Phase A: kiểm kê baseline, gap/conflict register, retained TBD
   assessment, traceability và kế hoạch Phase B.
 - [x] Soạn Milestone B1: baseline kiến trúc hiện trạng, sơ đồ thành phần/runtime
-  local, bằng chứng pattern và disposition conflict. **B1 chờ human review.**
-- [ ] Hoàn thiện mô hình hóa hệ thống/UML theo phạm vi được duyệt.
-- [ ] Ghi nhận mẫu kiến trúc và mẫu thiết kế có bằng chứng rà soát.
+  local, bằng chứng pattern và disposition conflict. **B1 Approved 12/12/2026 (ảnh chụp lịch sử).**
+- [x] Hoàn thiện mô hình hóa hệ thống/UML: use case, class, sequence theo hiện trạng 012 (W3).
+- [x] Ghi nhận mẫu kiến trúc và quyết định lớn thành 6 ADR có nguồn (W3).
 
-Trạng thái hiện tại: **B1 chờ review**. Tài liệu B1 đã đối chiếu code hiện có
-nhưng chưa được con người phê duyệt; Chapter 5 vẫn đang thực hiện và không có
-capability production mới nào được xác minh.
+Trạng thái hiện tại: **CHỜ REVIEW W3 (issue #44)**. B1 đã được duyệt; ADR và UML chờ
+Khang review PR. Không có capability production mới nào được xác minh trong chương này.
+
+### Quyết định review B1 (12/12/2026)
+
+Người duyệt: Nguyễn Đăng Đức Huy (Technical Lead). AI (Claude Code) đề xuất, người duyệt chọn.
+
+| Mục | Quyết định | Ghi chú |
+| --- | --- | --- |
+| `B1-DEC-01`, `B1-DEC-03`, `B1-DEC-04`, `B1-VIEW-01`, `B1-VIEW-02` | Approved, ảnh chụp lịch sử | B1 đúng tại ngày 03/11/2026, giữ nguyên nội dung và không sửa Chapter 3. Hiện trạng sau tích hợp xem ở tài liệu 007/011/012, ADR và UML mới. |
+| `B1-DEC-02` | Approved: **modular monolith + layered** | Mức hệ thống: 3 dịch vụ. Backend: một tiến trình NestJS gồm 7 module, chia lớp Controller → Service → TypeORM Repository. Không gọi là Clean Architecture, DDD hay microservices. Xem [ADR-001](docs/decisions/ADR-001-three-service-architecture.md). |
+
+### ADR và UML hiện trạng (W3, 12/12/2026)
+
+- [Danh mục 6 ADR](docs/decisions/README.md): ba dịch vụ, Hybrid SDD, phiên và RBAC, FastAPI và NO-GO dữ liệu thật, What-if chỉ đọc, khóa Employee dùng chung.
+- UML: [use case PM/HR/DEV](docs/uml/use-case.md) · [class 14 entity](docs/uml/class-domain.md) · [sequence Recommendation → What-if → ACCEPT → Apply](docs/uml/sequence-recommendation-to-apply.md).
+- Prompt: [P5.2 — lập ADR và UML](prompts/P5.2-adr-uml.prompt.md).
 
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 
@@ -61,9 +75,8 @@ phát hiện ở Decision Gate 004 được ghi trong [ai-errors-caught.md](../d
 
 ## 6. Việc tiếp theo
 
-Human reviewer xử lý các mục `B1-DEC-01` đến `B1-DEC-04` và `B1-VIEW-01/02`
-trong tài liệu B1. Sau khi B1 được duyệt, nhóm mới chọn một phạm vi tiếp theo;
-không tự mở endpoint, schema, Auth/RBAC hoặc AI/model work.
+Khang review PR W3 (ADR và UML). Đang feature freeze: không mở endpoint, schema, Auth/RBAC
+hoặc AI/model work mới. Các mục lịch sử bên dưới giữ nguyên làm hồ sơ của phần nền kế thừa.
 
 ### Addendum What-if 001 (2026-11-25)
 
