@@ -2,7 +2,7 @@
 
 - Người thực hiện: Nguyễn Đăng Đức Huy, có agent AI (Claude Code) hỗ trợ. Prompt: [W7-docker-ci.prompt.md](../../chapter-10-mini-capstone/prompts/W7-docker-ci.prompt.md).
 - Gói việc: W7 trong [completion-plan.md](../completion-plan.md), issue #48.
-- Nhánh `huy/w7-docker-ci`, tách từ `huy/w0-completion-plan` (PR #39). Kiểm trên working tree của nhánh trước khi commit.
+- Nhánh `huy/w7-docker-ci`, tách từ `huy/w0-completion-plan` (PR #39), mở PR #57. Lần chạy trên máy dùng working tree trước khi commit. Lần chạy CI kiểm lại trên runner sạch.
 - Máy chạy: Windows 11, Docker Desktop 29.6.2 (engine Linux), Docker Compose v5.3.1.
 
 ## Thiết kế
@@ -53,8 +53,8 @@ docker compose down -v                      # dừng và xóa volume database
 | Lệnh CI frontend (container `node:24-alpine`) | `npm ci --engine-strict`, `npm test`, `npm run lint`, `npm run build` | Passed: 75/75 test, 0 cảnh báo, build OK |
 | Lệnh CI backend (container `node:24-alpine`) | `npm ci --engine-strict`, `npm test`, `npm run test:e2e`, `npm run lint`, `npm run build` | Passed: 223/223 unit (26 file), 55/55 e2e (12 file), 0 cảnh báo, build OK |
 | Lệnh CI AI Service (container `python:3.12-slim`) | `pip install -r requirements.txt`, `python -B -m unittest discover -v` | Passed: 15/15 |
-| CI GitHub Actions trên PR | [.github/workflows/ci.yml](../../.github/workflows/ci.yml) | Not run: nhánh chưa được push. Bổ sung link lần chạy sau khi mở PR |
-| Clone sạch | job `compose` trong CI chạy trên runner mới | Not run: sẽ có kết quả khi CI chạy trên PR. Lần chạy trên máy dùng working tree |
+| CI GitHub Actions trên PR #57 | [.github/workflows/ci.yml](../../.github/workflows/ci.yml), [lần chạy 48953018024](https://github.com/HuyDEV10/RMS-Vibe/actions/runs/48953018024) trên commit `e115363` | Passed 4/4 job: Frontend, Backend, AI Service, Docker Compose smoke test |
+| Clone sạch | job `Docker Compose smoke test` trên runner `ubuntu-latest` mới, checkout từ GitHub | Passed: 5 dịch vụ healthy, `db-init` thoát với mã 0, smoke test 6/6 (`scored`, `synthetic-logreg-v1`, probability 0.1025) |
 
 ## Sự cố môi trường
 
