@@ -64,6 +64,35 @@ Trạng thái Chapter 4: **Ready with retained TBDs**. Close-out này xác nhậ
 phẩm thiết kế và bằng chứng review, không xác nhận AI/ML, API, database,
 Auth/RBAC, matching, simulation hoặc allocation production đã hoàn thành.
 
+### Bảng đối chiếu 12 TBD sau các milestone 001–012 (2026-12-12)
+
+> **ĐỀ XUẤT — CHỜ KHANG DUYỆT.** Bảng này không đổi trạng thái đã ghi trong
+> [sổ quyết định](docs/human-review-decision-register.md): cả 12 mục
+> `C4-HDR-021` đến `C4-HDR-032` vẫn là `Keep as TBD` ở phạm vi Chapter 4.
+> Cột "Đối chiếu" chỉ trỏ tới quyết định mà người phụ trách đã duyệt ở các milestone sau
+> trong [User Stories](../chapter-03-ai-for-requirements-product-analysis/docs/user-stories.md).
+> AI không tự chốt quy tắc nào. Căn cứ là tài liệu; chưa kiểm lại từng mục với mã
+> nguồn hay lần chạy.
+
+| TBD | Review ID | Nội dung | Đối chiếu sau Chapter 4 | Trạng thái đề xuất |
+| --- | --- | --- | --- | --- |
+| TBD-01 | C4-HDR-021 | Dữ liệu tối thiểu/hợp lệ | Phạm vi What-if 001 dùng Project, Employee, Skill, tuần, giờ cần và giờ trống theo tuần; Backend đọc lại giờ trống. Dữ liệu ngoài phạm vi đó chưa chốt. | **Chốt một phần** (001) |
+| TBD-02 | C4-HDR-022 | Điểm, mức và độ mới của risk | Độ mới và các trạng thái phù hợp theo D011-03 (011); điểm là PROPOSED DEMO (004, dữ liệu tổng hợp); D011-05 ghi không có risk tier, nên ngưỡng phân loại vẫn chưa chốt. | **Chốt một phần** (004, 011) |
+| TBD-03 | C4-HDR-023 | Tiêu chí và trọng số matching | Phạm vi 001 giữ bộ lọc và thứ hạng của demo; phân biệt rỗng, thiếu dữ liệu và lỗi. Tiêu chí, ngưỡng và trọng số thật chưa chốt. | **Chốt một phần** (001) |
+| TBD-04 | C4-HDR-024 | Cấu trúc/ràng buộc phương án | Một phương án gồm một nhân sự, một dự án, một tuần, một lượng giờ giả định; chặn giờ không hợp lệ hoặc vượt giờ trống; cho phép bù một phần. | **Đã chốt trong phạm vi** (001) |
+| TBD-05 | C4-HDR-025 | Impact metrics và baseline | Ba chỉ báo theo tuần: giờ hỗ trợ giả định, giờ cần còn thiếu, giờ trống giả định còn lại. Mốc so sánh là giờ cần đã xác nhận và giờ trống đọc lại. | **Đã chốt trong phạm vi** (001) |
+| TBD-06 | C4-HDR-026 | Điều kiện/thời điểm áp dụng sau Accept | D1–D4 của 006 chốt điều kiện áp dụng, quỹ giờ, quyền và lịch sử. | **Đã chốt trong phạm vi** (006) |
+| TBD-07 | C4-HDR-027 | Retry, recovery, xử lý lỗi | 001 chốt phân biệt thiếu dữ liệu, không hợp lệ, lỗi hệ thống và giữ đầu vào khi lỗi; D2–D3 của 006 chốt retry và đối chiếu cho Apply. | **Đã chốt trong phạm vi** (001, 006) |
+| TBD-08 | C4-HDR-028 | Stale data và duplicate decision | 001: kết quả gắn snapshot, kết quả cũ chỉ thuộc phương án cũ. 006 D3: tối đa một phân bổ thành công cho mỗi ACCEPT (UNIQUE theo `decisionId`), retry trả đúng bản ghi cũ. | **Đã chốt trong phạm vi** (001, 006) |
+| TBD-09 | C4-HDR-029 | Vòng đời lưu/hủy/hết hạn | Bảng TBD của User Stories ghi "Không tự thêm hủy, lưu nháp hoặc hết hạn". 006 D3 chỉ cấm sửa, hủy, hoàn tác phân bổ đã commit. Vòng đời của quyết định chưa chốt. | **Giữ lại** — chưa có quyết định được duyệt |
+| TBD-10 | C4-HDR-030 | Mô hình AI/ML và dữ liệu | Review 004: huấn luyện trên dữ liệu thật NO-GO; hướng dữ liệu tổng hợp cho MVP là GO WITH CONDITIONS, ở mức PROPOSED DEMO. Dữ liệu thật hoặc kết hợp chưa quyết định. | **Giữ lại** — dữ liệu thật NO-GO |
+| TBD-11 | C4-HDR-031 | Identity, Auth, RBAC, liên kết Employee | D1–D3 của 002 chốt nguồn tài khoản, role, quyền Project và liên kết DEV ↔ Employee. Chi tiết ngoài các quyết định đó chưa chốt. | **Chốt một phần** (002) |
+| TBD-12 | C4-HDR-032 | Write actions của DEV | User Stories ghi RESOLVED trong 010: DEV chỉ cập nhật `status` của Task đang được giao. Các quyền ghi khác ngoài phạm vi. | **Đã chốt trong phạm vi** (010) |
+
+Tổng hợp đề xuất: 6 mục đã chốt trong phạm vi, 4 mục chốt một phần, 2 mục giữ lại
+(TBD-09, TBD-10) kèm lý do. Cả 12 mục đều có trạng thái. Khang quyết định có chấp nhận
+từng dòng hay không. Quyết định sẽ được ghi vào sổ quyết định, không ghi ở bảng này.
+
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 
 Prompt thiết kế có thể tái sử dụng, tài liệu thiết kế, vòng thiết kế lại để hiệu
