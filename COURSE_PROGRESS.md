@@ -12,7 +12,7 @@ Từ 12/12/2026, dự án vào **feature freeze**: không thêm tính năng, kh�
 
 ## Mục đích
 
-Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 3 đến Chapter 9.
+Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 2 đến Chapter 9.
 Mã nguồn thật được giữ tại `frontend/`, `backend/` và `ai-service/`; các thư mục
 chapter chỉ lưu tài liệu, bằng chứng và trạng thái học tập. Mã nguồn không được
 sao chép vào các thư mục chapter.
@@ -23,6 +23,7 @@ Phiên bản **012 — Multi-week Resource Planning** kế thừa Risk Intellige
 
 | Chương | Nội dung | Trạng thái | Tài liệu chính |
 | --- | --- | --- | --- |
+| 2 | Prompt Engineering & Context Engineering | CHỜ REVIEW (W1, issue #41) | [Theo dõi Chapter 2](chapter-02-prompt-engineering/README.md) |
 | 3 | AI trong Phân tích Yêu cầu & Sản phẩm | HOÀN THÀNH | [Theo dõi Chapter 3](chapter-03-ai-for-requirements-product-analysis/README.md) |
 | 4 | AI trong Thiết kế Sản phẩm | HOÀN TẤT REVIEW THIẾT KẾ · 12 TBD GIỮ LẠI | [Theo dõi Chapter 4](chapter-04-ai-for-product-design/README.md) |
 | 5 | AI trong Thiết kế & Kiến trúc Phần mềm | ĐANG THỰC HIỆN | [Theo dõi Chapter 5](chapter-05-ai-for-software-design-architecture/README.md) |
