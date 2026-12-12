@@ -4,6 +4,12 @@
 
 Thông tin nhóm được đồng bộ ngày 12/12/2026; [báo cáo rà soát](chapter-09-ai-technical-documentation/docs/team-attribution-audit.md) ghi phạm vi, kiểm tra và các dữ liệu lịch sử được giữ theo nguồn. Thay đổi này không nâng trạng thái nghiệm thu các milestone.
 
+## Kế hoạch hoàn thiện và feature freeze (2026-12-12)
+
+Từ 12/12/2026, dự án vào **feature freeze**: không thêm tính năng, không đổi schema, API hay mô hình AI; chỉ hotfix lỗi ảnh hưởng demo, bảo mật hoặc dữ liệu. Phần việc còn lại theo [kế hoạch hoàn thiện](docs/completion-plan.md), chia luồng A (Huy) và luồng B (Khang).
+
+Đã chạy lại toàn bộ kiểm thử tự động trên commit `8194191`: **368/368 đạt** (15 AI Service, 75 Frontend, 223 Backend unit, 55 Backend HTTP E2E); lint và build hai phía sạch. MariaDB runtime, Chrome end-to-end và checksum artifact AI chưa chạy lại. [Bằng chứng W0](docs/evidence/w0-regression-2026-12-12.md) · [Nhật ký dùng AI](docs/ai-usage-log.md).
+
 ## Mục đích
 
 Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 3 đến Chapter 9.
