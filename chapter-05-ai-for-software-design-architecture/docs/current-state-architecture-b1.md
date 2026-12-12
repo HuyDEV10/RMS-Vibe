@@ -182,13 +182,15 @@ Reviewer chọn `Approved`, `Changes requested` hoặc `Keep as proposed` cho t�
 
 | Review ID | Nội dung cần xác nhận | Trạng thái review |
 | --- | --- | --- |
-| `B1-DEC-01` | Dùng tài liệu này làm addendum hiện trạng thay cho việc sửa snapshot Chapter 3 | Chờ review |
-| `B1-DEC-02` | Chấp nhận tên “modular monolith” và “layered architecture” hay chỉ giữ “source-evidenced structure” | Chờ review |
-| `B1-DEC-03` | Xác nhận không có runtime evidence mới cho MySQL, migration và inter-service calls | Chờ review |
-| `B1-DEC-04` | Giữ Chapter 3/README gốc nguyên trạng và defer các conflict ngoài phạm vi | Chờ review |
-| `B1-VIEW-01` | Sơ đồ thành phần phản ánh đúng implemented/proposed/not-verified | Chờ review |
-| `B1-VIEW-02` | Sơ đồ local không tạo cam kết Docker/cloud/runtime chưa có | Chờ review |
+| `B1-DEC-01` | Dùng tài liệu này làm addendum hiện trạng thay cho việc sửa snapshot Chapter 3 | Approved 12/12/2026 (Huy), ảnh chụp lịch sử |
+| `B1-DEC-02` | Chấp nhận tên “modular monolith” và “layered architecture” hay chỉ giữ “source-evidenced structure” | Approved 12/12/2026 (Huy): tên chốt là modular monolith + layered, xem ADR-001 |
+| `B1-DEC-03` | Xác nhận không có runtime evidence mới cho MySQL, migration và inter-service calls | Approved 12/12/2026 (Huy), ảnh chụp lịch sử |
+| `B1-DEC-04` | Giữ Chapter 3/README gốc nguyên trạng và defer các conflict ngoài phạm vi | Approved 12/12/2026 (Huy), ảnh chụp lịch sử |
+| `B1-VIEW-01` | Sơ đồ thành phần phản ánh đúng implemented/proposed/not-verified | Approved 12/12/2026 (Huy), ảnh chụp lịch sử |
+| `B1-VIEW-02` | Sơ đồ local không tạo cam kết Docker/cloud/runtime chưa có | Approved 12/12/2026 (Huy), ảnh chụp lịch sử |
 
-Milestone B1 hiện ở trạng thái **chờ human review**. Chapter 5 vẫn đang thực
-hiện; không tự động chuyển sang sequence/API reconciliation hoặc data-model
-milestone trước khi các mục trên được xử lý.
+B1 được Nguyễn Đăng Đức Huy (Technical Lead) duyệt ngày 12/12/2026 là **ảnh chụp lịch sử**
+tại ngày 03/11/2026. Nội dung B1 giữ nguyên. Hiện trạng sau tích hợp xem tại
+[mvp-architecture-007.md](mvp-architecture-007.md), [risk-intelligence-architecture-011.md](risk-intelligence-architecture-011.md),
+[resource-planning-architecture-012.md](resource-planning-architecture-012.md), [ADR](decisions/README.md) và
+[UML hiện trạng](uml/use-case.md).
