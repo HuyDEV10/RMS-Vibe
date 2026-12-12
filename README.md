@@ -143,6 +143,15 @@ RMS-Vibe/
 
 ## Chạy dự án
 
+**Cách nhanh bằng Docker Compose** (cần Docker và Node.js để sinh secret):
+
+```sh
+node scripts/docker/generate-env.mjs
+docker compose up -d --build --wait
+```
+
+Mở http://localhost:8080 và đăng nhập bằng tài khoản showcase. Mật khẩu nằm trong các biến `SHOWCASE_*` của `.env`. Thiết kế, cách kiểm tra và giới hạn xem tại [bằng chứng W7](docs/evidence/w7-docker-ci.md).
+
 Hướng dẫn dưới đây dành cho Windows PowerShell. Dùng Node.js 24 LTS (từ 24.15.0), Python 3.12, MariaDB và Chrome. Tham khảo [runbook Windows đầy đủ](chapter-09-ai-technical-documentation/docs/product-walkthrough.md#khởi-động-windows) trước khi migration hoặc seed.
 
 ### 1. Clone và cài đặt

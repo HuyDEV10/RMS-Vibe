@@ -6,3 +6,4 @@ Mỗi dòng ứng với một lần dùng AI cho một gói việc trong [comple
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-12 | W0 | Huy | Claude | Rà soát tài liệu môn học và repo, đối chiếu rubric, lập lộ trình hoàn thiện | Phân tích khoảng trống, lộ trình 4 gate, kế hoạch W0–W10, phân luồng hai agent | Huy | Chấp nhận; bỏ đề xuất xoá nhánh cũ | docs/completion-plan.md |
 | 2026-12-12 | W0 | Huy | Claude | Chạy lại toàn bộ test tự động trên clone sạch | 368/368 đạt; phát hiện lock file backend lệch khi dùng npm 10 | Huy | Chờ duyệt PR W0 | docs/evidence/w0-regression-2026-12-12.md |
+| 2026-12-12 | W7 | Huy | Claude Code | Issue #48: Dockerfile, docker-compose.yml, CI GitHub Actions; giữ nguyên mã ứng dụng ([prompt](../chapter-10-mini-capstone/prompts/W7-docker-ci.prompt.md)) | Compose dạng pod dùng chung loopback, db-init chạy migration và seed, CI 4 job, smoke test; bắt 1 lỗi ở smoke test | Huy | Chờ duyệt PR W7 | docs/evidence/w7-docker-ci.md |
