@@ -9,8 +9,9 @@
 **Nhãn kiểm chứng** ở mỗi bước:
 
 - `Đã chạy (macOS)`: chạy thật trên macOS ngày 2026-12-13, ghi kết quả.
+- `Đã chạy (Windows)`: Huy chạy thật trên clone sạch, Windows 11, ngày 2026-12-13
+  ([phiếu chạy thử](clean-clone-checklist.md)).
 - `Đọc từ mã`: lệnh và cấu hình đối chiếu với mã nguồn, chưa chạy lại.
-- `Từ runbook cũ`: lệnh Windows lấy từ runbook của phần nền kế thừa, chưa chạy lại.
 
 Bước "người mới làm theo hướng dẫn này trên clone sạch" **chờ Huy thực hiện** (issue #47).
 
@@ -18,7 +19,7 @@ Bước "người mới làm theo hướng dẫn này trên clone sạch" **ch�
 
 | Thành phần | Phiên bản | Ghi chú |
 | --- | --- | --- |
-| Node.js | 24 LTS (từ 24.15.0), kèm npm 11 trở lên | npm 10 báo `package-lock.json` lệch khi `npm ci` (W0). `package.json` **không khai báo `engines`**, nên `--engine-strict` không chặn Node sai phiên bản; tự kiểm bằng `node -v` |
+| Node.js | 24 LTS (từ 24.15.0), kèm npm 11 trở lên | npm 10 báo `package-lock.json` lệch khi `npm ci` (W0). `package.json` **không khai báo `engines`**, nên `--engine-strict` không chặn Node sai phiên bản; tự kiểm bằng `node -v`. Máy đã có Node khác (ví dụ 26) thì dùng trình quản lý phiên bản (`nvm`, `fnm`; Windows: `nvm-windows`, `fnm`) hoặc bản zip portable Node 24 từ nodejs.org, kiểm SHA-256 rồi thêm vào `PATH` của phiên. Huy dùng cách zip portable trên Windows (Node v24.24.0) |
 | Python | 3.12 | `scikit-learn==1.8.0` theo `ai-service/requirements.txt` |
 | MariaDB | 10.4 | Docker dùng `mariadb:10.4` (`docker-compose.yml:30`). Homebrew **không có** `mariadb@10.4`; `mariadb@10.5` đã bị disabled. Trên macOS dùng container, xem mục 3.2 |
 | Docker | Docker Desktop (Compose v2), hoặc engine Docker khác như Lima | Cách A cần Compose; cách B chỉ cần engine để chạy container MariaDB |
@@ -26,20 +27,35 @@ Bước "người mới làm theo hướng dẫn này trên clone sạch" **ch�
 
 ## 2. Cách A: Docker Compose (nhanh nhất)
 
-`Đọc từ mã` cho macOS. CI chạy đúng các lệnh này trên Linux và đạt (run
-`49059029067`, xem [báo cáo kiểm thử](../../chapter-08-ai-software-testing/docs/test-report.md)).
+`Đã chạy (Windows)` trên clone sạch ngày 2026-12-13 (Huy, mã tại `b9ca9ff`, Docker 29.6.2,
+Compose 5.3.1): `up` xong trong khoảng 50 giây, 5 dịch vụ healthy, smoke test 6/6. CI chạy đúng
+các lệnh này trên Linux và đạt (run `49059029067`, xem
+[báo cáo kiểm thử](../../chapter-08-ai-software-testing/docs/test-report.md)). macOS: Not run.
 
 ```sh
 git clone https://github.com/HuyDEV10/RMS-Vibe.git
 cd RMS-Vibe
-node scripts/docker/generate-env.mjs        # tạo .env với secret ngẫu nhiên, quyền 600
+node scripts/docker/generate-env.mjs        # tạo .env với secret ngẫu nhiên
 docker compose up -d --build --wait
 ```
 
-Mở `http://localhost:8080`. Phải dùng đúng hostname `localhost`, vì backend kiểm Origin
+- `generate-env.mjs` ghi `.env` với quyền `600` trên macOS và Linux
+  (`scripts/docker/generate-env.mjs:19`). Trên Windows, Node bỏ qua quyền này: Huy ghi nhận
+  file có quyền `rw-r--r--`, không phải `600`. Giữ `.env` trong thư mục của riêng mình.
+- Tên project Compose cố định là `rms-ai` (`docker-compose.yml:11`). Máy đã có stack
+  `rms-ai` từ clone khác thì clone mới **dùng chung volume database** với stack cũ, nên
+  không còn sạch. Trước khi `up`, chọn một trong hai cách: xóa stack cũ bằng
+  `docker compose down -v` (mất dữ liệu cũ), hoặc đặt tên khác cho lần chạy này, ví dụ
+  `COMPOSE_PROJECT_NAME=rms-ai-clean` (biến môi trường này được ưu tiên hơn `name:` trong
+  file). Huy dùng cách thứ hai.
+
+Mở `http://localhost:8080` (đổi cổng bằng `RMS_HTTP_PORT` trong `.env`,
+`docker-compose.yml:9`). Phải dùng đúng hostname `localhost`, vì backend kiểm Origin
 khớp tuyệt đối. Mật khẩu tài khoản showcase nằm trong các biến `SHOWCASE_*` của `.env`.
-Kiểm nhanh bằng `sh scripts/docker/smoke-test.sh`. Dừng bằng `docker compose down`
-(thêm `-v` để xóa cả dữ liệu MariaDB).
+Kiểm nhanh bằng `sh scripts/docker/smoke-test.sh`. Chạy thử cả kịch bản demo (HR → PM → DEV
+→ PM) qua API bằng `node scripts/docker/demo-flow.mjs .env`; script **ghi dữ liệu thật** vào
+database showcase (Huy chạy đạt 11/11 bước). Dừng bằng `docker compose down` (thêm `-v` để
+xóa cả dữ liệu MariaDB).
 
 ## 3. Cách B: chạy từng dịch vụ
 
@@ -62,9 +78,12 @@ python3.12 -m venv .venv
 cd ..
 ```
 
-Windows PowerShell (`Từ runbook cũ`):
+Windows PowerShell (`Đã chạy (Windows)`: các lệnh `npm ci`, build, venv và `pip install`
+đều exit 0 trong khoảng 150 giây; Python 3.12.10, npm 11.21.3):
 
 ```powershell
+git clone https://github.com/HuyDEV10/RMS-Vibe.git
+cd RMS-Vibe
 cd backend; npm ci --engine-strict; npm run build; cd ..
 cd frontend; npm ci --engine-strict; cd ..
 cd ai-service
@@ -105,6 +124,20 @@ docker run -d --name rms-mariadb --restart unless-stopped -p 127.0.0.1:3307:3306
   mariadb:10.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
 ```
 
+Windows PowerShell (`Đã chạy (Windows)`: lệnh `docker run` chạy nguyên văn. Hai dòng
+`Read-Host` chưa chạy nguyên văn vì lần chạy không có terminal tương tác; Huy đặt hai biến
+môi trường trực tiếp. `Read-Host` hiện mật khẩu khi gõ):
+
+```powershell
+$env:MARIADB_ROOT_PASSWORD = Read-Host "Mật khẩu root MariaDB"
+$env:MARIADB_PASSWORD = Read-Host "Mật khẩu DB (ghi vào DB_PASSWORD)"
+docker run -d --name rms-mariadb --restart unless-stopped -p 127.0.0.1:3307:3306 `
+  -e MARIADB_ROOT_PASSWORD -e MARIADB_PASSWORD `
+  -e MARIADB_DATABASE=rms_ai_showcase_008_local -e MARIADB_USER=rms_ai `
+  -v rms-mariadb-data:/var/lib/mysql `
+  mariadb:10.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+```
+
 - Cổng `3307` tránh trùng MySQL hoặc MariaDB khác đã dùng `3306`; ghi `DB_PORT=3307` ở 3.3.
   Cổng chỉ mở trên `127.0.0.1` của máy.
 - Không dùng `CREATE USER 'rms_ai'@'127.0.0.1'` với container: kết nối từ máy đi vào
@@ -120,6 +153,10 @@ của Homebrew không đăng nhập được MariaDB 10.4 (lỗi `2059`, thiếu
 docker exec -it rms-mariadb mysql -urms_ai -p rms_ai_showcase_008_local \
   -e "SELECT DATABASE(), VERSION(), @@collation_database;"
 ```
+
+Trên Windows PowerShell, dùng dấu `` ` `` thay cho `\` ở cuối dòng. Huy kiểm bằng
+`docker exec -e MYSQL_PWD=… rms-mariadb mysql …` (không tương tác) và được cùng kết quả
+`10.4.34-MariaDB`, `utf8mb4_general_ci`; lệnh `-it … -p` chưa chạy nguyên văn trên Windows.
 
 Kết quả ngày 2026-12-13: `10.4.34-MariaDB`, `utf8mb4_general_ci`. Trong container,
 `@@port` luôn là `3306`, không phải cổng ánh xạ ra máy.
@@ -145,7 +182,17 @@ Kiểm đúng instance: `SELECT DATABASE(), @@port, @@datadir, VERSION();`
 ### 3.3. File cấu hình backend
 
 `Đã chạy (macOS)` ngày 2026-12-13 với đúng các biến dưới đây. Tạo `backend/.env.showcase.local`
-(đã nằm trong `.gitignore`; không commit; nên đặt quyền `600`).
+(đã nằm trong `.gitignore`; không commit; trên macOS và Linux nên đặt quyền `600`).
+
+Trên Windows (`Đã chạy (Windows)`), file phải là UTF-8 **không có BOM**. Windows PowerShell
+5.1 thêm BOM khi dùng `Out-File -Encoding utf8` hoặc `Set-Content -Encoding utf8`; khi đó
+`node --env-file` đọc sai biến đầu tiên (Huy thử với file chỉ có `DB_HOST=x`:
+`process.env.DB_HOST` là `undefined`). Tạo file bằng Notepad (lưu dạng "UTF-8") hoặc:
+
+```powershell
+[IO.File]::WriteAllText("$PWD\backend\.env.showcase.local", $content)   # $content: các dòng BIẾN=giá trị
+```
+
 Sinh mỗi khóa 43 ký tự bằng lệnh sau (`Đã chạy (macOS)`: ra chuỗi 43 ký tự):
 
 ```sh
@@ -168,8 +215,9 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 | `SHOWCASE_PM_PASSWORD`, `SHOWCASE_OTHER_PM_PASSWORD`, `SHOWCASE_HR_PASSWORD`, `SHOWCASE_DEV_PASSWORD` | Có cho seed | Mỗi mật khẩu từ 15 ký tự | `seed-showcase.ts:170` |
 | `SHOWCASE_ENTERPRISE_PASSWORD` | Không | Mật khẩu cho tài khoản PM và DEV của dữ liệu Enterprise. Trống thì PM dùng `SHOWCASE_PM_PASSWORD`, DEV dùng `SHOWCASE_DEV_PASSWORD`; độ dài 15–128 ký tự | `scripts/showcase/seed-enterprise.mjs:49-55`, `:380`, `:400`; `scripts/showcase/enterprise-fixture.json:35-36` |
 
-`backend/.env.example` trên `main` tại `e3a807d` chỉ có nhóm biến chạy ứng dụng, **thiếu** các
-biến `SHOWCASE_*` và `PORT`; thêm tay theo bảng trên. PR #80 bổ sung các biến này vào mẫu.
+Từ PR #82 (merge ngày 2026-12-13), `backend/.env.example` đã có `PORT` và các biến
+`SHOWCASE_*`; có thể chép mẫu này rồi điền giá trị theo bảng trên. Bản trước #82 thiếu các
+biến đó.
 
 ### 3.4. Migration và seed
 
@@ -185,7 +233,8 @@ node --env-file="$ENV_FILE" node_modules/typeorm/cli.js migration:run -d dist/da
 node --env-file="$ENV_FILE" dist/database/seed-showcase.js --schema "$SCHEMA"
 ```
 
-Windows PowerShell (`Từ runbook cũ`):
+Windows PowerShell (`Đã chạy (Windows)`: chạy nguyên văn; 11 migration, seed 4 tài khoản,
+7 dự án, 18 Task):
 
 ```powershell
 $rmsShowcaseEnv = ".env.showcase.local"
@@ -217,9 +266,11 @@ export RISK_SERVICE_TOKEN="$(grep '^RISK_SERVICE_TOKEN=' ../backend/.env.showcas
 Lệnh trên lấy đúng khóa từ file cấu hình backend, không cần chép tay và không in khóa ra
 màn hình.
 
+Windows PowerShell (`Đã chạy (Windows)`: `/health` trả `{"status":"ok"}`):
+
 ```powershell
 cd ai-service
-$env:RISK_SERVICE_TOKEN = "<cùng khóa với backend>"
+$env:RISK_SERVICE_TOKEN = ((Select-String -Path ..\backend\.env.showcase.local -Pattern '^RISK_SERVICE_TOKEN=').Line -split '=', 2)[1]
 & .venv/Scripts/python.exe -m uvicorn main:app --host 127.0.0.1 --port 8001
 ```
 
@@ -232,7 +283,7 @@ cd backend
 node --env-file=.env.showcase.local dist/main.js
 ```
 
-Lệnh giống nhau trên Windows. Với `AUTH_MODE=local`, backend chỉ nghe trên `127.0.0.1`
+Lệnh giống nhau trên Windows (`Đã chạy (Windows)`: `/health` trả `{"status":"ok"}`). Với `AUTH_MODE=local`, backend chỉ nghe trên `127.0.0.1`
 (`backend/src/main.ts:10`).
 
 **Frontend** (`Đã chạy (macOS)`: Vite trả `GET /` 200; proxy `/api` trả 502 khi backend chưa chạy, đúng dự kiến):
@@ -241,6 +292,8 @@ Lệnh giống nhau trên Windows. Với `AUTH_MODE=local`, backend chỉ nghe t
 cd frontend
 BACKEND_URL=http://127.0.0.1:3000 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
+
+Windows PowerShell (`Đã chạy (Windows)`: `GET /` trả 200; chưa mở bằng trình duyệt):
 
 ```powershell
 cd frontend
@@ -293,6 +346,18 @@ macOS (`Đã chạy (macOS)` trên clone sạch ngày 2026-12-13: 368/368, lint 
 HTTP E2E (`npm run test:e2e`) **không cần database**. Trên macOS có thể gặp một ca chập
 chờn; xem [báo cáo kiểm thử, mục 3.1](../../chapter-08-ai-software-testing/docs/test-report.md#31-http-e2e-chập-chờn-trên-macos).
 
+Windows PowerShell (`Đã chạy (Windows)`: Frontend 75/75, Backend unit 223/223, AI Service
+15/15, lint hai phía sạch). Trên Windows, chạy HTTP E2E **tuần tự**; chạy song song bằng
+`npm run test:e2e` bị timeout 21–32/55 ca, chạy tuần tự đạt 55/55
+([báo cáo kiểm thử, mục 3.3](../../chapter-08-ai-software-testing/docs/test-report.md#33-http-e2e-bị-timeout-khi-chạy-song-song-trên-windows)).
+Khối dưới gộp các lệnh Huy đã chạy riêng lẻ; bản gộp chưa chạy nguyên văn:
+
+```powershell
+cd frontend; npm test; npm run lint; cd ..
+cd backend; npm test; npx vitest run --config ./vitest.config.e2e.ts --no-file-parallelism; npm run lint; cd ..
+cd ai-service; & .venv/Scripts/python.exe -B -m unittest discover -v; cd ..
+```
+
 ## 5. Quy ước làm việc
 
 Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
@@ -312,6 +377,8 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | `npm ci` in `npm warn install-scripts fsevents@2.3.3 (install scripts present)` | npm 12 mặc định không chạy install script của gói phụ thuộc | Bỏ qua. `fsevents` vẫn được cài; build, test và Vite đều chạy (clone sạch ngày 2026-12-13) |
 | Backend dừng với `AUTH_FRONTEND_ORIGIN must be a matching canonical origin.` | Origin có dấu `/` cuối, sai giao thức hoặc host không phải loopback khi `AUTH_MODE=local` | Ghi đúng dạng `http://127.0.0.1:5173` |
 | Backend dừng với `Missing required environment variable: DB_...` | Thiếu biến DB | Bổ sung theo bảng ở 3.3 |
+| Windows: `npm run test:e2e` lỗi hàng loạt do timeout (5 s, 10 s, 20 s) | HTTP E2E chạy 12 file song song chậm bất thường trên Windows; nguyên nhân gốc chưa xác định | Chạy tuần tự với `--no-file-parallelism` (mục 4); chi tiết ở [báo cáo kiểm thử, mục 3.3](../../chapter-08-ai-software-testing/docs/test-report.md#33-http-e2e-bị-timeout-khi-chạy-song-song-trên-windows) |
+| Windows: báo thiếu `DB_HOST` (hoặc biến ở dòng đầu file) dù file cấu hình có ghi | File được lưu UTF-8 **có BOM** (Windows PowerShell 5.1 `Out-File`/`Set-Content -Encoding utf8`), nên `node --env-file` đọc sai tên biến đầu tiên | Lưu lại file dạng UTF-8 không BOM, xem mục 3.3 |
 | Đăng nhập và mọi thao tác ghi báo "Nguồn gửi yêu cầu không hợp lệ." (`403 ORIGIN_FORBIDDEN`) | Mở trang bằng địa chỉ khác `AUTH_FRONTEND_ORIGIN`, ví dụ `localhost` thay vì `127.0.0.1` (`backend/src/auth/auth-origin.guard.ts:16-19`) | Mở đúng địa chỉ trong `AUTH_FRONTEND_ORIGIN` |
 | `ERROR 2059 … mysql_native_password cannot be loaded` khi dùng `mysql` trên máy | Client MySQL 9.x của Homebrew đã bỏ plugin mà MariaDB 10.4 dùng | Chạy client trong container: `docker exec -it rms-mariadb mysql …` (mục 3.2) |
 | `Access denied for user 'rms_ai'@'172.17.0.1'` | Tài khoản DB tạo với host `127.0.0.1` nhưng MariaDB chạy trong container | Dùng `MARIADB_USER` khi tạo container (tài khoản `@'%'`), xem mục 3.2 |
@@ -327,11 +394,11 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | Lệnh sinh khóa 43 ký tự (macOS) | Đã chạy |
 | AI Service khởi động, `GET /health` (macOS) | Đã chạy |
 | Frontend Vite khởi động, `GET /` (macOS) | Đã chạy |
-| Cách A Docker Compose | Not run trên macOS (Khang chọn không chạy Docker); CI Linux đạt |
+| Cách A Docker Compose | Đã chạy trên clone sạch, Windows 11, mã tại `b9ca9ff` (Huy, 2026-12-13): smoke 6/6, `demo-flow.mjs` 11/11, `down -v` sạch; chạy với `COMPOSE_PROJECT_NAME=rms-ai-clean`. CI Linux đạt. macOS: Not run |
 | MariaDB 10.4 trong container (Lima, vì Docker Desktop lỗi), migration, seed, backend, đăng nhập 4 tài khoản (macOS) | Đã chạy ngày 2026-12-13, mã tại `main` `1963f43` |
 | Khang chạy thử trên clone sạch (macOS), mã tại `main` `7752b65`: mục 3.1 đến 3.5 và mục 4, cổng 3100/5273/8101, container MariaDB riêng | Đã chạy ngày 2026-12-13. Đăng nhập 4 tài khoản đạt; test 368/368 (75 Frontend, 223 Backend unit, 55 HTTP E2E, 15 AI Service), lint hai phía sạch |
 | Đánh giá rủi ro qua API trên clone sạch (backend gọi AI Service bằng `RISK_SERVICE_TOKEN`) | Đã chạy: 6 dự án của PM, 2 `scored`, 4 `no_tasks_due_in_window` (kết quả hợp lệ) |
-| What-if, quyết định, đổi trạng thái Task qua giao diện | Not run |
+| What-if, quyết định, Apply, đổi trạng thái Task | Qua API: Đã chạy, `demo-flow.mjs` 11/11 trên stack cách A (Huy, Windows). Qua giao diện trình duyệt: Not run |
 | MariaDB từ Homebrew | Not run: không khuyến nghị, xem mục 3.2 |
-| Lệnh Windows | Not run: lấy từ runbook cũ |
-| Người mới (Huy) làm theo hướng dẫn trên clone sạch | **Chờ Huy**. Lần chạy thử của Khang ở trên không thay thế bước này, vì Khang là người viết hướng dẫn |
+| Lệnh Windows của cách B (mục 3.1–3.5) | Đã chạy trên clone sạch, Windows 11, mã tại `b9ca9ff` (Huy, 2026-12-13). Hai dòng `Read-Host` và lệnh `docker exec -it … -p` chưa chạy nguyên văn vì phiên không tương tác |
+| Người mới (Huy) làm theo hướng dẫn trên clone sạch | Đã chạy ngày 2026-12-13, Windows 11, mã tại `b9ca9ff`: cách A và cách B đều chạy được ứng dụng, không bước nào `Blocked`; 10 chỗ vướng đã sửa ở PR #89–#91. Chi tiết ở [phiếu chạy thử](clean-clone-checklist.md) |

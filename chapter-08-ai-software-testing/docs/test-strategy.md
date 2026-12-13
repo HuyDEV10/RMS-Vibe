@@ -142,3 +142,6 @@ Cách kiểm lại:
 - **Coverage chưa được đo** ở lần chạy nào của nhóm hiện tại; `npm run test:cov`
   có sẵn nhưng chưa có ngưỡng.
 - **Frontend chưa có test render component**; tầng UI dựa vào Chrome E2E.
+- **HTTP E2E phụ thuộc nền tảng:** chập chờn trên macOS và bị timeout khi chạy song song
+  trên Windows; chạy tuần tự trên Windows đạt 55/55. Xem
+  [báo cáo kiểm thử, mục 3.1 và 3.3](test-report.md#3-phát-hiện-trong-lần-chạy).
