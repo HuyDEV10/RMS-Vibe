@@ -71,8 +71,8 @@ Auth/RBAC, matching, simulation hoặc allocation production đã hoàn thành.
 > `C4-HDR-021` đến `C4-HDR-032` vẫn là `Keep as TBD` ở phạm vi Chapter 4.
 > Cột "Đối chiếu" chỉ trỏ tới quyết định mà người phụ trách đã duyệt ở các milestone sau
 > trong [User Stories](../chapter-03-ai-for-requirements-product-analysis/docs/user-stories.md).
-> AI không tự chốt quy tắc nào. Căn cứ là tài liệu; chưa kiểm lại từng mục với mã
-> nguồn hay lần chạy.
+> AI không tự chốt quy tắc nào. Căn cứ là tài liệu, đã đối chiếu với mã nguồn ở
+> [bảng bằng chứng mã](#bằng-chứng-mã-cho-12-tbd-2026-12-13) bên dưới; chưa kiểm bằng lần chạy.
 
 | TBD | Review ID | Nội dung | Đối chiếu sau Chapter 4 | Trạng thái đề xuất |
 | --- | --- | --- | --- | --- |
@@ -92,6 +92,31 @@ Auth/RBAC, matching, simulation hoặc allocation production đã hoàn thành.
 Tổng hợp đề xuất: 6 mục đã chốt trong phạm vi, 4 mục chốt một phần, 2 mục giữ lại
 (TBD-09, TBD-10) kèm lý do. Cả 12 mục đều có trạng thái. Khang quyết định có chấp nhận
 từng dòng hay không. Quyết định sẽ được ghi vào sổ quyết định, không ghi ở bảng này.
+
+#### Bằng chứng mã cho 12 TBD (2026-12-13)
+
+AI đọc mã tại commit `e3a807d` để xem trạng thái đề xuất ở bảng trên có khớp với
+hành vi đã cài đặt không. Đây là bằng chứng **từ mã nguồn**: chưa chạy lại test hay
+ứng dụng cho bảng này. Với hai mục giữ lại, mã không có chức năng tương ứng. Việc
+thiếu chức năng chỉ cho thấy chưa cài đặt, không phải là một quyết định đã duyệt.
+
+| TBD | Vị trí trong mã | Mã cho thấy | Khớp trạng thái đề xuất |
+| --- | --- | --- | --- |
+| TBD-01 | `backend/src/projects/project-simulation.service.ts:46-58` | Mô phỏng từ chối khi ứng viên không còn kỹ năng (`INVALID_SCENARIO`) hoặc chưa có giờ trống của tuần (`MISSING_AVAILABILITY`, 422). Không có kiểm tra dữ liệu nào ngoài phạm vi 001. | Có |
+| TBD-02 | `backend/src/projects/risk-freshness.ts:18-35`, `ai-service/risk.py:11` | Độ mới có các trạng thái `never_assessed`, `current`, `needs_reassessment`, `unknown`. Mô hình là `synthetic-logreg-v1`. Không tìm thấy `tier`, `level` hay `threshold` trong `ai-service/risk.py` và `risk-snapshot.ts`. | Có |
+| TBD-03 | `backend/src/projects/project-resource-recommendation.service.ts:84-98` | Ứng viên xếp theo giờ hỗ trợ giảm dần, rồi theo tên và `employeeId`; không có trọng số. Kết quả phân biệt `candidates_available`, `unavailable`, `no_suitable_candidate`. | Có |
+| TBD-04 | `backend/src/projects/project-simulation.service.ts:64-71`, `backend/src/projects/project-hours.ts:6-10` | Chặn giờ hỗ trợ vượt giờ trống. Cho phép bù một phần: giờ còn thiếu = giờ cần − giờ hỗ trợ, nhỏ nhất là 0. | Có |
+| TBD-05 | `backend/src/projects/project-hours.ts:11-20` | Trả đúng ba chỉ báo `hypotheticalSupportHours`, `remainingRequiredHours`, `remainingAvailableHours`. | Có |
+| TBD-06 | `backend/src/projects/allocations/project-allocations.service.ts:164-176`, `:192-216` | Chỉ PM sở hữu dự án được Apply. Chỉ áp dụng `ACCEPT`; từ chối quyết định cũ không có bằng chứng giờ trống, tuần đã qua, nhân sự hoặc kỹ năng không còn, thiếu hoặc không đủ giờ trống, giờ trống đã đổi. | Có |
+| TBD-07 | `backend/src/projects/allocations/project-allocations.service.ts:34-40`, `:114-128`; `project-allocations.controller.ts:27` | Lỗi hạ tầng trả 503 `APPLICATION_RETRYABLE` hoặc `APPLICATION_UNCONFIRMED`. Có `GET decisions/:decisionId/apply` để đối chiếu kết quả. | Có |
+| TBD-08 | `backend/src/projects/allocations/project-allocation.entity.ts:9`; `project-allocations.service.ts:68-72`, `:102-107` | Chỉ mục duy nhất `UQ_alloc_decision` theo `decisionId`. Gọi lại trả bản ghi cũ với `created: false`; trùng khóa (errno 1062) được đối chiếu lại. | Có |
+| TBD-09 | `backend/src/projects/decisions/project-decisions.controller.ts:13`, `:26`; `pm-decision.entity.ts:7` | Chỉ có tạo và đọc quyết định; lựa chọn chỉ gồm `ACCEPT`/`REJECT`. Không có cột trạng thái, hủy hay hết hạn. | Có — giữ lại vì chưa có quyết định |
+| TBD-10 | `ai-service/risk.py:11`, `ai-service/synthetic.py` | Mô hình huấn luyện trên dữ liệu tổng hợp; không có đường nạp dữ liệu thật. | Có |
+| TBD-11 | `backend/src/auth/user-account.entity.ts:3`, `:21` | Ba role `PM`, `HR`, `DEV`; tài khoản có `employeeId` có thể rỗng để liên kết DEV ↔ Employee. | Có |
+| TBD-12 | `backend/src/tasks/dev-tasks.controller.ts:43-58`, `backend/src/tasks/task-writer.service.ts:70` | Endpoint ghi duy nhất của `DEV` là `PATCH tasks/:taskId/status`, và chỉ cho Task được giao cho chính mình. Hai endpoint `DEV` khác ở `auth.controller.ts:57-68` chỉ đọc. | Có |
+
+Kết luận: không có dòng nào trong bảng đề xuất mâu thuẫn với mã. Bảng này không thay
+cho quyết định của Khang ở sổ quyết định.
 
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 
