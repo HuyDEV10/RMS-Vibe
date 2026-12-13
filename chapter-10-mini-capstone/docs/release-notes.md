@@ -34,17 +34,19 @@ Chi tiết milestone 012: [release notes 012](../../chapter-09-ai-technical-docu
 
 ## 3. Phần nhóm hiện tại làm (từ 10/12/2026)
 
-| Gói | Nội dung | PR | Trạng thái (2026-12-12) |
+| Gói | Nội dung | PR | Trạng thái (2026-12-13) |
 | --- | --- | --- | --- |
 | W0 | Kế hoạch hoàn thiện, chạy lại 368 test, nhật ký AI | #39 | Đã merge |
 | W7 | Docker Compose, Dockerfile, CI GitHub Actions, smoke test | #57 | Đã merge |
 | W1 | Chapter 2: file ngữ cảnh dự án cho phiên AI | #58 | Đã merge |
 | W2-A | Prompt và lỗi AI đã bắt, luồng A | #60 | Đã merge |
 | W3 | Chapter 5: duyệt B1, 6 ADR, 3 sơ đồ UML | #61 | Đã merge |
-| Gate 1 | Ghi nhận Gate 1, tag `v1.0.0-rc1` | #66 | Chờ review |
-| W2-B, W4 | Hồ sơ review mã chương 7, bảng 12 TBD chương 4 | #59 | Đang được yêu cầu sửa |
-| W8-A | Gói bàn giao chương 10, script kiểm kịch bản demo | nhánh `huy/w8a-release` | Bản nháp |
-| W5, W6 | Báo cáo kiểm thử chương 8, hướng dẫn chương 9 | #46, #47 | Chưa có PR |
+| Gate 1 | Ghi nhận Gate 1, tag `v1.0.0-rc1` | #66 | Đã merge |
+| W2-B, W4 | Hồ sơ review mã chương 7, bảng 12 TBD chương 4, prompt chương 9 | #59, #69–#72 | Đã merge |
+| W8-A | Gói bàn giao chương 10, script kiểm kịch bản demo | #67 | Chờ review |
+| W5, W6 | Chiến lược và báo cáo kiểm thử chương 8, hướng dẫn người dùng và developer chương 9 | #73–#78 | Đã merge |
+| X2 (1/2) | Kịch bản kiểm thử screen reader | #81 | Đã merge; kết quả VoiceOver còn chờ (#63) |
+| X3 | Chốt TBD-09: giữ nguyên vòng đời quyết định PM | #84 | Chờ review |
 
 ## 4. Cách chạy
 
