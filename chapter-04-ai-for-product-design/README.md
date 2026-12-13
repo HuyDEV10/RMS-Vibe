@@ -43,6 +43,7 @@ không phải bằng chứng của công cụ dự báo AI, ghép nối nhân s�
 - [Thiết kế UI đánh giá rủi ro dự án](../chapter-03-ai-for-requirements-product-analysis/docs/pm-risk-ui-design.md)
 - [Thiết kế UI đề xuất nhân sự](../chapter-03-ai-for-requirements-product-analysis/docs/resource-recommendation-ui-design.md)
 - [Prompt thiết kế mô phỏng giả định](prompts/generate-simulation-ui.prompt.md)
+- [Prompt P4.2: rà lại sổ 12 TBD (W4, 2026-12-12)](prompts/p4-2-review-tbd-register.prompt.md)
 - [Hướng dẫn Chapter 4](GUIDELINE.md)
 - [Bản mẫu Frontend](../frontend/README.md)
 

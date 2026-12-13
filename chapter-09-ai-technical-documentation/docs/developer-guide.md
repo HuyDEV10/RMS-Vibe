@@ -47,8 +47,9 @@ Dùng khi cần sửa mã, debug hoặc chạy test runtime.
 
 ### 3.1. Clone và cài đặt
 
-macOS (`Đọc từ mã`; ngày 2026-12-13 đã chạy `npm run build` ở `backend/` và
-`frontend/` trên máy này, còn `npm ci`, `git clone` và tạo venv chưa chạy lại trên clone sạch):
+macOS (`Đã chạy (macOS)` trên clone sạch ngày 2026-12-13, mã tại `main` `7752b65`: clone,
+`npm ci` và build hai phía, tạo venv bằng Python 3.12 của Homebrew, `scikit-learn` 1.8.0.
+npm 12 in cảnh báo `install-scripts` cho `fsevents`; không ảnh hưởng, xem mục 6):
 
 ```sh
 git clone https://github.com/HuyDEV10/RMS-Vibe.git
@@ -257,6 +258,15 @@ Vite chuyển `/api/*` sang `BACKEND_URL` và bỏ tiền tố `/api` (`frontend
 
 Mở đúng `http://127.0.0.1:5173` (không dùng `localhost`), để khớp `AUTH_FRONTEND_ORIGIN`.
 
+**Khi cổng mặc định đã có dịch vụ khác dùng** (`Đã chạy (macOS)` ngày 2026-12-13 với cổng
+3100, 5273, 8101): đổi cả bốn chỗ cho khớp nhau.
+
+| Đổi cổng của | Sửa ở |
+| --- | --- |
+| Backend | `PORT` trong file cấu hình; `BACKEND_URL` khi chạy frontend |
+| Frontend | `--port` khi chạy Vite; `AUTH_FRONTEND_ORIGIN` trong file cấu hình, và mở trình duyệt đúng địa chỉ đó |
+| AI Service | `--port` khi chạy Uvicorn; `AI_SERVICE_URL` trong file cấu hình |
+
 ### 3.6. Dữ liệu Enterprise (tùy chọn)
 
 `Đọc từ mã`. Khi backend và AI Service đang chạy, từ thư mục gốc:
@@ -272,7 +282,7 @@ Script chạy lại được nhiều lần, không xóa dữ liệu. Chi tiết:
 
 Lệnh, tầng test và tiêu chí đạt nằm ở
 [chiến lược kiểm thử](../../chapter-08-ai-software-testing/docs/test-strategy.md). Tóm tắt
-macOS:
+macOS (`Đã chạy (macOS)` trên clone sạch ngày 2026-12-13: 368/368, lint hai phía sạch):
 
 ```sh
 (cd frontend && npm test && npm run lint)
@@ -299,6 +309,7 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | Hiện tượng | Nguyên nhân | Cách xử lý |
 | --- | --- | --- |
 | `npm ci` báo `Missing: typescript@...` | npm 10 đọc lock file khác npm 11 | Dùng Node 24 (đi kèm npm 11) |
+| `npm ci` in `npm warn install-scripts fsevents@2.3.3 (install scripts present)` | npm 12 mặc định không chạy install script của gói phụ thuộc | Bỏ qua. `fsevents` vẫn được cài; build, test và Vite đều chạy (clone sạch ngày 2026-12-13) |
 | Backend dừng với `AUTH_FRONTEND_ORIGIN must be a matching canonical origin.` | Origin có dấu `/` cuối, sai giao thức hoặc host không phải loopback khi `AUTH_MODE=local` | Ghi đúng dạng `http://127.0.0.1:5173` |
 | Backend dừng với `Missing required environment variable: DB_...` | Thiếu biến DB | Bổ sung theo bảng ở 3.3 |
 | Đăng nhập và mọi thao tác ghi báo "Nguồn gửi yêu cầu không hợp lệ." (`403 ORIGIN_FORBIDDEN`) | Mở trang bằng địa chỉ khác `AUTH_FRONTEND_ORIGIN`, ví dụ `localhost` thay vì `127.0.0.1` (`backend/src/auth/auth-origin.guard.ts:16-19`) | Mở đúng địa chỉ trong `AUTH_FRONTEND_ORIGIN` |
@@ -318,7 +329,9 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | Frontend Vite khởi động, `GET /` (macOS) | Đã chạy |
 | Cách A Docker Compose | Not run trên macOS (Khang chọn không chạy Docker); CI Linux đạt |
 | MariaDB 10.4 trong container (Lima, vì Docker Desktop lỗi), migration, seed, backend, đăng nhập 4 tài khoản (macOS) | Đã chạy ngày 2026-12-13, mã tại `main` `1963f43` |
-| Đánh giá rủi ro, What-if, quyết định, đổi trạng thái Task qua giao diện | Not run trong lần chạy này |
+| Khang chạy thử trên clone sạch (macOS), mã tại `main` `7752b65`: mục 3.1 đến 3.5 và mục 4, cổng 3100/5273/8101, container MariaDB riêng | Đã chạy ngày 2026-12-13. Đăng nhập 4 tài khoản đạt; test 368/368 (75 Frontend, 223 Backend unit, 55 HTTP E2E, 15 AI Service), lint hai phía sạch |
+| Đánh giá rủi ro qua API trên clone sạch (backend gọi AI Service bằng `RISK_SERVICE_TOKEN`) | Đã chạy: 6 dự án của PM, 2 `scored`, 4 `no_tasks_due_in_window` (kết quả hợp lệ) |
+| What-if, quyết định, đổi trạng thái Task qua giao diện | Not run |
 | MariaDB từ Homebrew | Not run: không khuyến nghị, xem mục 3.2 |
 | Lệnh Windows | Not run: lấy từ runbook cũ |
-| Người mới làm theo hướng dẫn trên clone sạch | **Chờ Huy** |
+| Người mới (Huy) làm theo hướng dẫn trên clone sạch | **Chờ Huy**. Lần chạy thử của Khang ở trên không thay thế bước này, vì Khang là người viết hướng dẫn |
