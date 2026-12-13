@@ -39,14 +39,16 @@ kế lại Frontend, nhưng chưa có bộ tài liệu rà soát/tái cấu trú
 - [x] Thiết lập quy tắc rà soát, kiểm soát phạm vi và kiểm tra xác nhận.
 - [x] Có lịch sử thay đổi và merge để truy vết các vòng triển khai.
 - [x] Lưu phát hiện rà soát mã nguồn theo mức độ ưu tiên: 15 phát hiện (0 P0, 2 P1, 13 P2) trong [hồ sơ review](docs/code-review-record.md), ngày 2026-12-12. Cột "Đề xuất của AI" là của AI; cột "Quyết định của người" đã được Khang điền ngày 2026-12-12 (F-11 ghi "chưa kết luận" vì chưa có test).
-- [ ] Lưu bằng chứng phân tích dấu hiệu bất thường và tái cấu trúc đã được xác nhận. Chưa tick: đang feature freeze nên chưa có tái cấu trúc nào, và chưa có phát hiện nào được người duyệt xác nhận.
+- [ ] Lưu bằng chứng phân tích dấu hiệu bất thường và tái cấu trúc đã được xác nhận. Để mở có chủ đích (Khang quyết định ngày 2026-12-13). Phần **phân tích** đã có người xác nhận: 15 phát hiện trong [hồ sơ review](docs/code-review-record.md) đều có quyết định của người. Phần **tái cấu trúc** chưa có: từ 2026-12-12 dự án đang feature freeze, nên các phát hiện được chấp nhận chỉ ghi lại, chưa sửa mã. Ứng viên đầu tiên là hotfix F-01/F-02 ở #62, chỉ làm khi Technical Lead đồng ý. Mục này chỉ tick khi có tái cấu trúc đã merge kèm test.
 - [x] Thực hiện rà soát tổng kết cho Chapter 7: cả 15 phát hiện đã có quyết định của người kèm lý do; Technical Lead xác nhận khi duyệt PR #59 (2026-12-12).
 
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 
-Hiện có quy tắc rà soát và lịch sử Git của các lần triển khai/merge. Chưa tập
-trung bằng chứng rà soát mã nguồn, vòng hiệu chỉnh và tái cấu trúc vào chapter
-này, vì vậy Chapter 7 chưa được xem là hoàn thành.
+Hiện có quy tắc rà soát, lịch sử Git của các lần triển khai/merge và
+[hồ sơ review mã W4](docs/code-review-record.md): 15 phát hiện có quyết định của
+người, kèm [prompt đã dùng](prompts/p7-1-code-review.prompt.md). Bằng chứng tái
+cấu trúc chưa có vì feature freeze (xem mục 4). Trạng thái chung của Chapter 7
+trong `COURSE_PROGRESS.md` do Technical Lead chốt.
 
 ### Review race condition và API trạng thái Task (2026-11-17)
 
