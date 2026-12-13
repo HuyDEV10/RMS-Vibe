@@ -5,6 +5,10 @@
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 
+if (!process.argv[2]) {
+  console.error('Cách dùng: node scripts/docker/demo-flow.mjs <đường dẫn tới file .env>');
+  process.exit(2);
+}
 const env = Object.fromEntries(readFileSync(process.argv[2], 'utf8').split(/\r?\n/)
   .filter(l => /^[A-Z_]+=/.test(l)).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
 const site = `http://localhost:${env.RMS_HTTP_PORT || 8080}`;
@@ -123,7 +127,7 @@ try {
   const mine = await http('dev', 'GET', '/auth/me/tasks', 200);
   const myTask = JSON.stringify(mine).includes(task.id);
   if (!myTask) throw new Error('DEV không thấy Task vừa giao');
-  const allocs = await http('dev', 'GET', '/auth/me/allocations', 200);
+  await http('dev', 'GET', '/auth/me/allocations', 200);
   await http('dev', 'PATCH', `/auth/me/tasks/${task.id}/status`, 200, { status: 'IN_PROGRESS', expectedRevision: t2.workflowRevision });
   await http('dev', 'PATCH', `/auth/me/tasks/${task.id}/status`, 409, { status: 'DONE', expectedRevision: t2.workflowRevision });
   step('DEV xem Task, đổi trạng thái', 'TODO -> IN_PROGRESS; gửi lại với revision cũ bị từ chối 409');

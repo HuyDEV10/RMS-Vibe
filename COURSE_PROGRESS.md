@@ -14,7 +14,7 @@ Từ 12/12/2026, dự án vào **feature freeze**: không thêm tính năng, kh�
 
 ## Mục đích
 
-Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 2 đến Chapter 10.
+Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 1 đến Chapter 10.
 Mã nguồn thật được giữ tại `frontend/`, `backend/` và `ai-service/`; các thư mục
 chapter chỉ lưu tài liệu, bằng chứng và trạng thái học tập. Mã nguồn không được
 sao chép vào các thư mục chapter.

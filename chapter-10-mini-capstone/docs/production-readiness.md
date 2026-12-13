@@ -29,7 +29,7 @@ Mỗi dòng ghi Passed / Not run / Blocked kèm bằng chứng. Passed chỉ dù
 
 | Kiểm tra | Trạng thái | Bằng chứng |
 | --- | --- | --- |
-| SHA-256 ba artifact khớp giá trị tham chiếu của 004 | Passed | Kiểm trong repo và trong container `ai-service`, 2026-12-12: `model.json` `2b5063fc…8139`, `input-schema.json` `2f2b01f2…7d`, `metrics.json` `7adfe4e5…151e`, khớp [Quickstart 004](../../specs/004-ai-risk-prediction-enhancement/quickstart.md#1-artifact-và-điểm-tham-chiếu) |
+| SHA-256 ba artifact khớp giá trị tham chiếu của 004 | Passed trên Windows; trên macOS, Linux cần dùng bảng LF | Giá trị trong [Quickstart 004](../../specs/004-ai-risk-prediction-enhancement/quickstart.md#1-artifact-và-điểm-tham-chiếu) là hash của bản checkout CRLF trên Windows. Ngày 2026-12-12, kiểm trên working tree Windows và trong container `ai-service` build từ working tree đó: `model.json` `2b5063fc…8139`, `input-schema.json` `2f2b01f2…7d`, `metrics.json` `7adfe4e5…151e`, khớp. File lưu trong Git dùng LF nên hash khác (`model.json` `4687b174…0642`); bảng hash LF đã được chấp nhận ở [báo cáo kiểm thử chương 8, mục 3.2](../../chapter-08-ai-software-testing/docs/test-report.md#32-checksum-artifact-ai-phụ-thuộc-ký-tự-xuống-dòng) (PR #74) |
 | Backend gọi AI Service thật và nhận kết quả `scored` | Passed | Smoke test và demo-flow, 2026-12-12 |
 | Mô hình huấn luyện trên dữ liệu thật | Không áp dụng | Mô hình là `synthetic-logreg-v1`, dữ liệu tổng hợp. Dữ liệu thật là NO-GO ([ADR-004](../../chapter-05-ai-for-software-design-architecture/docs/decisions/ADR-004-fastapi-risk-synthetic-no-go-real-data.md)) |
 
