@@ -66,9 +66,10 @@ Auth/RBAC, matching, simulation hoặc allocation production đã hoàn thành.
 
 ### Bảng đối chiếu 12 TBD sau các milestone 001–012 (2026-12-12)
 
-> **ĐỀ XUẤT — CHỜ KHANG DUYỆT.** Bảng này không đổi trạng thái đã ghi trong
-> [sổ quyết định](docs/human-review-decision-register.md): cả 12 mục
-> `C4-HDR-021` đến `C4-HDR-032` vẫn là `Keep as TBD` ở phạm vi Chapter 4.
+> **KHANG ĐÃ CHẤP NHẬN CẢ 12 TRẠNG THÁI (2026-12-13).** Quyết định được ghi ở
+> [mục 11 của sổ quyết định](docs/human-review-decision-register.md#11-re-review-12-tbd-sau-milestone-001012-2026-12-13).
+> Mục 3 của sổ vẫn ghi `Keep as TBD` cho `C4-HDR-021` đến `C4-HDR-032`; đó là trạng
+> thái lúc close-out Chapter 4 và được giữ để giữ lịch sử.
 > Cột "Đối chiếu" chỉ trỏ tới quyết định mà người phụ trách đã duyệt ở các milestone sau
 > trong [User Stories](../chapter-03-ai-for-requirements-product-analysis/docs/user-stories.md).
 > AI không tự chốt quy tắc nào. Căn cứ là tài liệu, đã đối chiếu với mã nguồn ở
@@ -90,8 +91,8 @@ Auth/RBAC, matching, simulation hoặc allocation production đã hoàn thành.
 | TBD-12 | C4-HDR-032 | Write actions của DEV | User Stories ghi RESOLVED trong 010: DEV chỉ cập nhật `status` của Task đang được giao. Các quyền ghi khác ngoài phạm vi. | **Đã chốt trong phạm vi** (010) |
 
 Tổng hợp đề xuất: 6 mục đã chốt trong phạm vi, 4 mục chốt một phần, 2 mục giữ lại
-(TBD-09, TBD-10) kèm lý do. Cả 12 mục đều có trạng thái. Khang quyết định có chấp nhận
-từng dòng hay không. Quyết định sẽ được ghi vào sổ quyết định, không ghi ở bảng này.
+(TBD-09, TBD-10) kèm lý do. Cả 12 mục đều có trạng thái. Ngày 2026-12-13, Khang chấp
+nhận cả 12 dòng; quyết định ghi ở sổ quyết định, không ghi ở bảng này.
 
 #### Bằng chứng mã cho 12 TBD (2026-12-13)
 
