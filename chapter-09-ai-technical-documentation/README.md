@@ -194,7 +194,7 @@ Repository lưu prompt cho một số tài liệu yêu cầu/thiết kế, hư�
 đã qua nhiều commit và các mốc merge. Chưa tập trung bằng chứng sinh tài liệu và
 rà soát của con người vào Chapter 9.
 
-Prompt đã soạn cho W6: [P9.1 — hướng dẫn người dùng và developer](prompts/p9-1-user-dev-guide.prompt.md). Chưa chạy, nên chưa có kết quả để ghi.
+Prompt đã dùng cho W6: [P9.1 — hướng dẫn người dùng và developer](prompts/p9-1-user-dev-guide.prompt.md). Đã chạy ngày 2026-12-13; kết quả ghi trong file prompt (PR #76–#78).
 
 ### Milestone Adopt GitHub Spec Kit (2026-11-24)
 

@@ -45,4 +45,10 @@
   _Ghi chú trung thực:_ phần "Insight" và lời nhắc đi kèm bản gửi (không thuộc prompt) bị bỏ ra. Lời nhắc đó nêu một điểm Khang còn phải tự quyết trước khi chạy: developer-guide viết cho hệ điều hành nào trước (Khang dùng macOS, walkthrough cũ nghiêng về Windows). Prompt chưa chứa dòng quyết định này.
 - Approval gate: Khang duyệt dàn ý hai tài liệu trước khi viết; Huy review PR và chạy developer-guide trên clone sạch.
 - Output mong đợi: `chapter-09-ai-technical-documentation/docs/user-guide.md`, `docs/developer-guide.md`, cập nhật `README.md` chương 9.
-- Kết quả thực tế: **chưa có.** Prompt đã được soạn (2026-12-13) nhưng chưa chạy tại thời điểm lưu file này. Kết quả, điểm AI sai và bằng chứng kiểm sẽ được thêm sau khi chạy ở issue #47. Cho tới lúc đó prompt này chưa thoả tiêu chí "prompt thật đã dùng" của issue #43.
+- Kết quả thực tế (chạy ngày 2026-12-13, Claude Code, Opus 5.5):
+  - Quyết định của Khang trước khi viết: duyệt dàn ý; viết lệnh **macOS trước**, Windows đặt bên cạnh; **không chạy Docker**.
+  - Đầu ra: `docs/user-guide.md` (PR #76), `docs/developer-guide.md` (PR #77), cập nhật README chương 9 (PR #78).
+  - Bảy điểm tài liệu cũ lệch mã, báo cho Khang và ghi trong PR #77: chỉ có lệnh Windows; `--engine-strict` không có tác dụng vì `package.json` không có `engines`; `backend/.env.example` thiếu `SHOWCASE_*` và `PORT`; `SHOWCASE_ENTERPRISE_PASSWORD` không được ghi trong tài liệu; walkthrough không nhắc Docker; Homebrew không có `mariadb@10.4`; mở sai Origin bị chặn `403` ngay từ bước đăng nhập.
+  - Đã chạy thật trên macOS: lệnh sinh khóa 43 ký tự; AI Service `GET /health` trả `{"status":"ok"}`; Vite `GET /` trả 200. Not run: Docker, MariaDB, migration, seed, backend, lệnh Windows.
+  - AI sai: bản nháp ghi sai collation, và ghi sai rằng mở sai Origin vẫn đăng nhập được. AI tự phát hiện khi đối chiếu mã, sửa trước khi commit (B-09 trong `docs/ai-errors-caught.md`, PR #78).
+  - Còn chờ: Huy làm theo developer-guide trên clone sạch (#47). Không tự đánh dấu đạt.
