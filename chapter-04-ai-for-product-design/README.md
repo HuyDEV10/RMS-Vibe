@@ -99,6 +99,11 @@ Tổng hợp đề xuất: 6 mục đã chốt trong phạm vi, 4 mục chốt m
 (TBD-09, TBD-10) kèm lý do. Cả 12 mục đều có trạng thái. Ngày 2026-12-13, Khang chấp
 nhận cả 12 dòng; quyết định ghi ở sổ quyết định, không ghi ở bảng này.
 
+Cập nhật 2026-12-13 (issue #64): Huy chốt TBD-09 là giữ nguyên hành vi hiện có, không
+thêm nháp, hủy, hết hạn hay hoàn tác phân bổ. Lý do và các phương án đã xét nằm ở
+[file quyết định TBD-09](docs/tbd-09-decision-lifecycle.md). Sau cập nhật này chỉ còn
+TBD-10 được giữ lại.
+
 #### Bằng chứng mã cho 12 TBD (2026-12-13)
 
 AI đọc mã tại commit `e3a807d` để xem trạng thái đề xuất ở bảng trên có khớp với
