@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | Mã nguồn ba dịch vụ | `frontend/`, `backend/`, `ai-service/` | Có trong repo; feature freeze từ 2026-12-12 |
 | Dựng hệ thống bằng một lệnh | `docker-compose.yml`, `scripts/docker/` | Passed trên clone sạch (CI) |
-| CI | `.github/workflows/ci.yml` | Passed 4/4 job trên các PR luồng A và trên `main` commit `46ec7a6` |
+| CI | `.github/workflows/ci.yml` | Passed 4/4 job trên các PR luồng A và trên `main` commit `7752b65` (2026-12-13) |
 | Hướng dẫn demo | [demo-guide.md](demo-guide.md) | Bản nháp; đã kiểm qua API |
 | Release notes | [release-notes.md](release-notes.md) | Bản nháp |
 | Bảng kiểm vận hành | [production-readiness.md](production-readiness.md) | Bản nháp |
@@ -28,7 +28,7 @@ Trạng thái lấy từ [COURSE_PROGRESS.md](../../COURSE_PROGRESS.md) và GitH
 | 1 | A | Hoàn thành (phần nền kế thừa); prompt P1.1 chuẩn hoá ở PR #60, dòng tiến độ ở PR #83 | — |
 | 2 | A | Hoàn thành (PR #58 đã merge) | — |
 | 3 | — | Hoàn thành (phần nền) | — |
-| 4 | B | Hoàn thành (PR #70–#72): 6 đã chốt, 4 chốt một phần, 2 giữ lại | TBD-09 chốt giữ nguyên ở PR #84 (chờ review); sau đó chỉ còn TBD-10 |
+| 4 | B | Hoàn thành (PR #70–#72, #84): 7 đã chốt, 4 chốt một phần, 1 giữ lại | TBD-09 chốt giữ nguyên ở PR #84 (đã merge, đóng #64); còn TBD-10 |
 | 5 | A | Hoàn thành: B1 approved; ADR, UML đã merge (PR #61) | — |
 | 6 | — | Đang thực hiện | Phần báo cáo chương 6 thuộc #51 |
 | 7 | B | Hoàn thành review mã: 15/15 phát hiện có quyết định (PR #59, #72) | Tái cấu trúc để mở vì feature freeze (#62) |

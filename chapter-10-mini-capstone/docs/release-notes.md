@@ -46,7 +46,7 @@ Chi tiết milestone 012: [release notes 012](../../chapter-09-ai-technical-docu
 | W8-A | Gói bàn giao chương 10, script kiểm kịch bản demo | #67 | Chờ review |
 | W5, W6 | Chiến lược và báo cáo kiểm thử chương 8, hướng dẫn người dùng và developer chương 9 | #73–#78 | Đã merge |
 | X2 (1/2) | Kịch bản kiểm thử screen reader | #81 | Đã merge; kết quả VoiceOver còn chờ (#63) |
-| X3 | Chốt TBD-09: giữ nguyên vòng đời quyết định PM | #84 | Chờ review |
+| X3 | Chốt TBD-09: giữ nguyên vòng đời quyết định PM | #84 | Đã merge, đóng #64 |
 
 ## 4. Cách chạy
 
