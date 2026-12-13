@@ -103,6 +103,10 @@ trình khác. Hướng xác minh: cho fixture nghe cố định trên `127.0.0.1
 lặp. Đây là thay đổi ở mã test, ngoài phạm vi W5 và cần Technical Lead đồng ý
 trong feature freeze.
 
+**Quyết định của Technical Lead** (Huy, review PR #74, 2026-12-13): ghi nhận là rủi ro
+đã biết; CI Linux là chuẩn đạt/không đạt; không sửa mã test trong feature freeze; giả
+thuyết cổng tạm của supertest để lại kiểm sau freeze.
+
 ### 3.2. Checksum artifact AI phụ thuộc ký tự xuống dòng
 
 Giá trị tham chiếu ở
@@ -120,6 +124,10 @@ Kết luận: nội dung artifact không đổi kể từ milestone 004. AI Serv
 hash lúc chạy (`ai-service/risk.py` chỉ kiểm `modelVersion`), nên đây là vấn đề của
 tài liệu kiểm chứng, không ảnh hưởng hành vi. Người kiểm trên macOS hoặc Linux cần
 dùng bảng LF ở trên, hoặc chuẩn hóa xuống dòng trước khi so.
+
+**Quyết định của Technical Lead** (Huy, review PR #74, 2026-12-13): chấp nhận bảng hash
+bản LF. Kết quả khớp lần kiểm của Huy trên working tree Windows (CRLF) ngày 2026-12-12;
+nội dung artifact không đổi.
 
 ### 3.3. HTTP E2E bị timeout khi chạy song song trên Windows
 
@@ -171,9 +179,10 @@ từng ca.
 
 - Toàn bộ 368 ca kiểm thử tự động đạt ở cả ba lần chạy của nhóm hiện tại. Lint và
   build hai app đạt.
-- Hai lưu ý cần Technical Lead quyết định: test HTTP E2E chập chờn trên macOS
-  (mục 3.1) và bảng checksum chỉ đúng với CRLF (mục 3.2).
-- Lưu ý thứ ba, từ lần chạy của Huy trên Windows: HTTP E2E bị timeout khi chạy song song,
-  đạt 55/55 khi chạy tuần tự (mục 3.3).
+- Hai lưu ý đã được Technical Lead quyết định ở review PR #74: test HTTP E2E chập chờn
+  trên macOS là rủi ro đã biết, CI Linux là chuẩn (mục 3.1); chấp nhận bảng checksum bản
+  LF (mục 3.2).
+- Lưu ý thứ ba, từ lần chạy của Huy trên Windows, **còn chờ Technical Lead quyết định**:
+  HTTP E2E bị timeout khi chạy song song, đạt 55/55 khi chạy tuần tự (mục 3.3).
 - Runtime MariaDB và Chrome E2E chưa được nhóm hiện tại chạy lại. Bằng chứng cho hai
   tầng này vẫn là của phần nền kế thừa.
