@@ -609,6 +609,8 @@ thông tin còn thiếu.
 - **Lý do:** Vòng đời lưu/hủy/hết hạn chưa chốt.
 - **Decision provenance:** User-provided, AI-assisted delegated design review decisions.
 - **Phạm vi sau:** Không thêm draft/history/expiry cho tới khi có requirement.
+- **Cập nhật 2026-12-13 (issue #64):** Technical Lead chốt giữ nguyên hành vi hiện có;
+  xem [mục 12](#12-chốt-tbd-09-issue-64-2026-12-13).
 
 ### C4-HDR-030 — TBD-10: AI/ML và dữ liệu tương lai
 
@@ -715,3 +717,16 @@ Tổng hợp: 6 đã chốt trong phạm vi, 4 chốt một phần, 2 giữ lạ
 không thêm quy tắc nghiệp vụ mới: mỗi dòng chỉ ghi nhận quyết định đã duyệt ở
 milestone tương ứng.
 
+## 12. Chốt TBD-09 (issue #64, 2026-12-13)
+
+- **Phạm vi:** chỉ C4-HDR-029. Mục 11 giữ nguyên làm bản ghi của lần re-review trước.
+- **Decision provenance:** Huy (Technical Lead) chốt ngày 2026-12-13, chọn phương án A
+  trong [file quyết định TBD-09](tbd-09-decision-lifecycle.md). AI soạn các phương án
+  và đối chiếu mã; người chọn là Huy. Chờ Khang review.
+
+| Review ID | TBD | Trạng thái trước | Human Decision (2026-12-13) | Phần còn TBD |
+| --- | --- | --- | --- | --- |
+| C4-HDR-029 | TBD-09 | Giữ lại (Keep as TBD) | Đã chốt: giữ nguyên hành vi hiện có. Không có nháp, hủy hay hết hạn; `ACCEPT` cũ bị Apply từ chối khi dữ liệu đã cũ; phân bổ đã áp dụng là bất biến (D3 của 006) | Không. Phương án hiển thị "hết hiệu lực" và hoàn tác phân bổ chỉ ghi vào hướng phát triển |
+
+Tổng hợp sau mục này: 7 đã chốt trong phạm vi, 4 chốt một phần, 1 giữ lại (TBD-10).
+Quyết định không thêm quy tắc nghiệp vụ mới và không đổi mã: nó xác nhận hành vi đã có.

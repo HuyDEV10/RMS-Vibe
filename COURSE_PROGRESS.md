@@ -14,7 +14,7 @@ Từ 12/12/2026, dự án vào **feature freeze**: không thêm tính năng, kh�
 
 ## Mục đích
 
-Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 2 đến Chapter 9.
+Tài liệu này là chỉ mục theo dõi tiến độ RMS-AI từ Chapter 1 đến Chapter 10.
 Mã nguồn thật được giữ tại `frontend/`, `backend/` và `ai-service/`; các thư mục
 chapter chỉ lưu tài liệu, bằng chứng và trạng thái học tập. Mã nguồn không được
 sao chép vào các thư mục chapter.
@@ -28,17 +28,20 @@ Phiên bản **012 — Multi-week Resource Planning** kế thừa Risk Intellige
 | 1 | AI trong Kỹ thuật Phần mềm | HOÀN THÀNH (phần nền kế thừa; prompt P1.1 chuẩn hóa ở W2-A, PR #60) | [Hướng dẫn Chapter 1](chapter-01-ai-in-software-engineering/GUIDELINE.md) · [Project brief](chapter-01-ai-in-software-engineering/docs/project-brief.md) |
 | 2 | Prompt Engineering & Context Engineering | HOÀN THÀNH (W1, issue #41, PR #58) | [Theo dõi Chapter 2](chapter-02-prompt-engineering/README.md) |
 | 3 | AI trong Phân tích Yêu cầu & Sản phẩm | HOÀN THÀNH | [Theo dõi Chapter 3](chapter-03-ai-for-requirements-product-analysis/README.md) |
-| 4 | AI trong Thiết kế Sản phẩm | HOÀN THÀNH (W4, issue #45, PR #70–#72) · 2 TBD GIỮ LẠI (TBD-09, TBD-10) | [Theo dõi Chapter 4](chapter-04-ai-for-product-design/README.md) |
+| 4 | AI trong Thiết kế Sản phẩm | HOÀN THÀNH (W4, issue #45, PR #70–#72; TBD-09 chốt ở #64) · 1 TBD GIỮ LẠI (TBD-10) | [Theo dõi Chapter 4](chapter-04-ai-for-product-design/README.md) |
 | 5 | AI trong Thiết kế & Kiến trúc Phần mềm | HOÀN THÀNH (W3, issue #44, PR #61) · B1 APPROVED | [Theo dõi Chapter 5](chapter-05-ai-for-software-design-architecture/README.md) |
 | 6 | AI Lập trình | ĐANG THỰC HIỆN | [Theo dõi Chapter 6](chapter-06-ai-coding/README.md) |
 | 7 | Tái cấu trúc & Review Mã nguồn cùng AI | HOÀN THÀNH REVIEW MÃ (W4, issue #45, PR #59, #72) · TÁI CẤU TRÚC CHƯA LÀM (feature freeze) | [Theo dõi Chapter 7](chapter-07-ai-code-review-refactoring/README.md) |
 | 8 | AI trong Kiểm thử Phần mềm | ĐANG THỰC HIỆN | [Theo dõi Chapter 8](chapter-08-ai-software-testing/README.md) |
 | 9 | AI trong việc sinh tài liệu kỹ thuật | ĐANG THỰC HIỆN | [Theo dõi Chapter 9](chapter-09-ai-technical-documentation/README.md) |
+| 10 | Mini capstone: gói bàn giao | BẢN NHÁP (W8-A, issue #49) · chờ Gate 2 và audit #50 | [Theo dõi Chapter 10](chapter-10-mini-capstone/README.md) |
 
 Chapter 3 hoàn thành cơ sở yêu cầu. Chapter 4 đã đóng phạm vi review thiết kế
 với 20 mục UI được duyệt; ngày 13/12/2026 Khang chốt lại 12 `TBD` sau milestone
 001–012: 6 đã chốt trong phạm vi, 4 chốt một phần, 2 giữ lại (TBD-09, TBD-10), ghi ở
 [mục 11 sổ quyết định](chapter-04-ai-for-product-design/docs/human-review-decision-register.md#11-re-review-12-tbd-sau-milestone-001012-2026-12-13).
+Sau đó Huy chốt TBD-09 là giữ nguyên hành vi hiện có (issue #64,
+[file quyết định](chapter-04-ai-for-product-design/docs/tbd-09-decision-lifecycle.md)), nên chỉ còn TBD-10 giữ lại.
 Chapter 7 có [hồ sơ review mã](chapter-07-ai-code-review-refactoring/docs/code-review-record.md)
 với 15 phát hiện đã có quyết định của người; mục tái cấu trúc để mở có chủ đích vì
 feature freeze, ứng viên đầu tiên là #62. Chapter 5 B1 được
