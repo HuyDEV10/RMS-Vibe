@@ -45,7 +45,7 @@ Lỗi thường gặp khi đăng nhập:
 
 | Thông báo | Nguyên nhân | Cách xử lý |
 | --- | --- | --- |
-| "Bạn đã thử đăng nhập nhiều lần. Hãy đợi rồi thử lại." | Nhập sai nhiều lần liên tiếp (`backend/src/auth/auth.controller.ts:46`) | Đợi một lúc rồi thử lại |
+| "Bạn đã thử đăng nhập nhiều lần. Hãy đợi rồi thử lại." | Quá 5 lần đăng nhập với cùng email, hoặc quá 30 lần từ cùng một nguồn, trong 15 phút. **Tính cả lần đăng nhập đúng** (`backend/src/auth/login-rate-limiter.ts:24`, thông báo ở `backend/src/auth/auth.controller.ts:46`) | Đợi hết thời gian khóa (tối đa 15 phút) rồi thử lại |
 | "Phiên đăng nhập không hợp lệ." | Phiên đã hết hạn hoặc tài khoản bị vô hiệu hóa (`backend/src/auth/auth-policy.ts:31`) | Đăng nhập lại |
 | "Bạn không có quyền thực hiện thao tác này." | Thao tác không thuộc vai trò của tài khoản (`auth-policy.ts:37`) | Dùng đúng tài khoản |
 | "Dịch vụ xác thực chưa khả dụng." | Backend chưa kết nối được database (`auth-policy.ts:43`) | Báo người vận hành |

@@ -20,8 +20,8 @@ Bước "người mới làm theo hướng dẫn này trên clone sạch" **ch�
 | --- | --- | --- |
 | Node.js | 24 LTS (từ 24.15.0), kèm npm 11 trở lên | npm 10 báo `package-lock.json` lệch khi `npm ci` (W0). `package.json` **không khai báo `engines`**, nên `--engine-strict` không chặn Node sai phiên bản; tự kiểm bằng `node -v` |
 | Python | 3.12 | `scikit-learn==1.8.0` theo `ai-service/requirements.txt` |
-| MariaDB | 10.4 | Docker dùng `mariadb:10.4` (`docker-compose.yml:30`). Homebrew **không có** `mariadb@10.4` (bản cũ nhất là `mariadb@10.5`); xem mục 3.2 |
-| Docker | Docker Desktop, Compose v2 | Chỉ cho cách A |
+| MariaDB | 10.4 | Docker dùng `mariadb:10.4` (`docker-compose.yml:30`). Homebrew **không có** `mariadb@10.4`; `mariadb@10.5` đã bị disabled. Trên macOS dùng container, xem mục 3.2 |
+| Docker | Docker Desktop (Compose v2), hoặc engine Docker khác như Lima | Cách A cần Compose; cách B chỉ cần engine để chạy container MariaDB |
 | Git | bất kỳ | |
 
 ## 2. Cách A: Docker Compose (nhanh nhất)
@@ -74,18 +74,63 @@ cd ..
 
 ### 3.2. Chuẩn bị MariaDB
 
-`Đọc từ mã`. Cần một instance MariaDB chạy trên loopback và một schema **mới** có tên
-khớp mẫu `rms_ai_showcase_008_<chữ thường, số, _>`
-(`backend/src/database/seed-showcase.ts:23`). Seed từ chối mọi schema khác và mọi host
-không phải loopback.
+Cần một instance MariaDB nghe trên loopback và một schema **mới** có tên khớp mẫu
+`rms_ai_showcase_008_<chữ thường, số, _>` (`backend/src/database/seed-showcase.ts:23`).
+Seed từ chối mọi schema khác và mọi host không phải loopback.
 
-Trên macOS có hai lựa chọn, đều **chưa chạy thử**:
+**macOS: container `mariadb:10.4`** (`Đã chạy (macOS)` ngày 2026-12-13). Đây là đúng phiên
+bản của dự án (`docker-compose.yml:30`). Cần một engine Docker:
 
-- Dùng riêng container MariaDB 10.4 từ Docker (đúng phiên bản của dự án).
-- Cài `brew install mariadb@10.5`. Đây là phiên bản **khác** 10.4 mà dự án đã kiểm; dùng
-  để phát triển, không dùng làm bằng chứng nghiệm thu.
+- Docker Desktop, nếu chạy được.
+- Nếu Docker Desktop không khởi động (ngày 2026-12-13, Docker Desktop 4.73 crash ngay khi
+  mở trên macOS 27), dùng máy ảo Lima. Lệnh dưới tạo máy ảo riêng, không đổi docker context
+  mặc định; xoá hẳn bằng `limactl delete rms-docker` (mất cả dữ liệu MariaDB):
 
-Tạo schema và tài khoản riêng (chạy bằng tài khoản quản trị MariaDB; tự đặt mật khẩu):
+```sh
+limactl start --name=rms-docker --cpus=2 --memory=2 --tty=false template:docker
+export DOCKER_HOST="unix://$HOME/.lima/rms-docker/sock/docker.sock"
+```
+
+Tạo container. Các biến `MARIADB_*` tạo sẵn schema và tài khoản giống Docker Compose
+(`docker-compose.yml:35-40`). `read -rs` để mật khẩu không nằm trong lịch sử shell:
+
+```sh
+read -rs MARIADB_ROOT_PASSWORD; export MARIADB_ROOT_PASSWORD   # mật khẩu root, tự đặt
+read -rs MARIADB_PASSWORD; export MARIADB_PASSWORD             # mật khẩu DB, ghi vào DB_PASSWORD ở 3.3
+docker run -d --name rms-mariadb --restart unless-stopped -p 127.0.0.1:3307:3306 \
+  -e MARIADB_ROOT_PASSWORD -e MARIADB_PASSWORD \
+  -e MARIADB_DATABASE=rms_ai_showcase_008_local -e MARIADB_USER=rms_ai \
+  -v rms-mariadb-data:/var/lib/mysql \
+  mariadb:10.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+```
+
+- Cổng `3307` tránh trùng MySQL hoặc MariaDB khác đã dùng `3306`; ghi `DB_PORT=3307` ở 3.3.
+  Cổng chỉ mở trên `127.0.0.1` của máy.
+- Không dùng `CREATE USER 'rms_ai'@'127.0.0.1'` với container: kết nối từ máy đi vào
+  container qua mạng Docker. Ngày 2026-12-13, tài khoản thử `probe@127.0.0.1` bị từ chối
+  với `Access denied for user 'probe'@'172.17.0.1'`. `MARIADB_USER` tạo tài khoản với
+  host `%` (`rms_ai@%`).
+
+Kiểm đúng instance trước khi migration, bằng client **trong container**. Client `mysql` 9.x
+của Homebrew không đăng nhập được MariaDB 10.4 (lỗi `2059`, thiếu plugin
+`mysql_native_password`):
+
+```sh
+docker exec -it rms-mariadb mysql -urms_ai -p rms_ai_showcase_008_local \
+  -e "SELECT DATABASE(), VERSION(), @@collation_database;"
+```
+
+Kết quả ngày 2026-12-13: `10.4.34-MariaDB`, `utf8mb4_general_ci`. Trong container,
+`@@port` luôn là `3306`, không phải cổng ánh xạ ra máy.
+
+**Không khuyến nghị: MariaDB từ Homebrew** (`Đọc từ mã`, đọc công thức Homebrew ngày
+2026-12-13). `mariadb@10.5` đã bị disabled; `mariadb@10.6` đã deprecated và khác bản 10.4.
+Nếu máy đã có MySQL từ Homebrew, công thức MariaDB thao tác trên cùng thư mục dữ liệu
+`/opt/homebrew/var/mysql` và có thể tạo `/opt/homebrew/etc/my.cnf` mà MySQL cũng đọc khi
+khởi động lại.
+
+**MariaDB cài thẳng trên máy (Windows, Linux)** (`Đọc từ mã`). Tạo schema và tài khoản
+bằng tài khoản quản trị MariaDB; tự đặt mật khẩu:
 
 ```sql
 CREATE DATABASE rms_ai_showcase_008_local CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
@@ -94,12 +139,12 @@ GRANT ALL PRIVILEGES ON rms_ai_showcase_008_local.* TO 'rms_ai'@'127.0.0.1';
 ```
 
 Charset và collation lấy theo cấu hình MariaDB của Docker (`docker-compose.yml:35-36`).
-Trước khi migration, kiểm đúng instance:
-`SELECT DATABASE(), @@port, @@datadir, VERSION();`
+Kiểm đúng instance: `SELECT DATABASE(), @@port, @@datadir, VERSION();`
 
 ### 3.3. File cấu hình backend
 
-`Đọc từ mã`. Tạo `backend/.env.showcase.local` (đã nằm trong `.gitignore`; không commit).
+`Đã chạy (macOS)` ngày 2026-12-13 với đúng các biến dưới đây. Tạo `backend/.env.showcase.local`
+(đã nằm trong `.gitignore`; không commit; nên đặt quyền `600`).
 Sinh mỗi khóa 43 ký tự bằng lệnh sau (`Đã chạy (macOS)`: ra chuỗi 43 ký tự):
 
 ```sh
@@ -108,7 +153,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 
 | Biến | Bắt buộc | Giá trị | Nơi đọc trong mã |
 | --- | --- | --- | --- |
-| `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_DATABASE` | Có | `127.0.0.1`, cổng MariaDB, tài khoản và schema ở 3.2 | `backend/src/database/database.config.ts` (`readRequiredEnvironment`) |
+| `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_DATABASE` | Có | `127.0.0.1`, cổng MariaDB (`3307` nếu dùng container ở 3.2), tài khoản và schema ở 3.2 | `backend/src/database/database.config.ts` (`readRequiredEnvironment`) |
 | `DB_PASSWORD` | Theo tài khoản DB | Mật khẩu DB | `database.config.ts` |
 | `PORT` | Không | Mặc định `3000` | `backend/src/main.ts:10` |
 | `AUTH_MODE` | Có | `local` khi chạy máy cá nhân | `backend/src/auth/auth.config.ts:11-13` |
@@ -120,14 +165,15 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 | `WHAT_IF_DECISION_SIGNING_KEY` | Có cho Quyết định | Khóa 43 ký tự, **khác** `WHAT_IF_CONTEXT_SECRET` | `backend/src/projects/decision-context.ts:22-23` |
 | `RISK_SCORING_PROFILE` | Không | `004` (mặc định) | `backend/src/projects/risk-snapshot.ts:41` |
 | `SHOWCASE_PM_PASSWORD`, `SHOWCASE_OTHER_PM_PASSWORD`, `SHOWCASE_HR_PASSWORD`, `SHOWCASE_DEV_PASSWORD` | Có cho seed | Mỗi mật khẩu từ 15 ký tự | `seed-showcase.ts:170` |
-| `SHOWCASE_ENTERPRISE_PASSWORD` | Không | Mật khẩu cho tài khoản DEV của dữ liệu Enterprise; trống thì dùng `SHOWCASE_DEV_PASSWORD` | `scripts/showcase/seed-enterprise.mjs:400` |
+| `SHOWCASE_ENTERPRISE_PASSWORD` | Không | Mật khẩu cho tài khoản PM và DEV của dữ liệu Enterprise. Trống thì PM dùng `SHOWCASE_PM_PASSWORD`, DEV dùng `SHOWCASE_DEV_PASSWORD`; độ dài 15–128 ký tự | `scripts/showcase/seed-enterprise.mjs:49-55`, `:380`, `:400`; `scripts/showcase/enterprise-fixture.json:35-36` |
 
-`backend/.env.example` chỉ có nhóm biến chạy ứng dụng. Mẫu này **thiếu** các biến
-`SHOWCASE_*` và `PORT`; thêm tay theo bảng trên.
+`backend/.env.example` trên `main` tại `e3a807d` chỉ có nhóm biến chạy ứng dụng, **thiếu** các
+biến `SHOWCASE_*` và `PORT`; thêm tay theo bảng trên. PR #80 bổ sung các biến này vào mẫu.
 
 ### 3.4. Migration và seed
 
-`Đọc từ mã`. Từ `backend/`, sau khi build:
+`Đã chạy (macOS)` ngày 2026-12-13 với MariaDB 10.4 trong container. Từ `backend/`, sau khi
+build:
 
 macOS:
 
@@ -147,8 +193,12 @@ node --env-file="$rmsShowcaseEnv" node_modules/typeorm/cli.js migration:run -d d
 node --env-file="$rmsShowcaseEnv" dist/database/seed-showcase.js --schema "$rmsShowcaseSchema"
 ```
 
+`migration:run` in ra từng câu SQL; dòng cuối là `Migration AddWeeklyEmployeeAvailability1791290000000
+has been executed successfully.` Seed in một dòng JSON có `counts`; ngày 2026-12-13 là 4
+`user_accounts`, 7 `projects`, 5 `sprints`, 18 `tasks`, 12 `employees`.
+
 Kiểm sau khi chạy: bảng `migrations` có đủ **11** dòng (khớp 11 file trong
-`backend/src/database/migrations/`). Seed từ chối schema đã có dữ liệu; muốn làm lại thì
+`backend/src/database/migrations/`; ngày 2026-12-13 đếm được 11). Seed từ chối schema đã có dữ liệu; muốn làm lại thì
 tạo schema mới, không xóa schema đang dùng.
 
 ### 3.5. Chạy ba dịch vụ
@@ -159,9 +209,12 @@ Mở ba terminal từ thư mục gốc repo.
 
 ```sh
 cd ai-service
-export RISK_SERVICE_TOKEN='<cùng khóa với backend>'
+export RISK_SERVICE_TOKEN="$(grep '^RISK_SERVICE_TOKEN=' ../backend/.env.showcase.local | cut -d= -f2-)"
 .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8001
 ```
+
+Lệnh trên lấy đúng khóa từ file cấu hình backend, không cần chép tay và không in khóa ra
+màn hình.
 
 ```powershell
 cd ai-service
@@ -169,7 +222,9 @@ $env:RISK_SERVICE_TOKEN = "<cùng khóa với backend>"
 & .venv/Scripts/python.exe -m uvicorn main:app --host 127.0.0.1 --port 8001
 ```
 
-**Backend** (`Đọc từ mã`, cần MariaDB):
+**Backend** (`Đã chạy (macOS)` ngày 2026-12-13: `GET /health` 200; đăng nhập qua proxy
+`http://127.0.0.1:5173/api/auth/login` đạt với cả 4 tài khoản showcase, `GET /auth/me` trả
+đúng vai trò PM, PM, HR, DEV):
 
 ```sh
 cd backend
@@ -247,6 +302,9 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | Backend dừng với `AUTH_FRONTEND_ORIGIN must be a matching canonical origin.` | Origin có dấu `/` cuối, sai giao thức hoặc host không phải loopback khi `AUTH_MODE=local` | Ghi đúng dạng `http://127.0.0.1:5173` |
 | Backend dừng với `Missing required environment variable: DB_...` | Thiếu biến DB | Bổ sung theo bảng ở 3.3 |
 | Đăng nhập và mọi thao tác ghi báo "Nguồn gửi yêu cầu không hợp lệ." (`403 ORIGIN_FORBIDDEN`) | Mở trang bằng địa chỉ khác `AUTH_FRONTEND_ORIGIN`, ví dụ `localhost` thay vì `127.0.0.1` (`backend/src/auth/auth-origin.guard.ts:16-19`) | Mở đúng địa chỉ trong `AUTH_FRONTEND_ORIGIN` |
+| `ERROR 2059 … mysql_native_password cannot be loaded` khi dùng `mysql` trên máy | Client MySQL 9.x của Homebrew đã bỏ plugin mà MariaDB 10.4 dùng | Chạy client trong container: `docker exec -it rms-mariadb mysql …` (mục 3.2) |
+| `Access denied for user 'rms_ai'@'172.17.0.1'` | Tài khoản DB tạo với host `127.0.0.1` nhưng MariaDB chạy trong container | Dùng `MARIADB_USER` khi tạo container (tài khoản `@'%'`), xem mục 3.2 |
+| Docker Desktop tự tắt khi mở; log có `opening tray: starting electron: unmarshaling start request: unexpected EOF` | Docker Desktop 4.73 trên macOS 27 (gặp ngày 2026-12-13) | Dùng Lima `template:docker` (mục 3.2) hoặc cập nhật Docker Desktop |
 | Đánh giá rủi ro báo AI Service không khả dụng | AI Service chưa chạy hoặc token hai bên khác nhau | Kiểm `http://127.0.0.1:8001/health` và `RISK_SERVICE_TOKEN` |
 | Seed báo "Chỉ seed schema rms_ai_showcase_008_* ..." | Tên schema sai mẫu, khác `DB_DATABASE`, hoặc host không phải loopback | Sửa `DB_DATABASE` và `--schema` cho khớp |
 | Checksum artifact AI không khớp Quickstart 004 | Giá trị tham chiếu đo trên Windows (CRLF) | Xem [báo cáo kiểm thử, mục 3.2](../../chapter-08-ai-software-testing/docs/test-report.md#32-checksum-artifact-ai-phụ-thuộc-ký-tự-xuống-dòng) |
@@ -259,6 +317,8 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | AI Service khởi động, `GET /health` (macOS) | Đã chạy |
 | Frontend Vite khởi động, `GET /` (macOS) | Đã chạy |
 | Cách A Docker Compose | Not run trên macOS (Khang chọn không chạy Docker); CI Linux đạt |
-| MariaDB, migration, seed, backend, đăng nhập | Not run: máy chưa có MariaDB server |
+| MariaDB 10.4 trong container (Lima, vì Docker Desktop lỗi), migration, seed, backend, đăng nhập 4 tài khoản (macOS) | Đã chạy ngày 2026-12-13, mã tại `main` `1963f43` |
+| Đánh giá rủi ro, What-if, quyết định, đổi trạng thái Task qua giao diện | Not run trong lần chạy này |
+| MariaDB từ Homebrew | Not run: không khuyến nghị, xem mục 3.2 |
 | Lệnh Windows | Not run: lấy từ runbook cũ |
 | Người mới làm theo hướng dẫn trên clone sạch | **Chờ Huy** |
