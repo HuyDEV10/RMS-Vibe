@@ -179,6 +179,8 @@ liệu bàn giao hoàn chỉnh.
 - [Quy tắc repository](../AGENTS.md)
 - [Audit tích hợp Spec Kit và roadmap MVP](docs/spec-kit-adoption-audit.md)
 - [RMS-AI Constitution](../.specify/memory/constitution.md)
+- [Hướng dẫn người dùng theo vai trò PM, HR, DEV (W6, 2026-12-13)](docs/user-guide.md)
+- [Hướng dẫn developer: cài đặt, cấu hình, chạy, kiểm thử (W6, 2026-12-13)](docs/developer-guide.md)
 
 ## 4. Tiến độ
 
@@ -187,12 +189,15 @@ liệu bàn giao hoàn chỉnh.
 - [x] Có chỉ mục theo dõi tiến độ Chapter 3–9.
 - [ ] Đối chiếu toàn bộ tài liệu với phần triển khai ở mốc cuối dự án.
 - [ ] Hoàn thiện chuyển giao kiến thức và tài liệu cuối cùng.
+- [ ] Hướng dẫn người dùng và developer (W6, issue #47). Đã viết ngày 2026-12-13, đối chiếu với mã tại `e3a807d`; mỗi bước ghi rõ đã chạy thật hay mới đọc từ mã. Chưa tick: **chờ Huy** làm theo developer-guide trên clone sạch và ghi chỗ vướng.
 
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 
 Repository lưu prompt cho một số tài liệu yêu cầu/thiết kế, hướng dẫn, tài liệu
 đã qua nhiều commit và các mốc merge. Chưa tập trung bằng chứng sinh tài liệu và
 rà soát của con người vào Chapter 9.
+
+Prompt đã dùng cho W6: [P9.1 — hướng dẫn người dùng và developer](prompts/p9-1-user-dev-guide.prompt.md). Đã chạy ngày 2026-12-13; kết quả ghi trong file prompt (PR #76–#78).
 
 ### Milestone Adopt GitHub Spec Kit (2026-11-24)
 
