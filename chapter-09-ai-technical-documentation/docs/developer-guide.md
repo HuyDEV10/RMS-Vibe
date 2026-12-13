@@ -27,20 +27,35 @@ Bước "người mới làm theo hướng dẫn này trên clone sạch" **ch�
 
 ## 2. Cách A: Docker Compose (nhanh nhất)
 
-`Đọc từ mã` cho macOS. CI chạy đúng các lệnh này trên Linux và đạt (run
-`49059029067`, xem [báo cáo kiểm thử](../../chapter-08-ai-software-testing/docs/test-report.md)).
+`Đã chạy (Windows)` trên clone sạch ngày 2026-12-13 (Huy, mã tại `b9ca9ff`, Docker 29.6.2,
+Compose 5.3.1): `up` xong trong khoảng 50 giây, 5 dịch vụ healthy, smoke test 6/6. CI chạy đúng
+các lệnh này trên Linux và đạt (run `49059029067`, xem
+[báo cáo kiểm thử](../../chapter-08-ai-software-testing/docs/test-report.md)). macOS: Not run.
 
 ```sh
 git clone https://github.com/HuyDEV10/RMS-Vibe.git
 cd RMS-Vibe
-node scripts/docker/generate-env.mjs        # tạo .env với secret ngẫu nhiên, quyền 600
+node scripts/docker/generate-env.mjs        # tạo .env với secret ngẫu nhiên
 docker compose up -d --build --wait
 ```
 
-Mở `http://localhost:8080`. Phải dùng đúng hostname `localhost`, vì backend kiểm Origin
+- `generate-env.mjs` ghi `.env` với quyền `600` trên macOS và Linux
+  (`scripts/docker/generate-env.mjs:19`). Trên Windows, Node bỏ qua quyền này: Huy ghi nhận
+  file có quyền `rw-r--r--`, không phải `600`. Giữ `.env` trong thư mục của riêng mình.
+- Tên project Compose cố định là `rms-ai` (`docker-compose.yml:11`). Máy đã có stack
+  `rms-ai` từ clone khác thì clone mới **dùng chung volume database** với stack cũ, nên
+  không còn sạch. Trước khi `up`, chọn một trong hai cách: xóa stack cũ bằng
+  `docker compose down -v` (mất dữ liệu cũ), hoặc đặt tên khác cho lần chạy này, ví dụ
+  `COMPOSE_PROJECT_NAME=rms-ai-clean` (biến môi trường này được ưu tiên hơn `name:` trong
+  file). Huy dùng cách thứ hai.
+
+Mở `http://localhost:8080` (đổi cổng bằng `RMS_HTTP_PORT` trong `.env`,
+`docker-compose.yml:9`). Phải dùng đúng hostname `localhost`, vì backend kiểm Origin
 khớp tuyệt đối. Mật khẩu tài khoản showcase nằm trong các biến `SHOWCASE_*` của `.env`.
-Kiểm nhanh bằng `sh scripts/docker/smoke-test.sh`. Dừng bằng `docker compose down`
-(thêm `-v` để xóa cả dữ liệu MariaDB).
+Kiểm nhanh bằng `sh scripts/docker/smoke-test.sh`. Chạy thử cả kịch bản demo (HR → PM → DEV
+→ PM) qua API bằng `node scripts/docker/demo-flow.mjs .env`; script **ghi dữ liệu thật** vào
+database showcase (Huy chạy đạt 11/11 bước). Dừng bằng `docker compose down` (thêm `-v` để
+xóa cả dữ liệu MariaDB).
 
 ## 3. Cách B: chạy từng dịch vụ
 
@@ -366,7 +381,7 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | Lệnh sinh khóa 43 ký tự (macOS) | Đã chạy |
 | AI Service khởi động, `GET /health` (macOS) | Đã chạy |
 | Frontend Vite khởi động, `GET /` (macOS) | Đã chạy |
-| Cách A Docker Compose | Not run trên macOS (Khang chọn không chạy Docker); CI Linux đạt |
+| Cách A Docker Compose | Đã chạy trên clone sạch, Windows 11, mã tại `b9ca9ff` (Huy, 2026-12-13): smoke 6/6, `demo-flow.mjs` 11/11, `down -v` sạch; chạy với `COMPOSE_PROJECT_NAME=rms-ai-clean`. CI Linux đạt. macOS: Not run |
 | MariaDB 10.4 trong container (Lima, vì Docker Desktop lỗi), migration, seed, backend, đăng nhập 4 tài khoản (macOS) | Đã chạy ngày 2026-12-13, mã tại `main` `1963f43` |
 | Khang chạy thử trên clone sạch (macOS), mã tại `main` `7752b65`: mục 3.1 đến 3.5 và mục 4, cổng 3100/5273/8101, container MariaDB riêng | Đã chạy ngày 2026-12-13. Đăng nhập 4 tài khoản đạt; test 368/368 (75 Frontend, 223 Backend unit, 55 HTTP E2E, 15 AI Service), lint hai phía sạch |
 | Đánh giá rủi ro qua API trên clone sạch (backend gọi AI Service bằng `RISK_SERVICE_TOKEN`) | Đã chạy: 6 dự án của PM, 2 `scored`, 4 `no_tasks_due_in_window` (kết quả hợp lệ) |
