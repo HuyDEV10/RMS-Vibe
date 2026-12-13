@@ -11,7 +11,7 @@ description: Quy trình review PR, tạo issue giao việc cho cộng tác viên
 
 - **Người tạo PR và người review phải khác nhau.** Chạy `gh api user --jq .login` để biết đang là ai. Không tự duyệt PR của chính tài khoản này.
 - **Cộng tác viên** là thành viên còn lại của nhóm (hiện là `HuyDEV10` nếu tài khoản đang dùng là `khgngx`, và ngược lại). Xác nhận lại bằng `gh repo view --json owner` hoặc `CONTRIBUTORS.md` khi không chắc.
-- Sửa trên GitHub trước, sửa trong codebase sau cùng (xem mục 2).
+- Với sửa nhỏ, ưu tiên để lại suggested change trên GitHub để tác giả tự chấp nhận (xem mục 2). Không đẩy commit lên nhánh của người khác khi chưa được đồng ý.
 - Hành động ngoài repo (merge, đóng PR, xoá nhánh) chỉ làm khi người dùng đã yêu cầu rõ trong phiên này.
 
 ## 0. Xác nhận cách hiểu trước khi làm
@@ -32,8 +32,9 @@ Trước khi hành động, gửi người dùng **2–4 dòng** nêu cách mìn
 
 ## 2. Khi review có yêu cầu hành động
 
-- **Sửa nhỏ, rõ ràng** (câu chữ, liên kết, số liệu, một dòng mã): sửa ngay trên GitHub, không sửa trong codebase cục bộ. Dùng `gh api repos/{owner}/{repo}/contents/<path>` với `sha` của file hiện tại (PUT) trên nhánh của PR, hoặc để lại suggested change trong review (`gh pr review --comment` với khối ` ```suggestion `).
-- **Chỉ sửa trong codebase cục bộ khi bất khả kháng**: cần chạy test để xác minh bản sửa, sửa nhiều file liên quan, rebase hoặc gộp xung đột. Nói rõ lý do trước khi làm. Không commit hay push nếu người dùng chưa yêu cầu.
+- **Sửa nhỏ, rõ ràng** (câu chữ, liên kết, số liệu, một dòng mã): để lại suggested change trong review (khối ` ```suggestion `), để tác giả tự chấp nhận. Không sửa thẳng lên nhánh của người khác: commit qua API bỏ qua `git diff --check` và kiểm liên kết, và trái `AGENTS.md` (chỉ commit hoặc push khi người dùng yêu cầu) cùng `docs/playbooks/review-pr.md` (không sửa file của luồng kia khi chưa có người sở hữu duyệt).
+- **Sửa trực tiếp trên nhánh PR của người khác** chỉ khi chủ nhánh đồng ý rõ trong PR. Khi đó dùng `gh api repos/{owner}/{repo}/contents/<path>` (PUT, kèm `sha` hiện tại), rồi chạy lại `git diff --check` và kiểm liên kết trên bản đã sửa.
+- **Sửa trong codebase cục bộ** khi cần chạy test để xác minh, sửa nhiều file liên quan, rebase hoặc gộp xung đột. Nói rõ lý do trước khi làm. Không commit hay push nếu người dùng chưa yêu cầu.
 
 ## 3. Quyết định sau review
 
@@ -43,7 +44,7 @@ Trước khi hành động, gửi người dùng **2–4 dòng** nêu cách mìn
 
 **b. PR sai hoặc chưa đúng với issue:**
 1. `gh pr review <n> --request-changes --body "<lỗi, kèm file:dòng và commit liên quan>"`. Tham chiếu đúng commit gây ra vấn đề (`git log`, `git blame`, `gh pr view --json commits`).
-2. Tạo issue mới giao cho cộng tác viên để sửa:
+2. Nếu việc sửa nằm **ngoài phạm vi PR** hoặc cần làm sau (không sửa gọn được trong chính PR bằng suggested change), tạo issue mới giao cho cộng tác viên. Sửa nhỏ trong cùng PR thì review đã đủ để theo dõi, không cần issue riêng:
    `gh issue create --title "<tiêu đề>" --assignee <cộng tác viên> --body "<nội dung>"`
    Nội dung issue gồm: PR gốc (`#n`), commit liên quan (SHA), điều sai và bằng chứng, kết quả mong đợi, tiêu chí xong. Một issue cho mỗi vấn đề độc lập.
 3. Liên kết ngược: bình luận trong PR trỏ tới issue vừa tạo.
