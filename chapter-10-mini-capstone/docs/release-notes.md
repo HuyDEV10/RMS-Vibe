@@ -34,7 +34,7 @@ Chi tiết milestone 012: [release notes 012](../../chapter-09-ai-technical-docu
 
 ## 3. Phần nhóm hiện tại làm (từ 10/12/2026)
 
-| Gói | Nội dung | PR | Trạng thái (2026-12-13) |
+| Gói | Nội dung | PR | Trạng thái (2026-12-14) |
 | --- | --- | --- | --- |
 | W0 | Kế hoạch hoàn thiện, chạy lại 368 test, nhật ký AI | #39 | Đã merge |
 | W7 | Docker Compose, Dockerfile, CI GitHub Actions, smoke test | #57 | Đã merge |
@@ -42,9 +42,10 @@ Chi tiết milestone 012: [release notes 012](../../chapter-09-ai-technical-docu
 | W2-A | Prompt và lỗi AI đã bắt, luồng A | #60 | Đã merge |
 | W3 | Chapter 5: duyệt B1, 6 ADR, 3 sơ đồ UML | #61 | Đã merge |
 | Gate 1 | Ghi nhận Gate 1, tag `v1.0.0-rc1` | #66 | Đã merge |
-| W2-B, W4 | Hồ sơ review mã chương 7, bảng 12 TBD chương 4, prompt chương 9 | #59, #69–#72 | Đã merge |
-| W8-A | Gói bàn giao chương 10, script kiểm kịch bản demo | #67 | Chờ review |
-| W5, W6 | Chiến lược và báo cáo kiểm thử chương 8, hướng dẫn người dùng và developer chương 9 | #73–#78 | Đã merge |
+| W2-B, W4 | Hồ sơ review mã chương 7, bảng 12 TBD chương 4, prompt và lỗi AI luồng B | #59, #69–#72, #87 | Đã merge; #43, #45 đã đóng |
+| W8-A | Gói bàn giao chương 10, script kiểm kịch bản demo | #67 | Đã merge; đang sửa theo audit #50 |
+| W5, W6 | Chiến lược và báo cáo kiểm thử chương 8, hướng dẫn người dùng và developer chương 9, chạy thử trên clone sạch | #73–#78, #85, #86, #88–#92 | Đã merge; #46, #47 đã đóng |
+| W8-B (1/3) | Audit tĩnh gói bàn giao theo P10.2 | #94 | Đã approve; 1 P0, 4 P1, 6 P2 |
 | X2 (1/2) | Kịch bản kiểm thử screen reader | #81 | Đã merge; kết quả VoiceOver còn chờ (#63) |
 | X3 | Chốt TBD-09: giữ nguyên vòng đời quyết định PM | #84 | Đã merge, đóng #64 |
 
@@ -60,5 +61,8 @@ Xem [demo-guide](demo-guide.md). Tóm tắt: `node scripts/docker/generate-env.m
 - Lỗi không lường trước ở đăng nhập và Apply chưa được ghi log (#62).
 - Đăng nhập giới hạn 5 lần mỗi tài khoản trong 15 phút, đếm cả lần đúng.
 - Chưa kiểm trên MySQL 8; chỉ kiểm trên MariaDB 10.4.
+- HTTP E2E chập chờn trên macOS và cần chạy tuần tự trên Windows; CI Linux là chuẩn.
+- Chưa kiểm bằng screen reader (#63).
+- Frontend tải font từ Google Fonts; không có mạng thì dùng font hệ thống.
 
 Danh sách đầy đủ: [production-readiness](production-readiness.md).
