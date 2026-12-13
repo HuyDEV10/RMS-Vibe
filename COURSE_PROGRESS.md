@@ -10,7 +10,7 @@ Từ 12/12/2026, dự án vào **feature freeze**: không thêm tính năng, kh�
 
 Đã chạy lại toàn bộ kiểm thử tự động trên commit `8194191`: **368/368 đạt** (15 AI Service, 75 Frontend, 223 Backend unit, 55 Backend HTTP E2E); lint và build hai phía sạch. MariaDB runtime, Chrome end-to-end và checksum artifact AI chưa chạy lại. [Bằng chứng W0](docs/evidence/w0-regression-2026-12-12.md) · [Nhật ký dùng AI](docs/ai-usage-log.md).
 
-**Gate 1 đạt ngày 12/12/2026.** Khang (`khgngx`) có quyền write và đã review, PR #39 merge vào `main` ở commit `ab29c1f`, tag `v1.0.0-rc1` đặt trên commit này. Cùng ngày, các gói W1, W2-A, W3 và W7 của luồng A đã merge (PR #57, #58, #60, #61); CI trên `main` commit `46ec7a6` Passed. Gate 2 còn chờ các gói luồng B (#43, #45, #46, #47).
+**Gate 1 đạt ngày 12/12/2026.** Khang (`khgngx`) có quyền write và đã review, PR #39 merge vào `main` ở commit `ab29c1f`, tag `v1.0.0-rc1` đặt trên commit này. Cùng ngày, các gói W1, W2-A, W3 và W7 của luồng A đã merge (PR #57, #58, #60, #61); CI trên `main` commit `46ec7a6` Passed. Ngày 13/12/2026, gói W4 của luồng B đã merge (PR #59, #70–#72) và đóng #45; CI trên `main` commit `1963f43` Passed. Gate 2 còn chờ các gói luồng B #43, #46 và #47.
 
 ## Mục đích
 
@@ -28,15 +28,20 @@ Phiên bản **012 — Multi-week Resource Planning** kế thừa Risk Intellige
 | 1 | AI trong Kỹ thuật Phần mềm | HOÀN THÀNH (phần nền kế thừa; prompt P1.1 chuẩn hóa ở W2-A, PR #60) | [Hướng dẫn Chapter 1](chapter-01-ai-in-software-engineering/GUIDELINE.md) · [Project brief](chapter-01-ai-in-software-engineering/docs/project-brief.md) |
 | 2 | Prompt Engineering & Context Engineering | HOÀN THÀNH (W1, issue #41, PR #58) | [Theo dõi Chapter 2](chapter-02-prompt-engineering/README.md) |
 | 3 | AI trong Phân tích Yêu cầu & Sản phẩm | HOÀN THÀNH | [Theo dõi Chapter 3](chapter-03-ai-for-requirements-product-analysis/README.md) |
-| 4 | AI trong Thiết kế Sản phẩm | HOÀN TẤT REVIEW THIẾT KẾ · 12 TBD GIỮ LẠI | [Theo dõi Chapter 4](chapter-04-ai-for-product-design/README.md) |
+| 4 | AI trong Thiết kế Sản phẩm | HOÀN THÀNH (W4, issue #45, PR #70–#72) · 2 TBD GIỮ LẠI (TBD-09, TBD-10) | [Theo dõi Chapter 4](chapter-04-ai-for-product-design/README.md) |
 | 5 | AI trong Thiết kế & Kiến trúc Phần mềm | HOÀN THÀNH (W3, issue #44, PR #61) · B1 APPROVED | [Theo dõi Chapter 5](chapter-05-ai-for-software-design-architecture/README.md) |
 | 6 | AI Lập trình | ĐANG THỰC HIỆN | [Theo dõi Chapter 6](chapter-06-ai-coding/README.md) |
-| 7 | Tái cấu trúc & Review Mã nguồn cùng AI | ĐANG THỰC HIỆN | [Theo dõi Chapter 7](chapter-07-ai-code-review-refactoring/README.md) |
+| 7 | Tái cấu trúc & Review Mã nguồn cùng AI | HOÀN THÀNH REVIEW MÃ (W4, issue #45, PR #59, #72) · TÁI CẤU TRÚC CHƯA LÀM (feature freeze) | [Theo dõi Chapter 7](chapter-07-ai-code-review-refactoring/README.md) |
 | 8 | AI trong Kiểm thử Phần mềm | ĐANG THỰC HIỆN | [Theo dõi Chapter 8](chapter-08-ai-software-testing/README.md) |
 | 9 | AI trong việc sinh tài liệu kỹ thuật | ĐANG THỰC HIỆN | [Theo dõi Chapter 9](chapter-09-ai-technical-documentation/README.md) |
 
 Chapter 3 hoàn thành cơ sở yêu cầu. Chapter 4 đã đóng phạm vi review thiết kế
-với 20 mục UI được duyệt và 12 câu hỏi `TBD` được giữ lại. Chapter 5 B1 được
+với 20 mục UI được duyệt; ngày 13/12/2026 Khang chốt lại 12 `TBD` sau milestone
+001–012: 6 đã chốt trong phạm vi, 4 chốt một phần, 2 giữ lại (TBD-09, TBD-10), ghi ở
+[mục 11 sổ quyết định](chapter-04-ai-for-product-design/docs/human-review-decision-register.md#11-re-review-12-tbd-sau-milestone-001012-2026-12-13).
+Chapter 7 có [hồ sơ review mã](chapter-07-ai-code-review-refactoring/docs/code-review-record.md)
+với 15 phát hiện đã có quyết định của người; mục tái cấu trúc để mở có chủ đích vì
+feature freeze, ứng viên đầu tiên là #62. Chapter 5 B1 được
 duyệt ngày 12/12/2026 là ảnh chụp lịch sử; 6 ADR và 3 sơ đồ UML hiện trạng đã merge qua PR #61. Trạng thái các chapter phản ánh tiến độ học phần và phạm vi bằng
 chứng đã ghi nhận.
 
