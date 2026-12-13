@@ -35,6 +35,7 @@ thông tin còn thiếu.
 | Final five approvals provenance | Explicit user approval of AI-assisted design recommendations, based on reported technical review; screen-reader testing not performed. |
 | Verification evidence | Tách riêng theo từng ID; approval không đồng nghĩa QA hoặc production acceptance |
 | Overall review status | 20 Approved; 0 Pending; 12 Keep as TBD; Chapter 4 close-out ở mức thiết kế |
+| Post-milestone re-review | 2026-12-13: Khang chốt lại 12 TBD sau milestone 001–012; xem [mục 11](#11-re-review-12-tbd-sau-milestone-001012-2026-12-13) |
 
 ## 3. Bảng tóm tắt quyết định
 
@@ -678,4 +679,39 @@ testing not performed.** Quyết định này xác nhận lựa chọn thiết k
 không phải bằng chứng người dùng trực tiếp chạy QA hoặc production acceptance.
 Mười lăm mục Approved và mười hai mục Keep as TBD trước đó giữ nguyên lý do và
 provenance. Không còn Review ID ở trạng thái Pending.
+
+## 11. Re-review 12 TBD sau milestone 001–012 (2026-12-13)
+
+Mục này ghi quyết định mới; các dòng ở mục 3 và mục 9 giữ nguyên để giữ lịch sử
+Chapter 4. `Keep as TBD` ở mục 3 là trạng thái tại lúc close-out 2026-11-03.
+Trạng thái hiện hành của 12 TBD là cột "Human Decision" dưới đây.
+
+- **Căn cứ:** bảng đối chiếu với User Stories và milestone 001–012 (PR #59), và
+  bảng bằng chứng mã tại commit `e3a807d` (PR #70), cả hai trong
+  [README Chapter 4](../README.md#bảng-đối-chiếu-12-tbd-sau-các-milestone-001012-2026-12-12).
+- **Decision provenance:** Khang chấp nhận toàn bộ 12 trạng thái do AI đề xuất,
+  ngày 2026-12-13, dựa trên đối chiếu tài liệu và đọc mã. Chưa kiểm từng mục bằng
+  lần chạy.
+- **Ý nghĩa nhãn:** `Đã chốt trong phạm vi` là quy tắc đã chốt cho phạm vi milestone
+  ghi trong ngoặc; ngoài phạm vi đó vẫn là TBD. `Chốt một phần` là một phần đã có
+  quyết định được duyệt, phần còn lại vẫn TBD. `Giữ lại` vẫn là `Keep as TBD`.
+
+| Review ID | TBD | Trạng thái lúc close-out | Human Decision (2026-12-13) | Phần còn TBD |
+| --- | --- | --- | --- | --- |
+| C4-HDR-021 | TBD-01 | Keep as TBD | Chốt một phần (001) | Dữ liệu ngoài Project, Employee, Skill, tuần, giờ cần và giờ trống |
+| C4-HDR-022 | TBD-02 | Keep as TBD | Chốt một phần (004, 011) | Ngưỡng hoặc mức phân loại rủi ro |
+| C4-HDR-023 | TBD-03 | Keep as TBD | Chốt một phần (001) | Tiêu chí, ngưỡng và trọng số matching thật |
+| C4-HDR-024 | TBD-04 | Keep as TBD | Đã chốt trong phạm vi (001) | Ngoài phạm vi 001 |
+| C4-HDR-025 | TBD-05 | Keep as TBD | Đã chốt trong phạm vi (001) | Ngoài phạm vi 001 |
+| C4-HDR-026 | TBD-06 | Keep as TBD | Đã chốt trong phạm vi (006) | Ngoài phạm vi 006 |
+| C4-HDR-027 | TBD-07 | Keep as TBD | Đã chốt trong phạm vi (001, 006) | Ngoài phạm vi 001, 006 |
+| C4-HDR-028 | TBD-08 | Keep as TBD | Đã chốt trong phạm vi (001, 006) | Ngoài phạm vi 001, 006 |
+| C4-HDR-029 | TBD-09 | Keep as TBD | Giữ lại (Keep as TBD) | Vòng đời lưu, hủy, hết hạn của quyết định |
+| C4-HDR-030 | TBD-10 | Keep as TBD | Giữ lại (Keep as TBD) | Dữ liệu thật hoặc kết hợp; huấn luyện trên dữ liệu thật là NO-GO |
+| C4-HDR-031 | TBD-11 | Keep as TBD | Chốt một phần (002) | Chi tiết Auth/RBAC ngoài D1–D3 của 002 |
+| C4-HDR-032 | TBD-12 | Keep as TBD | Đã chốt trong phạm vi (010) | Quyền ghi khác của DEV, ngoài cập nhật `status` Task được giao |
+
+Tổng hợp: 6 đã chốt trong phạm vi, 4 chốt một phần, 2 giữ lại. Quyết định này
+không thêm quy tắc nghiệp vụ mới: mỗi dòng chỉ ghi nhận quyết định đã duyệt ở
+milestone tương ứng.
 
