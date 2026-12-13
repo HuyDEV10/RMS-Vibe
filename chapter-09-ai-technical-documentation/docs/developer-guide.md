@@ -398,7 +398,7 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | MariaDB 10.4 trong container (Lima, vì Docker Desktop lỗi), migration, seed, backend, đăng nhập 4 tài khoản (macOS) | Đã chạy ngày 2026-12-13, mã tại `main` `1963f43` |
 | Khang chạy thử trên clone sạch (macOS), mã tại `main` `7752b65`: mục 3.1 đến 3.5 và mục 4, cổng 3100/5273/8101, container MariaDB riêng | Đã chạy ngày 2026-12-13. Đăng nhập 4 tài khoản đạt; test 368/368 (75 Frontend, 223 Backend unit, 55 HTTP E2E, 15 AI Service), lint hai phía sạch |
 | Đánh giá rủi ro qua API trên clone sạch (backend gọi AI Service bằng `RISK_SERVICE_TOKEN`) | Đã chạy: 6 dự án của PM, 2 `scored`, 4 `no_tasks_due_in_window` (kết quả hợp lệ) |
-| What-if, quyết định, đổi trạng thái Task qua giao diện | Not run |
+| What-if, quyết định, Apply, đổi trạng thái Task | Qua API: Đã chạy, `demo-flow.mjs` 11/11 trên stack cách A (Huy, Windows). Qua giao diện trình duyệt: Not run |
 | MariaDB từ Homebrew | Not run: không khuyến nghị, xem mục 3.2 |
 | Lệnh Windows của cách B (mục 3.1–3.5) | Đã chạy trên clone sạch, Windows 11, mã tại `b9ca9ff` (Huy, 2026-12-13). Hai dòng `Read-Host` và lệnh `docker exec -it … -p` chưa chạy nguyên văn vì phiên không tương tác |
-| Người mới (Huy) làm theo hướng dẫn trên clone sạch | **Chờ Huy**. Lần chạy thử của Khang ở trên không thay thế bước này, vì Khang là người viết hướng dẫn |
+| Người mới (Huy) làm theo hướng dẫn trên clone sạch | Đã chạy ngày 2026-12-13, Windows 11, mã tại `b9ca9ff`: cách A và cách B đều chạy được ứng dụng, không bước nào `Blocked`; 10 chỗ vướng đã sửa ở PR #89–#91. Chi tiết ở [phiếu chạy thử](clean-clone-checklist.md) |

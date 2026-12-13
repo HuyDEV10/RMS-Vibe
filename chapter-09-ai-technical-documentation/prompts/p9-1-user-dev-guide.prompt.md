@@ -63,3 +63,4 @@
     - Vẫn Not run: Docker Compose (cách A), lệnh Windows, luồng nghiệp vụ qua giao diện.
   - AI sai: bản nháp ghi sai collation, và ghi sai rằng mở sai Origin vẫn đăng nhập được. AI tự phát hiện khi đối chiếu mã, sửa trước khi commit (B-09 trong `docs/ai-errors-caught.md`, PR #78).
   - Còn chờ: Huy làm theo developer-guide trên clone sạch (#47). Không tự đánh dấu đạt.
+  - Cập nhật 2026-12-14: Huy đã chạy trên clone sạch, Windows 11, mã tại `b9ca9ff` (ngày 2026-12-13). Cả cách A và cách B đều chạy được ứng dụng, không bước nào `Blocked`. Huy ghi 10 chỗ vướng (V1–V7, A1–A3); Khang sửa guide ở PR #89–#91. Kết quả chép vào `docs/clean-clone-checklist.md`.
