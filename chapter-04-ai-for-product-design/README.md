@@ -64,6 +64,11 @@ Trạng thái Chapter 4: **Ready with retained TBDs**. Close-out này xác nhậ
 phẩm thiết kế và bằng chứng review, không xác nhận AI/ML, API, database,
 Auth/RBAC, matching, simulation hoặc allocation production đã hoàn thành.
 
+Cập nhật 2026-12-13: sau milestone 001–012, Khang chốt lại 12 TBD (6 đã chốt trong
+phạm vi, 4 chốt một phần, 2 giữ lại) ở
+[mục 11 của sổ quyết định](docs/human-review-decision-register.md#11-re-review-12-tbd-sau-milestone-001012-2026-12-13).
+Trạng thái chung của Chapter 4 trong `COURSE_PROGRESS.md` do Technical Lead chốt.
+
 ### Bảng đối chiếu 12 TBD sau các milestone 001–012 (2026-12-12)
 
 > **KHANG ĐÃ CHẤP NHẬN CẢ 12 TRẠNG THÁI (2026-12-13).** Quyết định được ghi ở
