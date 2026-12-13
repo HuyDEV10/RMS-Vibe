@@ -100,8 +100,10 @@ mà route đó có thể trả (300 Multiple Choices không có trong backend). 
 tiến trình đang nghe trên cổng tạm của `127.0.0.1` (trình soạn thảo, ứng dụng ghi
 chú, máy ảo). Nếu cổng hệ điều hành cấp trùng với một cổng đó, request đi tới tiến
 trình khác. Hướng xác minh: cho fixture nghe cố định trên `127.0.0.1` rồi chạy
-lặp. Đây là thay đổi ở mã test, ngoài phạm vi W5 và cần Technical Lead đồng ý
-trong feature freeze.
+lặp. Đây là thay đổi ở mã test, ngoài phạm vi W5.
+
+**Quyết định của Technical Lead (review PR #74):** ghi nhận là rủi ro đã biết; CI Linux là
+chuẩn đạt/không đạt; không sửa mã test trong feature freeze, giả thuyết cổng tạm kiểm sau.
 
 ### 3.2. Checksum artifact AI phụ thuộc ký tự xuống dòng
 
@@ -119,7 +121,8 @@ khác. Sau khi đổi LF thành CRLF trong bộ nhớ (không sửa file), cả 
 Kết luận: nội dung artifact không đổi kể từ milestone 004. AI Service không kiểm
 hash lúc chạy (`ai-service/risk.py` chỉ kiểm `modelVersion`), nên đây là vấn đề của
 tài liệu kiểm chứng, không ảnh hưởng hành vi. Người kiểm trên macOS hoặc Linux cần
-dùng bảng LF ở trên, hoặc chuẩn hóa xuống dòng trước khi so.
+dùng bảng LF ở trên, hoặc chuẩn hóa xuống dòng trước khi so. Technical Lead chấp nhận bảng
+LF này trong review PR #74.
 
 ## 4. Bằng chứng kế thừa (milestone 001–012)
 
@@ -144,7 +147,7 @@ từng ca.
 
 - Toàn bộ 368 ca kiểm thử tự động đạt ở cả ba lần chạy của nhóm hiện tại. Lint và
   build hai app đạt.
-- Hai lưu ý cần Technical Lead quyết định: test HTTP E2E chập chờn trên macOS
-  (mục 3.1) và bảng checksum chỉ đúng với CRLF (mục 3.2).
+- Hai lưu ý đã được Technical Lead quyết định: HTTP E2E chập chờn trên macOS là rủi ro đã
+  biết (mục 3.1); bảng checksum bản LF được chấp nhận (mục 3.2).
 - Runtime MariaDB và Chrome E2E chưa được nhóm hiện tại chạy lại. Bằng chứng cho hai
   tầng này vẫn là của phần nền kế thừa.

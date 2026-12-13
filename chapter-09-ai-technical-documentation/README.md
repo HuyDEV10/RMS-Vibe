@@ -190,7 +190,7 @@ liệu bàn giao hoàn chỉnh.
 - [x] Có chỉ mục theo dõi tiến độ Chapter 3–9.
 - [ ] Đối chiếu toàn bộ tài liệu với phần triển khai ở mốc cuối dự án.
 - [ ] Hoàn thiện chuyển giao kiến thức và tài liệu cuối cùng.
-- [ ] Hướng dẫn người dùng và developer (W6, issue #47). Đã viết ngày 2026-12-13, đối chiếu với mã tại `e3a807d`; mỗi bước ghi rõ đã chạy thật hay mới đọc từ mã. Chưa tick: **chờ Huy** làm theo developer-guide trên clone sạch và ghi chỗ vướng vào [phiếu chạy thử](docs/clean-clone-checklist.md).
+- [x] Hướng dẫn người dùng và developer (W6, issue #47). Viết ngày 2026-12-13; mỗi bước ghi rõ đã chạy thật hay mới đọc từ mã. Cùng ngày, Huy chạy cách A của developer-guide trên clone sạch (Windows) và đạt ([kết quả](https://github.com/HuyDEV10/RMS-Vibe/issues/47)). Còn mở: cách B trên Windows `Blocked` do phiên bản Node và Python của máy chạy thử.
 
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 

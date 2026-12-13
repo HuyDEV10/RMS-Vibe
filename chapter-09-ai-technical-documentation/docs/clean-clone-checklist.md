@@ -1,5 +1,10 @@
 # Phiếu chạy thử hướng dẫn developer trên clone sạch
 
+> **Đã chạy ngày 2026-12-13.** Huy ghi kết quả thẳng vào
+> [issue #47](https://github.com/HuyDEV10/RMS-Vibe/issues/47) thay vì điền bảng dưới đây: cách A đạt, cách B `Blocked` (Node 26,
+> Python 3.14). Ba đề xuất sửa đã đưa vào [hướng dẫn developer](developer-guide.md). Các bảng
+> được giữ trống để dùng cho lần chạy cách B nếu có.
+
 Phiếu cho bước cuối của issue #47: **người chưa viết hướng dẫn** (Huy) làm theo
 [hướng dẫn developer](developer-guide.md) trên một clone mới, rồi ghi lại chỗ vướng. Khang
 sửa hướng dẫn theo phiếu này rồi mới đóng #47.

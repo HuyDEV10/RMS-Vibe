@@ -12,7 +12,9 @@
 - `Đọc từ mã`: lệnh và cấu hình đối chiếu với mã nguồn, chưa chạy lại.
 - `Từ runbook cũ`: lệnh Windows lấy từ runbook của phần nền kế thừa, chưa chạy lại.
 
-Bước "người mới làm theo hướng dẫn này trên clone sạch" **chờ Huy thực hiện** (issue #47).
+Người không viết hướng dẫn (Huy) đã chạy **cách A** trên clone sạch ngày 2026-12-13, mã tại
+`main` `b9ca9ff`, trên Windows: đạt ([kết quả ở issue #47](https://github.com/HuyDEV10/RMS-Vibe/issues/47)). Cách B `Blocked` trên máy đó
+vì có Node 26 và Python 3.14.
 
 ## 1. Yêu cầu
 
@@ -26,15 +28,34 @@ Bước "người mới làm theo hướng dẫn này trên clone sạch" **ch�
 
 ## 2. Cách A: Docker Compose (nhanh nhất)
 
-`Đọc từ mã` cho macOS. CI chạy đúng các lệnh này trên Linux và đạt (run
+`Đọc từ mã` cho macOS; đã chạy trên Windows (clone sạch của Huy, 2026-12-13). CI chạy đúng
+các lệnh này trên Linux và đạt (run
 `49059029067`, xem [báo cáo kiểm thử](../../chapter-08-ai-software-testing/docs/test-report.md)).
 
 ```sh
 git clone https://github.com/HuyDEV10/RMS-Vibe.git
 cd RMS-Vibe
-node scripts/docker/generate-env.mjs        # tạo .env với secret ngẫu nhiên, quyền 600
+node scripts/docker/generate-env.mjs        # tạo .env với secret ngẫu nhiên
 docker compose up -d --build --wait
 ```
+
+Script ghi `.env` với quyền `600` trên macOS và Linux. Windows không áp dụng quyền kiểu
+POSIX (lần chạy của Huy thấy `rw-r--r--`), nên đừng để repo ở thư mục dùng chung.
+
+**Đã từng chạy stack này trên máy?** `docker-compose.yml` cố định tên project là `rms-ai`,
+nên clone mới sẽ dùng lại volume database cũ. Muốn chạy tách biệt, dừng stack cũ bằng
+`docker compose down` rồi đặt tên khác trước khi `up`, và giữ biến này cho các lệnh sau:
+
+```sh
+export COMPOSE_PROJECT_NAME=rms-ai-clean          # macOS, Linux
+```
+
+```powershell
+$env:COMPOSE_PROJECT_NAME = 'rms-ai-clean'        # Windows PowerShell
+```
+
+Nếu không cần dữ liệu cũ, `docker compose down -v` cũng được, nhưng lệnh này **xóa hẳn**
+database của stack cũ.
 
 Mở `http://localhost:8080`. Phải dùng đúng hostname `localhost`, vì backend kiểm Origin
 khớp tuyệt đối. Mật khẩu tài khoản showcase nằm trong các biến `SHOWCASE_*` của `.env`.
@@ -327,11 +348,11 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | Lệnh sinh khóa 43 ký tự (macOS) | Đã chạy |
 | AI Service khởi động, `GET /health` (macOS) | Đã chạy |
 | Frontend Vite khởi động, `GET /` (macOS) | Đã chạy |
-| Cách A Docker Compose | Not run trên macOS (Khang chọn không chạy Docker); CI Linux đạt |
+| Cách A Docker Compose | Not run trên macOS (Khang chọn không chạy Docker); CI Linux đạt; Windows đạt (dòng cuối bảng) |
 | MariaDB 10.4 trong container (Lima, vì Docker Desktop lỗi), migration, seed, backend, đăng nhập 4 tài khoản (macOS) | Đã chạy ngày 2026-12-13, mã tại `main` `1963f43` |
 | Khang chạy thử trên clone sạch (macOS), mã tại `main` `7752b65`: mục 3.1 đến 3.5 và mục 4, cổng 3100/5273/8101, container MariaDB riêng | Đã chạy ngày 2026-12-13. Đăng nhập 4 tài khoản đạt; test 368/368 (75 Frontend, 223 Backend unit, 55 HTTP E2E, 15 AI Service), lint hai phía sạch |
 | Đánh giá rủi ro qua API trên clone sạch (backend gọi AI Service bằng `RISK_SERVICE_TOKEN`) | Đã chạy: 6 dự án của PM, 2 `scored`, 4 `no_tasks_due_in_window` (kết quả hợp lệ) |
 | What-if, quyết định, đổi trạng thái Task qua giao diện | Not run |
 | MariaDB từ Homebrew | Not run: không khuyến nghị, xem mục 3.2 |
-| Lệnh Windows | Not run: lấy từ runbook cũ |
-| Người mới (Huy) làm theo hướng dẫn trên clone sạch | **Chờ Huy**. Lần chạy thử của Khang ở trên không thay thế bước này, vì Khang là người viết hướng dẫn |
+| Lệnh Windows PowerShell của cách B | Not run: lấy từ runbook cũ |
+| Người mới (Huy) làm theo hướng dẫn trên clone sạch (Windows, Docker 29.6.2, Compose 5.3.1, `main` `b9ca9ff`, 2026-12-13) | Cách A đạt: 5 dịch vụ healthy, 11 migration, `smoke-test.sh` 6/6; `demo-flow.mjs` 11/11 (ngoài hướng dẫn). Có dùng lại cache Docker. Đăng nhập qua trình duyệt `Not run`. Cách B `Blocked`: máy có Node 26 và Python 3.14 |
