@@ -50,5 +50,16 @@
   - Đầu ra: `docs/user-guide.md` (PR #76), `docs/developer-guide.md` (PR #77), cập nhật README chương 9 (PR #78).
   - Bảy điểm tài liệu cũ lệch mã, báo cho Khang và ghi trong PR #77: chỉ có lệnh Windows; `--engine-strict` không có tác dụng vì `package.json` không có `engines`; `backend/.env.example` thiếu `SHOWCASE_*` và `PORT`; `SHOWCASE_ENTERPRISE_PASSWORD` không được ghi trong tài liệu; walkthrough không nhắc Docker; Homebrew không có `mariadb@10.4`; mở sai Origin bị chặn `403` ngay từ bước đăng nhập.
   - Đã chạy thật trên macOS: lệnh sinh khóa 43 ký tự; AI Service `GET /health` trả `{"status":"ok"}`; Vite `GET /` trả 200. Not run: Docker, MariaDB, migration, seed, backend, lệnh Windows.
+  - Lần chạy thứ hai, cùng ngày 2026-12-13, để dựng ứng dụng cho kiểm thử screen reader (#63). Khang quyết định dùng container MariaDB 10.4 riêng ở cổng 3307, không đụng MySQL 9.6 đang có trên máy.
+    - Docker Desktop 4.73 crash khi khởi động trên macOS 27, nên MariaDB chạy trong máy ảo Lima `template:docker`.
+    - Đã chạy: MariaDB 10.4.34, `utf8mb4_general_ci`; 11 migration; seed showcase; backend `/health` 200; đăng nhập 4 tài khoản showcase qua proxy đạt, vai trò đúng.
+    - Sáu điểm guide sai hoặc thiếu, đã sửa trong PR #77 (commit `0b63ae9`):
+      - `mariadb@10.5` đã bị disabled.
+      - Cài MariaDB Homebrew cạnh MySQL có rủi ro dùng chung thư mục dữ liệu và `my.cnf`.
+      - Tài khoản `@127.0.0.1` bị từ chối khi DB chạy trong container. Đã thử, lỗi `@'172.17.0.1'`.
+      - Client `mysql` 9.x không đăng nhập được MariaDB 10.4 (lỗi 2059).
+      - `@@port` trong container luôn là 3306.
+      - `SHOWCASE_ENTERPRISE_PASSWORD` dùng cho cả PM.
+    - Vẫn Not run: Docker Compose (cách A), lệnh Windows, luồng nghiệp vụ qua giao diện.
   - AI sai: bản nháp ghi sai collation, và ghi sai rằng mở sai Origin vẫn đăng nhập được. AI tự phát hiện khi đối chiếu mã, sửa trước khi commit (B-09 trong `docs/ai-errors-caught.md`, PR #78).
   - Còn chờ: Huy làm theo developer-guide trên clone sạch (#47). Không tự đánh dấu đạt.
