@@ -30,7 +30,7 @@ Issue #64 tách thành hai câu hỏi:
 | Sau What-if, PM rời màn hình | Không có gì được lưu. Lượt What-if không có bảng riêng trong database; kết quả chỉ đi kèm một token đã ký, dùng khi gửi quyết định | Danh sách `@Entity` trong `backend/src` không có bảng mô phỏng; `project-decisions.service.ts:133-134` kiểm token |
 | PM gửi quyết định | Chỉ có `ACCEPT` hoặc `REJECT`. Mỗi lượt What-if có tối đa một quyết định, và quyết định là bất biến | `pm-decision.entity.ts:7`, `:18`; FR-005 của [003](../../specs/003-pm-decision-workflow/spec.md) |
 | Sửa hoặc xóa quyết định | Không có API sửa hay xóa; controller chỉ có tạo và đọc | `project-decisions.controller.ts:13`, `:26` |
-| `ACCEPT` chưa áp dụng mà dữ liệu đã đổi | Apply từ chối với `STALE_ALLOCATION` khi tuần đã qua, khi nhân sự hoặc kỹ năng không còn, hoặc khi giờ trống khác lúc mô phỏng | `project-allocations.service.ts:200-214` |
+| `ACCEPT` chưa áp dụng mà dữ liệu đã đổi | Apply từ chối. Trong đó `STALE_ALLOCATION` khi tuần đã qua, khi nhân sự hoặc kỹ năng không còn, hoặc khi giờ trống khác lúc mô phỏng; ngoài ra còn `LEGACY_DECISION`, `AVAILABILITY_MISSING`, `AVAILABILITY_OVER_ALLOCATED`, `INSUFFICIENT_AVAILABILITY` | `project-allocations.service.ts:197-214` |
 | Phân bổ đã áp dụng | Bất biến; mỗi `ACCEPT` tối đa một phân bổ | D3 và FR-005 của [006](../../specs/006-apply-allocation/spec.md); `project-allocation.entity.ts:9` |
 
 Như vậy, hệ thống hiện đã có một vòng đời ngầm định: `ACCEPT` chưa áp dụng sẽ tự mất khả
@@ -51,7 +51,7 @@ không phải từ một trạng thái riêng.
 
 - PM rời luồng mà không chọn `ACCEPT` hoặc `REJECT` thì không có gì được lưu và không có gì được áp dụng. Đúng AC-US-04-03: không suy diễn sự im lặng thành chấp nhận.
 - `REJECT` là trạng thái cuối của lượt What-if đó.
-- `ACCEPT` chưa áp dụng không có trạng thái hết hạn riêng. Apply tự từ chối khi dữ liệu đã cũ (`STALE_ALLOCATION`).
+- `ACCEPT` chưa áp dụng không có trạng thái hết hạn riêng. Apply tự từ chối khi dữ liệu đã cũ hoặc không còn đủ giờ trống (trong đó có `STALE_ALLOCATION`).
 - Muốn đổi ý, PM chạy What-if mới và ra quyết định mới cho lượt mới. Quyết định cũ vẫn nằm trong lịch sử để truy vết.
 
 **Câu 2 (hoàn tác phân bổ): giữ nguyên D3 của 006.** Phân bổ đã áp dụng là bất biến, không có hủy hay hoàn tác trong phiên bản này.
