@@ -49,7 +49,9 @@ chạy tự động ở CI cho mỗi PR. Chi tiết ở [chiến lược kiểm 
   Gate 3 theo checklist acceptance. Xem [lịch sử kiểm chứng](docs/verification-history.md).
 - Nhóm hiện tại: AI chạy lại lệnh và ghi báo cáo, người đối chiếu output và log CI.
   Prompt: [P8.1](prompts/p8-1-regression-run.prompt.md),
-  [P8.2](prompts/p8-2-test-docs.prompt.md). Lỗi AI đã bắt: B-08 trong
+  [P8.2](prompts/p8-2-test-docs.prompt.md),
+  [P8.3](prompts/p8-3-screen-reader-test.prompt.md) (kịch bản screen reader, #63). Lỗi AI
+  đã bắt: B-08 và B-11 trong
   [docs/ai-errors-caught.md](../docs/ai-errors-caught.md).
 
 ## 6. Cầu nối tới lịch sử kiểm chứng
