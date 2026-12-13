@@ -25,6 +25,7 @@ Phiên bản **012 — Multi-week Resource Planning** kế thừa Risk Intellige
 
 | Chương | Nội dung | Trạng thái | Tài liệu chính |
 | --- | --- | --- | --- |
+| 1 | AI trong Kỹ thuật Phần mềm | HOÀN THÀNH (phần nền kế thừa; prompt P1.1 chuẩn hóa ở W2-A, PR #60) | [Hướng dẫn Chapter 1](chapter-01-ai-in-software-engineering/GUIDELINE.md) · [Project brief](chapter-01-ai-in-software-engineering/docs/project-brief.md) |
 | 2 | Prompt Engineering & Context Engineering | HOÀN THÀNH (W1, issue #41, PR #58) | [Theo dõi Chapter 2](chapter-02-prompt-engineering/README.md) |
 | 3 | AI trong Phân tích Yêu cầu & Sản phẩm | HOÀN THÀNH | [Theo dõi Chapter 3](chapter-03-ai-for-requirements-product-analysis/README.md) |
 | 4 | AI trong Thiết kế Sản phẩm | HOÀN TẤT REVIEW THIẾT KẾ · 12 TBD GIỮ LẠI | [Theo dõi Chapter 4](chapter-04-ai-for-product-design/README.md) |
