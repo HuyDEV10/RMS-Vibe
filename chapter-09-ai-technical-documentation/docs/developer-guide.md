@@ -346,6 +346,18 @@ macOS (`Đã chạy (macOS)` trên clone sạch ngày 2026-12-13: 368/368, lint 
 HTTP E2E (`npm run test:e2e`) **không cần database**. Trên macOS có thể gặp một ca chập
 chờn; xem [báo cáo kiểm thử, mục 3.1](../../chapter-08-ai-software-testing/docs/test-report.md#31-http-e2e-chập-chờn-trên-macos).
 
+Windows PowerShell (`Đã chạy (Windows)`: Frontend 75/75, Backend unit 223/223, AI Service
+15/15, lint hai phía sạch). Trên Windows, chạy HTTP E2E **tuần tự**; chạy song song bằng
+`npm run test:e2e` bị timeout 21–32/55 ca, chạy tuần tự đạt 55/55
+([báo cáo kiểm thử, mục 3.3](../../chapter-08-ai-software-testing/docs/test-report.md#33-http-e2e-bị-timeout-khi-chạy-song-song-trên-windows)).
+Khối dưới gộp các lệnh Huy đã chạy riêng lẻ; bản gộp chưa chạy nguyên văn:
+
+```powershell
+cd frontend; npm test; npm run lint; cd ..
+cd backend; npm test; npx vitest run --config ./vitest.config.e2e.ts --no-file-parallelism; npm run lint; cd ..
+cd ai-service; & .venv/Scripts/python.exe -B -m unittest discover -v; cd ..
+```
+
 ## 5. Quy ước làm việc
 
 Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
@@ -365,6 +377,7 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | `npm ci` in `npm warn install-scripts fsevents@2.3.3 (install scripts present)` | npm 12 mặc định không chạy install script của gói phụ thuộc | Bỏ qua. `fsevents` vẫn được cài; build, test và Vite đều chạy (clone sạch ngày 2026-12-13) |
 | Backend dừng với `AUTH_FRONTEND_ORIGIN must be a matching canonical origin.` | Origin có dấu `/` cuối, sai giao thức hoặc host không phải loopback khi `AUTH_MODE=local` | Ghi đúng dạng `http://127.0.0.1:5173` |
 | Backend dừng với `Missing required environment variable: DB_...` | Thiếu biến DB | Bổ sung theo bảng ở 3.3 |
+| Windows: `npm run test:e2e` lỗi hàng loạt do timeout (5 s, 10 s, 20 s) | HTTP E2E chạy 12 file song song chậm bất thường trên Windows; nguyên nhân gốc chưa xác định | Chạy tuần tự với `--no-file-parallelism` (mục 4); chi tiết ở [báo cáo kiểm thử, mục 3.3](../../chapter-08-ai-software-testing/docs/test-report.md#33-http-e2e-bị-timeout-khi-chạy-song-song-trên-windows) |
 | Windows: báo thiếu `DB_HOST` (hoặc biến ở dòng đầu file) dù file cấu hình có ghi | File được lưu UTF-8 **có BOM** (Windows PowerShell 5.1 `Out-File`/`Set-Content -Encoding utf8`), nên `node --env-file` đọc sai tên biến đầu tiên | Lưu lại file dạng UTF-8 không BOM, xem mục 3.3 |
 | Đăng nhập và mọi thao tác ghi báo "Nguồn gửi yêu cầu không hợp lệ." (`403 ORIGIN_FORBIDDEN`) | Mở trang bằng địa chỉ khác `AUTH_FRONTEND_ORIGIN`, ví dụ `localhost` thay vì `127.0.0.1` (`backend/src/auth/auth-origin.guard.ts:16-19`) | Mở đúng địa chỉ trong `AUTH_FRONTEND_ORIGIN` |
 | `ERROR 2059 … mysql_native_password cannot be loaded` khi dùng `mysql` trên máy | Client MySQL 9.x của Homebrew đã bỏ plugin mà MariaDB 10.4 dùng | Chạy client trong container: `docker exec -it rms-mariadb mysql …` (mục 3.2) |

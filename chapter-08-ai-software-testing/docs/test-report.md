@@ -103,6 +103,10 @@ trình khác. Hướng xác minh: cho fixture nghe cố định trên `127.0.0.1
 lặp. Đây là thay đổi ở mã test, ngoài phạm vi W5 và cần Technical Lead đồng ý
 trong feature freeze.
 
+**Quyết định của Technical Lead** (Huy, review PR #74, 2026-12-13): ghi nhận là rủi ro
+đã biết; CI Linux là chuẩn đạt/không đạt; không sửa mã test trong feature freeze; giả
+thuyết cổng tạm của supertest để lại kiểm sau freeze.
+
 ### 3.2. Checksum artifact AI phụ thuộc ký tự xuống dòng
 
 Giá trị tham chiếu ở
@@ -120,6 +124,37 @@ Kết luận: nội dung artifact không đổi kể từ milestone 004. AI Serv
 hash lúc chạy (`ai-service/risk.py` chỉ kiểm `modelVersion`), nên đây là vấn đề của
 tài liệu kiểm chứng, không ảnh hưởng hành vi. Người kiểm trên macOS hoặc Linux cần
 dùng bảng LF ở trên, hoặc chuẩn hóa xuống dòng trước khi so.
+
+**Quyết định của Technical Lead** (Huy, review PR #74, 2026-12-13): chấp nhận bảng hash
+bản LF. Kết quả khớp lần kiểm của Huy trên working tree Windows (CRLF) ngày 2026-12-12;
+nội dung artifact không đổi.
+
+### 3.3. HTTP E2E bị timeout khi chạy song song trên Windows
+
+Nguồn: Huy chạy hướng dẫn developer trên clone sạch, Windows 11, mã tại `b9ca9ff`, ngày
+2026-12-13 (phiếu chạy thử trên PR #86, chỗ vướng V7). Đây là lần đầu HTTP E2E chạy trên
+Windows; W0 chạy trên máy ảo Linux.
+
+| Cách chạy | Kết quả |
+| --- | --- |
+| `npm run test:e2e` (12 file chạy song song), 3 lần | Lỗi 21, 27 và 32 trên 55 ca, đều do timeout (5 s, 10 s, 20 s); riêng bước import mất 43–62 s |
+| Chỉ file `project-authorization` | Đạt, 376 ms |
+| Cả bộ với `--testTimeout=120000` | 53/55 |
+| Cả bộ chạy tuần tự `--no-file-parallelism` | **55/55**, 72 s |
+
+Kết luận của người chạy: lỗi do thời gian, không phải logic, vì từng file chạy riêng đều
+đạt và chạy tuần tự đạt đủ. Máy có 20 luồng CPU và không có tải lạ. **Nguyên nhân gốc chưa
+xác định**; một giả thuyết chưa kiểm là phần mềm diệt virus quét thư mục tạm.
+
+Trên Windows, chạy HTTP E2E bằng:
+
+```powershell
+cd backend
+npx vitest run --config ./vitest.config.e2e.ts --no-file-parallelism
+```
+
+Không sửa mã hay cấu hình test trong feature freeze. Đổi mặc định sang chạy tuần tự là
+thay đổi cấu hình test, cần Technical Lead quyết định.
 
 ## 4. Bằng chứng kế thừa (milestone 001–012)
 
@@ -144,7 +179,10 @@ từng ca.
 
 - Toàn bộ 368 ca kiểm thử tự động đạt ở cả ba lần chạy của nhóm hiện tại. Lint và
   build hai app đạt.
-- Hai lưu ý cần Technical Lead quyết định: test HTTP E2E chập chờn trên macOS
-  (mục 3.1) và bảng checksum chỉ đúng với CRLF (mục 3.2).
+- Hai lưu ý đã được Technical Lead quyết định ở review PR #74: test HTTP E2E chập chờn
+  trên macOS là rủi ro đã biết, CI Linux là chuẩn (mục 3.1); chấp nhận bảng checksum bản
+  LF (mục 3.2).
+- Lưu ý thứ ba, từ lần chạy của Huy trên Windows, **còn chờ Technical Lead quyết định**:
+  HTTP E2E bị timeout khi chạy song song, đạt 55/55 khi chạy tuần tự (mục 3.3).
 - Runtime MariaDB và Chrome E2E chưa được nhóm hiện tại chạy lại. Bằng chứng cho hai
   tầng này vẫn là của phần nền kế thừa.
