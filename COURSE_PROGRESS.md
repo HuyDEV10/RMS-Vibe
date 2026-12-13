@@ -10,7 +10,7 @@ Từ 12/12/2026, dự án vào **feature freeze**: không thêm tính năng, kh�
 
 Đã chạy lại toàn bộ kiểm thử tự động trên commit `8194191`: **368/368 đạt** (15 AI Service, 75 Frontend, 223 Backend unit, 55 Backend HTTP E2E); lint và build hai phía sạch. MariaDB runtime, Chrome end-to-end và checksum artifact AI chưa chạy lại. [Bằng chứng W0](docs/evidence/w0-regression-2026-12-12.md) · [Nhật ký dùng AI](docs/ai-usage-log.md).
 
-**Gate 1 đạt ngày 12/12/2026.** Khang (`khgngx`) có quyền write và đã review, PR #39 merge vào `main` ở commit `ab29c1f`, tag `v1.0.0-rc1` đặt trên commit này. Cùng ngày, các gói W1, W2-A, W3 và W7 của luồng A đã merge (PR #57, #58, #60, #61); CI trên `main` commit `46ec7a6` Passed. Ngày 13/12/2026, gói W4 của luồng B đã merge (PR #59, #70–#72) và đóng #45; CI trên `main` commit `1963f43` Passed. Gate 2 còn chờ các gói luồng B #43, #46 và #47.
+**Gate 1 đạt ngày 12/12/2026.** Khang (`khgngx`) có quyền write và đã review, PR #39 merge vào `main` ở commit `ab29c1f`, tag `v1.0.0-rc1` đặt trên commit này. Cùng ngày, các gói W1, W2-A, W3 và W7 của luồng A đã merge (PR #57, #58, #60, #61); CI trên `main` commit `46ec7a6` Passed. Ngày 13/12/2026, gói W4 của luồng B đã merge (PR #59, #70–#72) và đóng #45; CI trên `main` commit `1963f43` Passed. Cũng ngày 13/12/2026, gói W5 đã merge (PR #73–#75) và đóng #46, gói W6 đã merge (PR #76–#78); CI trên `main` commit `b9ca9ff` Passed. Gate 2 còn chờ #43 (W2-B) và #47 (W6, Huy chạy thử developer-guide trên clone sạch).
 
 ## Mục đích
 
@@ -32,8 +32,8 @@ Phiên bản **012 — Multi-week Resource Planning** kế thừa Risk Intellige
 | 5 | AI trong Thiết kế & Kiến trúc Phần mềm | HOÀN THÀNH (W3, issue #44, PR #61) · B1 APPROVED | [Theo dõi Chapter 5](chapter-05-ai-for-software-design-architecture/README.md) |
 | 6 | AI Lập trình | ĐANG THỰC HIỆN | [Theo dõi Chapter 6](chapter-06-ai-coding/README.md) |
 | 7 | Tái cấu trúc & Review Mã nguồn cùng AI | HOÀN THÀNH REVIEW MÃ (W4, issue #45, PR #59, #72) · TÁI CẤU TRÚC CHƯA LÀM (feature freeze) | [Theo dõi Chapter 7](chapter-07-ai-code-review-refactoring/README.md) |
-| 8 | AI trong Kiểm thử Phần mềm | ĐANG THỰC HIỆN | [Theo dõi Chapter 8](chapter-08-ai-software-testing/README.md) |
-| 9 | AI trong việc sinh tài liệu kỹ thuật | ĐANG THỰC HIỆN | [Theo dõi Chapter 9](chapter-09-ai-technical-documentation/README.md) |
+| 8 | AI trong Kiểm thử Phần mềm | HOÀN THÀNH CHIẾN LƯỢC VÀ BÁO CÁO KIỂM THỬ (W5, issue #46, PR #73–#75) · KIỂM THỬ TOÀN LUỒNG CHƯA CHẠY Ở CI | [Theo dõi Chapter 8](chapter-08-ai-software-testing/README.md) |
+| 9 | AI trong việc sinh tài liệu kỹ thuật | ĐÃ VIẾT HƯỚNG DẪN NGƯỜI DÙNG VÀ DEVELOPER (W6, PR #76–#78) · CHỜ CHẠY THỬ TRÊN CLONE SẠCH (#47) | [Theo dõi Chapter 9](chapter-09-ai-technical-documentation/README.md) |
 | 10 | Mini capstone: gói bàn giao | BẢN NHÁP (W8-A, issue #49) · chờ Gate 2 và audit #50 | [Theo dõi Chapter 10](chapter-10-mini-capstone/README.md) |
 
 Chapter 3 hoàn thành cơ sở yêu cầu. Chapter 4 đã đóng phạm vi review thiết kế
@@ -44,7 +44,15 @@ Sau đó Huy chốt TBD-09 là giữ nguyên hành vi hiện có (issue #64,
 [file quyết định](chapter-04-ai-for-product-design/docs/tbd-09-decision-lifecycle.md)), nên chỉ còn TBD-10 giữ lại.
 Chapter 7 có [hồ sơ review mã](chapter-07-ai-code-review-refactoring/docs/code-review-record.md)
 với 15 phát hiện đã có quyết định của người; mục tái cấu trúc để mở có chủ đích vì
-feature freeze, ứng viên đầu tiên là #62. Chapter 5 B1 được
+feature freeze, ứng viên đầu tiên là #62. Chapter 8 có
+[chiến lược](chapter-08-ai-software-testing/docs/test-strategy.md) và
+[báo cáo kiểm thử](chapter-08-ai-software-testing/docs/test-report.md) với 368/368
+test tự động đạt; runtime MariaDB và Chrome E2E vẫn chưa chạy ở CI. Hai lưu ý trong báo cáo
+đã được Technical Lead quyết định trong review PR #74: test HTTP E2E chập chờn trên macOS là
+rủi ro đã biết, CI Linux là chuẩn, không sửa mã test trong feature freeze; chấp nhận bảng
+checksum bản LF. Chapter 9 có [hướng dẫn người dùng](chapter-09-ai-technical-documentation/docs/user-guide.md)
+theo vai trò và [hướng dẫn developer](chapter-09-ai-technical-documentation/docs/developer-guide.md);
+chỉ tick khi Huy chạy thử trên clone sạch. Chapter 5 B1 được
 duyệt ngày 12/12/2026 là ảnh chụp lịch sử; 6 ADR và 3 sơ đồ UML hiện trạng đã merge qua PR #61. Trạng thái các chapter phản ánh tiến độ học phần và phạm vi bằng
 chứng đã ghi nhận.
 
