@@ -38,9 +38,9 @@ kế lại Frontend, nhưng chưa có bộ tài liệu rà soát/tái cấu trú
 
 - [x] Thiết lập quy tắc rà soát, kiểm soát phạm vi và kiểm tra xác nhận.
 - [x] Có lịch sử thay đổi và merge để truy vết các vòng triển khai.
-- [x] Lưu phát hiện rà soát mã nguồn theo mức độ ưu tiên: 15 phát hiện (0 P0, 2 P1, 13 P2) trong [hồ sơ review](docs/code-review-record.md), ngày 2026-12-12. Đây là bản đề xuất của AI, cột quyết định của người còn chờ Khang duyệt.
+- [x] Lưu phát hiện rà soát mã nguồn theo mức độ ưu tiên: 15 phát hiện (0 P0, 2 P1, 13 P2) trong [hồ sơ review](docs/code-review-record.md), ngày 2026-12-12. Cột "Đề xuất của AI" là của AI; cột "Quyết định của người" đã được Khang điền ngày 2026-12-12 (F-11 ghi "chưa kết luận" vì chưa có test).
 - [ ] Lưu bằng chứng phân tích dấu hiệu bất thường và tái cấu trúc đã được xác nhận. Chưa tick: đang feature freeze nên chưa có tái cấu trúc nào, và chưa có phát hiện nào được người duyệt xác nhận.
-- [ ] Thực hiện rà soát tổng kết cho Chapter 7. Chưa tick: chờ Khang duyệt từng dòng trong hồ sơ review.
+- [x] Thực hiện rà soát tổng kết cho Chapter 7: cả 15 phát hiện đã có quyết định của người kèm lý do; Technical Lead xác nhận khi duyệt PR #59 (2026-12-12).
 
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 
