@@ -121,6 +121,33 @@ hash lúc chạy (`ai-service/risk.py` chỉ kiểm `modelVersion`), nên đây 
 tài liệu kiểm chứng, không ảnh hưởng hành vi. Người kiểm trên macOS hoặc Linux cần
 dùng bảng LF ở trên, hoặc chuẩn hóa xuống dòng trước khi so.
 
+### 3.3. HTTP E2E bị timeout khi chạy song song trên Windows
+
+Nguồn: Huy chạy hướng dẫn developer trên clone sạch, Windows 11, mã tại `b9ca9ff`, ngày
+2026-12-13 (phiếu chạy thử trên PR #86, chỗ vướng V7). Đây là lần đầu HTTP E2E chạy trên
+Windows; W0 chạy trên máy ảo Linux.
+
+| Cách chạy | Kết quả |
+| --- | --- |
+| `npm run test:e2e` (12 file chạy song song), 3 lần | Lỗi 21, 27 và 32 trên 55 ca, đều do timeout (5 s, 10 s, 20 s); riêng bước import mất 43–62 s |
+| Chỉ file `project-authorization` | Đạt, 376 ms |
+| Cả bộ với `--testTimeout=120000` | 53/55 |
+| Cả bộ chạy tuần tự `--no-file-parallelism` | **55/55**, 72 s |
+
+Kết luận của người chạy: lỗi do thời gian, không phải logic, vì từng file chạy riêng đều
+đạt và chạy tuần tự đạt đủ. Máy có 20 luồng CPU và không có tải lạ. **Nguyên nhân gốc chưa
+xác định**; một giả thuyết chưa kiểm là phần mềm diệt virus quét thư mục tạm.
+
+Trên Windows, chạy HTTP E2E bằng:
+
+```powershell
+cd backend
+npx vitest run --config ./vitest.config.e2e.ts --no-file-parallelism
+```
+
+Không sửa mã hay cấu hình test trong feature freeze. Đổi mặc định sang chạy tuần tự là
+thay đổi cấu hình test, cần Technical Lead quyết định.
+
 ## 4. Bằng chứng kế thừa (milestone 001–012)
 
 Kết quả do các vòng trước ghi ở Gate 3. Nhóm hiện tại không chạy lại các bước runtime
@@ -146,5 +173,7 @@ từng ca.
   build hai app đạt.
 - Hai lưu ý cần Technical Lead quyết định: test HTTP E2E chập chờn trên macOS
   (mục 3.1) và bảng checksum chỉ đúng với CRLF (mục 3.2).
+- Lưu ý thứ ba, từ lần chạy của Huy trên Windows: HTTP E2E bị timeout khi chạy song song,
+  đạt 55/55 khi chạy tuần tự (mục 3.3).
 - Runtime MariaDB và Chrome E2E chưa được nhóm hiện tại chạy lại. Bằng chứng cho hai
   tầng này vẫn là của phần nền kế thừa.
