@@ -4,7 +4,7 @@
 - Ngày viết: 2026-12-13, đối chiếu với mã tại `main` (`e3a807d`).
 - Cách kiểm: tên màn hình, nút và quyền được **đọc từ mã nguồn**, kèm vị trí `file:dòng`.
   Tài liệu này chưa được kiểm bằng cách thao tác lại trên giao diện trong lần viết này.
-- Cách cài và chạy hệ thống: [README, mục Chạy dự án](../../README.md#chạy-dự-án).
+- Cách cài và chạy hệ thống: [hướng dẫn developer](developer-guide.md).
 
 ## 1. RMS-AI dùng để làm gì
 
@@ -39,7 +39,7 @@ Tài khoản của dữ liệu showcase:
 
 Mật khẩu **không ghi trong tài liệu**. Người cài đặt đặt mật khẩu trong các biến
 `SHOWCASE_PM_PASSWORD`, `SHOWCASE_OTHER_PM_PASSWORD`, `SHOWCASE_HR_PASSWORD`,
-`SHOWCASE_DEV_PASSWORD` của file cấu hình khi cài đặt.
+`SHOWCASE_DEV_PASSWORD` của file cấu hình (xem [hướng dẫn developer, mục 3.3](developer-guide.md#33-file-cấu-hình-backend)).
 
 Lỗi thường gặp khi đăng nhập:
 
