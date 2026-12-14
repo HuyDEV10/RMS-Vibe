@@ -17,6 +17,22 @@ Theo xác nhận của Nguyễn Đăng Đức Huy ngày 12/12/2026, hai thành v
 
 Tên tác giả, URL, SHA, thời điểm và nội dung Issue/PR trong [hồ sơ bàn giao GitHub](docs/handover/github-history/README.txt) là dữ liệu nguồn lịch sử. Chúng không đại diện cho nhóm hiện hành. Lịch sử Git và ghi công công nghệ, thư viện, dữ liệu bên thứ ba giữ đúng nguồn; không diễn giải các minh chứng kiểm thử cũ thành kết quả nhóm vừa chạy lại.
 
+## Phần nền kế thừa (milestone 001–012)
+
+Phần nền của dự án (milestone 001–012, trước ngày 10/12/2026) do nhóm trước bàn giao thực hiện.
+Theo quyết định của Technical Lead ngày 14/12/2026, tác giả phần nền được ghi ở đây để ghi công
+đúng người. Số liệu lấy từ `git log` trên `main` ngày 14/12/2026, theo tên tác giả commit; không ghi email.
+
+| Tên tác giả trong Git | Số commit | Khoảng ngày |
+| :--- | :--- | :--- |
+| CongHien05 | 46 | 2026-09-08 đến 2026-12-06 |
+| Công Hiền | 36 | 2026-09-08 đến 2026-12-08 |
+| CRISS NGUYEN | 13 | 2026-09-13 đến 2026-12-07 |
+
+Tổng 95 commit, đều trước 10/12/2026. Mọi commit từ 10/12/2026 thuộc nhóm hiện hành. Bảng này chỉ
+ghi theo định danh trong Git, không suy ra hai tên nào là cùng một người và không phân chia công việc
+theo từng milestone. Nguồn chi tiết: `git log` và [hồ sơ bàn giao GitHub](docs/handover/github-history/README.txt).
+
 ## Công cụ AI tham gia xây dựng (`AI-Assisted Engineering`)
 
 > Mọi công cụ AI hoạt động dưới sự chỉ đạo, kiểm tra và phê duyệt của thành viên dự án theo [RMS-AI Constitution](.specify/memory/constitution.md) và [AGENTS.md](AGENTS.md).
