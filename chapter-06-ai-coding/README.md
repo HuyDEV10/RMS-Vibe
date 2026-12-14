@@ -2,6 +2,35 @@
 
 **Nhóm thực hiện:** Nguyễn Đăng Đức Huy — MSSV 24IT104 · Nguyễn Văn Khang — MSSV 23IT121. GitHub: [HuyDEV10](https://github.com/HuyDEV10), [khgngx](https://github.com/khgngx). Xem [thông tin nhóm](../CONTRIBUTORS.md).
 
+## Lập trình cùng AI của nhóm hiện tại (từ 10/12/2026)
+
+Các mục "Triển khai Milestone 009", "008", "Phạm vi code 007" bên dưới và phần minh chứng ở mục 6
+là **phần nền kế thừa** (milestone 001–012, trước 10/12/2026), không ghi công cho nhóm hiện tại.
+Từ 10/12/2026 dự án feature freeze, nên nhóm hiện tại không sửa mã ứng dụng; phần lập trình cùng
+AI là hạ tầng chạy, CI và script kiểm chứng. Quy trình: AI viết mã → chạy thật → người review PR → sửa → merge.
+
+| Việc | Mã do AI viết | Prompt | Lỗi AI đã bắt | Người review | Bằng chứng chạy |
+| --- | --- | --- | --- | --- | --- |
+| W7, Docker Compose và CI (#48, PR #57) | `docker-compose.yml`, ba `Dockerfile` và `.dockerignore`, `frontend/nginx.conf`, `.github/workflows/ci.yml`, `scripts/docker/{generate-env.mjs,db-init.sh,smoke-test.sh}` | [W7](../chapter-10-mini-capstone/prompts/W7-docker-ci.prompt.md) | 2 dòng W7 trong [ai-errors-caught](../docs/ai-errors-caught.md): smoke test chỉ xét dự án đầu tiên; lọc output test theo định dạng TAP sai | Khang, PR #57 | [Bằng chứng W7](../docs/evidence/w7-docker-ci.md); CI 4/4 trên mọi PR từ đó |
+| W8-A, script kiểm kịch bản demo (#49, PR #67) | `scripts/docker/demo-flow.mjs` | [P6.1](prompts/P6.1-demo-flow-script.prompt.md) | Dòng W8-A: đoán dạng phản hồi API thay vì đọc controller | Khang, PR #67, hai lần review | 11/11 trên database trống (2026-12-12), clone sạch Windows (2026-12-13), clone sạch macOS (2026-12-14, PR #95) |
+
+**Ghi chú gỡ lỗi có AI hỗ trợ:**
+
+- **TLS bị chặn khi build image (W7):** `pip` báo `CERTIFICATE_VERIFY_FAILED`, `npm` báo
+  `UNABLE_TO_VERIFY_LEAF_SIGNATURE`. Nguyên nhân là phần mềm diệt virus bật quét HTTPS. Người dùng tắt
+  quét HTTPS rồi build lại; không thêm cờ bỏ kiểm chứng chỉ vào mã. [Bằng chứng W7](../docs/evidence/w7-docker-ci.md#sự-cố-môi-trường).
+- **File cấu hình có BOM (2026-12-13):** trên Windows PowerShell 5.1, file `.env` tạo bằng
+  `Out-File -Encoding utf8` có BOM, làm `node --env-file` đọc biến đầu tiên thành `undefined`. AI tách
+  nguyên nhân bằng một file thử chỉ có `DB_HOST=x`. Ghi vào developer guide (PR #89).
+- **HTTP E2E timeout trên Windows (2026-12-13):** ba lần chạy lỗi 21–32/55 ca. AI tách nguyên nhân theo
+  từng bước: chạy riêng một file (đạt 376 ms), tăng timeout (53/55), chạy tuần tự (55/55). Kết luận lỗi do
+  chạy song song, không phải logic; không sửa cấu hình test trong freeze (quyết định ở review PR #91).
+  [Báo cáo kiểm thử, mục 3.3](../chapter-08-ai-software-testing/docs/test-report.md#33-http-e2e-bị-timeout-khi-chạy-song-song-trên-windows).
+
+**Giới hạn đã chấp nhận:** prompt lập trình và biên bản rà soát của milestone 001–012 nằm rải rác trong
+`specs/*/tasks.md` và lịch sử commit, không được tập trung lại vào chương này. Hotfix #62 (ghi log lỗi
+gốc, Khang) là lần sửa mã ứng dụng đầu tiên của nhóm hiện tại; khi merge sẽ bổ sung vào bảng trên.
+
 ## Triển khai Milestone 009
 
 Technical Lead duyệt Gate 2 và người phụ trách mở P0, hoãn rename và unlink.
@@ -55,7 +84,9 @@ mốc triển khai và merge, không thay thế biên bản rà soát chi tiết
 - [x] Triển khai nền tảng Backend cho Project/Sprint/Task và Employee/Skill.
 - [x] Triển khai bản mẫu Frontend và khung sản phẩm theo phạm vi hiện tại.
 - [x] Lưu lịch sử triển khai và merge trong Git.
-- [ ] Tập trung prompt, ghi chú gỡ lỗi và kết quả rà soát của con người theo chapter.
+- [x] Tập trung prompt, ghi chú gỡ lỗi và kết quả rà soát của con người theo chapter: phần của nhóm
+  hiện tại ở mục "Lập trình cùng AI của nhóm hiện tại" (2026-12-14). Phần của milestone 001–012 là
+  giới hạn đã chấp nhận.
 
 ## 5. Bằng chứng quy trình có AI hỗ trợ
 
