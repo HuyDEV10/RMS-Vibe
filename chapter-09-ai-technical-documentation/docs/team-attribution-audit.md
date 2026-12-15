@@ -64,6 +64,14 @@ Theo xác nhận của Huy trong yêu cầu tác vụ, việc cập nhật thôn
 
 Lịch sử Git còn tác giả commit trước bàn giao, nên giao diện Contributors của GitHub vẫn có thể hiển thị các tài khoản đó. Thay thông tin giới thiệu không đổi tác giả commit. Không rewrite history, sửa repo nguồn hoặc thay ghi công NestJS, React, Vite, Spec Kit và nguồn dữ liệu nghiên cứu.
 
+## Cập nhật 2026-12-14: ghi công tác giả phần nền
+
+Technical Lead (Huy) chốt quyết định còn mở ở `docs/completion-plan.md` (giai đoạn 0): ghi tên tác giả
+phần nền milestone 001–012 theo định danh Git, **chỉ trong mục "Phần nền kế thừa" của
+[CONTRIBUTORS.md](../../CONTRIBUTORS.md)**, kèm số commit và khoảng ngày, không ghi email. Mục đích là
+ghi công, không phải thông tin giới thiệu dự án. Vì vậy kết quả "0 tệp còn khớp" ở trên đúng tại ngày
+12/12/2026; từ 14/12/2026 có thêm đúng một tệp chủ ý chứa các định danh này.
+
 ## Bàn giao
 
 Yêu cầu của người làm dự án: rà soát thông tin nhóm trên toàn repo, dùng tên/MSSV/GitHub của Huy và Khang, căn cứ sự đồng ý đã được người giao việc xác nhận. Codex hỗ trợ kiểm kê, phân tích ngữ cảnh, chỉnh sửa và chạy các kiểm tra nêu trên. Quyết định phạm vi: thông tin nhóm hiện hành được thống nhất; minh chứng lịch sử giữ nguồn và có chú thích.

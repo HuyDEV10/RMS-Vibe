@@ -61,7 +61,7 @@ Mỗi agent chỉ sửa file thuộc luồng của mình. Muốn sửa file củ
 - [ ] Tạo tag `v1.0.0-rc1`. Giữ nguyên 109 nhánh cũ: 72 nhánh `archive/*` lưu head/base của 36 PR gốc, các nhánh `codex/001`–`012`, `feat/*`, `docs/*` là lịch sử trước bàn giao. Nhánh mới chỉ dùng tiền tố `huy/` và `khang/`.
 - [x] Chạy lại toàn bộ test trên một bản clone sạch; ghi số liệu mới kèm ngày chạy: 368/368 tự động đạt, xem [docs/evidence/w0-regression-2026-12-12.md](evidence/w0-regression-2026-12-12.md).
 
-Quyết định còn mở, do Technical Lead chốt: git log có 95 commit trước bàn giao thuộc tài khoản CongHien05 và CrissNguyenKhanh. Có nên ghi tên tác giả phần nền milestone 001–012 trong CONTRIBUTORS và trong báo cáo hay không? Nếu ghi, giám khảo không phải tự suy ra từ git log, và câu hỏi vấn đáp "ai làm phần nào" có câu trả lời khớp với lịch sử.
+**Đã chốt ngày 14/12/2026:** ghi tên theo định danh Git ở mục "Phần nền kế thừa" của [CONTRIBUTORS.md](../CONTRIBUTORS.md). Câu hỏi ban đầu: git log có 95 commit trước bàn giao thuộc tài khoản CongHien05 và CrissNguyenKhanh. Có nên ghi tên tác giả phần nền milestone 001–012 trong CONTRIBUTORS và trong báo cáo hay không? Nếu ghi, giám khảo không phải tự suy ra từ git log, và câu hỏi vấn đáp "ai làm phần nào" có câu trả lời khớp với lịch sử.
 
 **Gate 1:** repo sạch, thông tin nhóm đầy đủ, khgngx đã có quyền commit, số liệu test mới đã được ghi.
 
