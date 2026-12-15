@@ -73,13 +73,15 @@ export class ProjectAllocationsService {
 
       const eligibility = await this.checkEligibility(manager, decision);
       if ('code' in eligibility) {
-        confirmedFailure = eligibility.code;
+        const failureCode = eligibility.code;
         await manager.getRepository(ApplicationResult).insert({
           id: randomUUID(), decisionId, actorAccountId: actor, outcome: 'FAILED',
-          code: confirmedFailure, allocationId: null, occurredAt: new Date(),
+          code: failureCode, allocationId: null, occurredAt: new Date(),
         });
+        commitStarted = true;
         await runner.commitTransaction();
-        throw businessFailure(confirmedFailure);
+        confirmedFailure = failureCode;
+        throw businessFailure(failureCode);
       }
 
       const { employeeId, skillId, weekStart } = decision.snapshot;
@@ -101,7 +103,7 @@ export class ProjectAllocationsService {
       if (error instanceof HttpException) throw error;
       if (!commitStarted && error instanceof QueryFailedError &&
           'errno' in error.driverError && error.driverError.errno === 1062) {
-        await runner.release();
+        await runner.release().catch(() => undefined);
         const saved = await this.reconcile(projectId, decisionId, actor);
         if (saved.status === 'APPLIED') return { created: false, allocation: saved };
       }
