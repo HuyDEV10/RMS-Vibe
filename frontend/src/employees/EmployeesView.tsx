@@ -9,6 +9,7 @@ import {
   DataTable,
   DatePicker,
   EmptyState,
+  ErrorState,
   Icon,
   ProgressBar,
   SearchInput,
@@ -70,6 +71,17 @@ function capacityMeta(capacity: EmployeeRow['capacity']) {
   return { label: 'Còn nguồn lực', tone: 'success' as const }
 }
 
+function compareRemaining(a: EmployeeRow, b: EmployeeRow, direction: 'asc' | 'desc') {
+  const hasA = typeof a.capacity?.remainingHoursExact === 'string'
+  const hasB = typeof b.capacity?.remainingHoursExact === 'string'
+  if (!hasA && !hasB) return a.displayName.localeCompare(b.displayName, 'vi')
+  if (!hasA) return 1
+  if (!hasB) return -1
+  const diff = Number(a.capacity.remainingHoursExact) - Number(b.capacity.remainingHoursExact)
+  if (diff !== 0) return direction === 'asc' ? diff : -diff
+  return a.displayName.localeCompare(b.displayName, 'vi')
+}
+
 export function EmployeesView() {
   const toast = useToast()
   const [week, setWeek] = useState('')
@@ -88,6 +100,8 @@ export function EmployeesView() {
   const [editor, setEditor] = useState<{ employee: EmployeeRow; week: string } | null>(null)
   const [matrixData, setMatrixData] = useState<Record<string, EmployeeDirectory> | null>(null)
   const [matrixLoading, setMatrixLoading] = useState(false)
+  const [matrixError, setMatrixError] = useState(false)
+  const [matrixAttempt, setMatrixAttempt] = useState(0)
 
   const legacy =
     !!directory &&
@@ -116,17 +130,19 @@ export function EmployeesView() {
       .then(entries => {
         if (!controller.signal.aborted) {
           setMatrixData(Object.fromEntries(entries))
+          setMatrixError(false)
           setMatrixLoading(false)
         }
       })
       .catch(() => {
         if (!controller.signal.aborted) {
           setMatrixData(null)
+          setMatrixError(true)
           setMatrixLoading(false)
         }
       })
     return () => controller.abort()
-  }, [viewMode, legacy, planningWeeksKey, state.status])
+  }, [viewMode, legacy, planningWeeksKey, state.status, matrixAttempt])
 
   function refresh() {
     if (!week && editor) {
@@ -174,17 +190,11 @@ export function EmployeesView() {
         skillFilter === 'ALL' ? true : emp.skills.some(skill => skill.id === skillFilter),
       ) ?? []
   ).slice().sort((a, b) => {
-    if (sortBy === 'remaining-desc') {
-      const remA = a.capacity?.remainingHoursExact !== null ? Number(a.capacity.remainingHoursExact) : -1
-      const remB = b.capacity?.remainingHoursExact !== null ? Number(b.capacity.remainingHoursExact) : -1
-      return remB - remA
+    if (sortBy === 'remaining-desc') return compareRemaining(a, b, 'desc')
+    if (sortBy === 'remaining-asc') return compareRemaining(a, b, 'asc')
+    if (sortBy === 'skills-desc') {
+      return b.skills.length - a.skills.length || a.displayName.localeCompare(b.displayName, 'vi')
     }
-    if (sortBy === 'remaining-asc') {
-      const remA = a.capacity?.remainingHoursExact !== null ? Number(a.capacity.remainingHoursExact) : 9999
-      const remB = b.capacity?.remainingHoursExact !== null ? Number(b.capacity.remainingHoursExact) : 9999
-      return remA - remB
-    }
-    if (sortBy === 'skills-desc') return b.skills.length - a.skills.length
     return a.displayName.localeCompare(b.displayName, 'vi')
   })
 
@@ -353,6 +363,7 @@ export function EmployeesView() {
                         className="ui-segmented__item"
                         aria-pressed={viewMode === 'matrix'}
                         onClick={() => {
+                          setMatrixError(false)
                           setMatrixLoading(true)
                           setViewMode('matrix')
                         }}
@@ -439,6 +450,17 @@ export function EmployeesView() {
                 matrixLoading && !matrixData ? (
                   <div style={{ padding: 20 }}>
                     <p className="muted" role="status">Đang tải ma trận 4 tuần…</p>
+                  </div>
+                ) : matrixError && !matrixData ? (
+                  <div style={{ padding: 20 }}>
+                    <ErrorState
+                      message="Không tải được ma trận 4 tuần."
+                      onRetry={() => {
+                        setMatrixError(false)
+                        setMatrixLoading(true)
+                        setMatrixAttempt(value => value + 1)
+                      }}
+                    />
                   </div>
                 ) : (
                   <>
