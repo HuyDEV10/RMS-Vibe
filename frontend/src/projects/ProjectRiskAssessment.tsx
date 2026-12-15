@@ -101,20 +101,24 @@ export function ProjectRiskAssessment({
         headers: { 'Idempotency-Key': pendingKey.current },
         signal: AbortSignal.any([request.signal, AbortSignal.timeout(15_000)]),
       })
-      const body: unknown = await response.json()
+      const body: unknown = await response.json().catch(() => null)
       if (!response.ok) {
         if (!request.signal.aborted) {
-          const code = record(body)?.code
-          setState({
-            status:
-              code === 'RISK_OUTCOME_UNKNOWN'
-                ? 'unknown'
-                : code === 'RISK_INPUT_LIMIT'
-                  ? 'input-limit'
-                  : code === 'RISK_REQUEST_INCOMPATIBLE'
-                    ? 'incompatible'
-                    : 'error',
-          })
+          const parsedBody = record(body)
+          const code = parsedBody?.code
+          const nextStatus =
+            code === 'RISK_OUTCOME_UNKNOWN' || (!parsedBody && response.status >= 500)
+              ? 'unknown'
+              : code === 'RISK_INPUT_LIMIT'
+                ? 'input-limit'
+                : code === 'RISK_REQUEST_INCOMPATIBLE'
+                  ? 'incompatible'
+                  : 'error'
+          if (nextStatus !== 'unknown') {
+            pendingKey.current = null
+            storeRiskKey(projectId, null)
+          }
+          setState({ status: nextStatus })
         }
         return
       }
