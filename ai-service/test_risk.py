@@ -191,5 +191,29 @@ class RiskTest(unittest.TestCase):
             self.assertEqual(probability, baseline_probability)
 
 
+    def test_load_model_rejects_malformed_artifacts_and_boolean_weights(self):
+        base = {
+            "modelVersion": MODEL_VERSION,
+            "featureNames": list(FEATURE_NAMES),
+            "intercept": 0.1,
+            "coefficients": [0.1, 0.2, 0.3, 0.4, -0.5],
+        }
+        malformed = [
+            [],
+            {**base, "intercept": True},
+            {**base, "coefficients": [True, 0.2, 0.3, 0.4, -0.5]},
+            {**base, "coefficients": "not-a-list"},
+            {**base, "featureNames": "not-a-list"},
+        ]
+        for payload in malformed:
+            load_model.cache_clear()
+            with self.subTest(payload=payload), patch("pathlib.Path.read_text", return_value=json.dumps(payload)):
+                with self.assertRaises(ValueError):
+                    load_model()
+        load_model.cache_clear()
+        with self.assertRaises(ValueError):
+            score_model([1.0, 0.0, 0.0, 0.0, 1.0], float("inf"), (0.0, 0.0, 0.0, 0.0, 0.0))
+
+
 if __name__ == "__main__":
     unittest.main()

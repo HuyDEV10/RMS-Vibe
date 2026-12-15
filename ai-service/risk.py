@@ -91,17 +91,29 @@ def features_for(assessment: Assessment) -> tuple[list[float] | None, int, int]:
     ], len(eligible), missing
 
 
+def _parse_finite_number(value: object) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("Model parameter must be a finite JSON number.")
+    number = float(value)
+    if not isfinite(number):
+        raise ValueError("Model parameter must be finite.")
+    return number
+
+
 @lru_cache(maxsize=1)
 def load_model() -> tuple[float, tuple[float, ...]]:
     artifact = json.loads((ARTIFACT_DIR / "model.json").read_text(encoding="utf-8"))
     if (
-        artifact["modelVersion"] != MODEL_VERSION
+        not isinstance(artifact, dict)
+        or artifact.get("modelVersion") != MODEL_VERSION
+        or not isinstance(artifact.get("featureNames"), list)
         or tuple(artifact["featureNames"]) != FEATURE_NAMES
+        or not isinstance(artifact.get("coefficients"), list)
     ):
         raise ValueError("Model artifact and inference contract differ.")
-    intercept = float(artifact["intercept"])
-    weights = tuple(map(float, artifact["coefficients"]))
-    if len(weights) != len(FEATURE_NAMES) or not all(map(isfinite, (intercept, *weights))):
+    intercept = _parse_finite_number(artifact.get("intercept"))
+    weights = tuple(_parse_finite_number(weight) for weight in artifact["coefficients"])
+    if len(weights) != len(FEATURE_NAMES):
         raise ValueError("Invalid model weights.")
     return intercept, weights
 
@@ -111,6 +123,8 @@ def score_model(
 ) -> tuple[tuple[float, ...], float, float]:
     contributions = tuple(value * weight for value, weight in zip(features, weights, strict=True))
     logit = intercept + sum(contributions)
+    if not isfinite(logit):
+        raise ValueError("Non-finite model logit.")
     odds = exp(-abs(logit))
     probability = 1 / (1 + odds) if logit >= 0 else odds / (1 + odds)
     return contributions, logit, probability
