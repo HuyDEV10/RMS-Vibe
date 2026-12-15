@@ -642,6 +642,7 @@ export function SprintTasksWorkspace({
                     setQuery('')
                     setStatusFilter('ALL')
                     setAssigneeFilter('ALL')
+                    setSortBy('default')
                     setCurrentPage(1)
                   }}
                 >
@@ -668,7 +669,11 @@ export function SprintTasksWorkspace({
                       event.preventDefault()
                       if (dragOverColumn !== col.value) setDragOverColumn(col.value)
                     }}
-                    onDragLeave={() => setDragOverColumn(null)}
+                    onDragLeave={event => {
+                      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                        setDragOverColumn(null)
+                      }
+                    }}
                     onDrop={event => {
                       event.preventDefault()
                       const droppedId = event.dataTransfer.getData('text/plain') || draggingTaskId

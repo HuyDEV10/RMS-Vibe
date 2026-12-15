@@ -76,6 +76,10 @@ export function TaskDetailDrawer({
         ? { estimatedHours: planning.estimatedHours }
         : {}),
     }
+    if (Object.keys(changed).length === 0) {
+      onClose()
+      return
+    }
     const updated = await onPatchTask(
       task.id,
       changed,
@@ -134,7 +138,10 @@ export function TaskDetailDrawer({
             <DatePicker
               id="drawer-due-date"
               value={dueDate}
-              onChange={event => setDueDate(event.target.value)}
+              onChange={event => {
+                setLocalError('')
+                setDueDate(event.target.value)
+              }}
               disabled={updating}
             />
           </Field>
@@ -146,7 +153,10 @@ export function TaskDetailDrawer({
               step="any"
               placeholder="Ví dụ: 3.5"
               value={estimatedHours}
-              onChange={event => setEstimatedHours(event.target.value)}
+              onChange={event => {
+                setLocalError('')
+                setEstimatedHours(event.target.value)
+              }}
               disabled={updating}
             />
           </Field>
