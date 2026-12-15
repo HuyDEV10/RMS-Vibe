@@ -387,6 +387,22 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md):
 | Seed báo "Chỉ seed schema rms_ai_showcase_008_* ..." | Tên schema sai mẫu, khác `DB_DATABASE`, hoặc host không phải loopback | Sửa `DB_DATABASE` và `--schema` cho khớp |
 | Checksum artifact AI không khớp Quickstart 004 | Giá trị tham chiếu đo trên Windows (CRLF) | Xem [báo cáo kiểm thử, mục 3.2](../../chapter-08-ai-software-testing/docs/test-report.md#32-checksum-artifact-ai-phụ-thuộc-ký-tự-xuống-dòng) |
 
+### 6.1. Giới hạn đã biết
+
+Các mục dưới đây đến từ [hồ sơ review mã Chapter 7](../../chapter-07-ai-code-review-refactoring/docs/code-review-record.md).
+Chúng được chấp nhận trong feature freeze, không sửa mã; danh sách theo dõi ở
+[issue #62](https://github.com/HuyDEV10/RMS-Vibe/issues/62). `Đọc từ mã`, chưa tái hiện bằng test.
+
+| Giới hạn | Ảnh hưởng khi vận hành | Vị trí | Mã |
+| --- | --- | --- | --- |
+| Bộ đếm đăng nhập nằm trong bộ nhớ của một tiến trình | Chỉ chạy **một instance** backend. Nhiều instance thì ngưỡng 5 lần mỗi email và 30 lần mỗi nguồn (trong 15 phút) bị nhân lên; khởi động lại thì bộ đếm về 0 | `backend/src/auth/login-rate-limiter.ts:16`, `:24` | F-05 |
+| Chỉ xử lý 2 lượt đăng nhập cùng lúc trên toàn hệ thống | Lượt thứ ba chạy đồng thời, của bất kỳ ai, nhận 429 và thử lại được sau 1 giây. Đổi lại là giới hạn bộ nhớ của scrypt | `login-rate-limiter.ts:6`, `:27` | F-03 |
+| Bảng đếm giữ tối đa 10.000 khóa | Khi đầy, khóa mới (kể cả người dùng thật chưa từng thử) bị từ chối tới khi khóa cũ nhất hết hạn | `login-rate-limiter.ts:5`, `:30-33` | F-04 |
+| Đọc lịch sử phân bổ lỗi trả cùng mã với đối chiếu | `history` lỗi ngoài dự kiến trả `APPLICATION_UNCONFIRMED`, dù chỉ là thao tác đọc. Không suy ra rằng Apply đã chạy | `backend/src/projects/allocations/project-allocations.service.ts:147-161` | F-08 |
+| Khóa hàng dùng `LOCK IN SHARE MODE` | Đã kiểm chứng trên **MariaDB**. Chưa chạy trên MySQL 8 | `project-allocations.service.ts:166` | F-09 |
+| Tuần quá hạn được kiểm hai lần khi Apply | Lần kiểm thứ hai, theo `appliedAt`, là lần quyết định | `project-allocations.service.ts:200`, `:207` | F-10 |
+| Trình duyệt không giữ lỗi gốc khi gọi Apply hoặc đối chiếu thất bại | Người dùng chỉ thấy trạng thái chưa xác nhận; chẩn đoán phải dựa vào phía backend | `frontend/src/projects/allocationRequest.ts:76-77` | F-14 |
+
 ## 7. Trạng thái kiểm chứng của tài liệu này
 
 | Bước | Trạng thái |
