@@ -1,4 +1,4 @@
-import { getAvailabilityWeek } from './availability-week.js';
+import { getAvailabilityWeek, isAvailabilityWeekStart, isStoredWeekStart } from './availability-week.js';
 
 describe('availability week in Vietnam', () => {
   it('moves to the next week at local midnight on Monday', () => {
@@ -17,5 +17,11 @@ describe('availability week in Vietnam', () => {
       weekStart: '2026-12-28',
       weekEnd: '2027-01-03',
     });
+  });
+
+  it('rejects pre-1000 Mondays from stored weekStart validation', () => {
+    expect(isAvailabilityWeekStart('0999-12-30')).toBe(true);
+    expect(isStoredWeekStart('0999-12-30')).toBe(false);
+    expect(isStoredWeekStart('1000-01-06')).toBe(true);
   });
 });

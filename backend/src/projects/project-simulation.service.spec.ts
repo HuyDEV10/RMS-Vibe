@@ -198,6 +198,12 @@ describe('ProjectSimulationService', () => {
         scenario: { ...input.scenario, weekStart: '2026-11-17' },
       }),
     ).rejects.toMatchObject({ status: 400 });
+    await expect(
+      service.simulate(context.projectId, {
+        ...input,
+        scenario: { ...input.scenario, weekStart: '0999-12-30' },
+      }),
+    ).rejects.toMatchObject({ status: 400 });
     expect(projects.findOne).not.toHaveBeenCalled();
   });
 

@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { isUUID } from 'class-validator';
-import { isAvailabilityWeekStart } from '../employees/availability-week.js';
+import { isStoredWeekStart } from '../employees/availability-week.js';
 import { decimalFromNumber, parseDecimalHours, parsePositiveSupport, projectHoursNumber } from '../employees/decimal-hours.js';
 import { remainingSemantics } from './decisions/decision-availability-evidence.entity.js';
 import type { SimulationSnapshotExact } from './dto/resource-simulation.dto.js';
@@ -56,7 +56,7 @@ function validClaims(value: unknown, version: string): value is DecisionClaims {
   const { snapshot, expectedImpact } = value;
   if (!exactObject(snapshot, ['projectId', 'employeeId', 'skillId', 'weekStart', 'requiredHours', 'supportHours', 'availableHours']) ||
       snapshot.projectId !== value.projectId || !isUUID(snapshot.employeeId) || !isUUID(snapshot.skillId) ||
-      typeof snapshot.weekStart !== 'string' || !isAvailabilityWeekStart(snapshot.weekStart)) return false;
+      typeof snapshot.weekStart !== 'string' || !isStoredWeekStart(snapshot.weekStart)) return false;
   const { requiredHours, supportHours, availableHours } = snapshot;
   if (typeof requiredHours !== 'number' || typeof supportHours !== 'number' || typeof availableHours !== 'number' ||
       ![requiredHours, supportHours, availableHours].every(Number.isFinite) ||

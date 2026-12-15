@@ -7,7 +7,7 @@ import {
   ServiceUnavailableException,
   UnprocessableEntityException,
 } from '@nestjs/common';
-import { isAvailabilityWeekStart } from '../employees/availability-week.js';
+import { isStoredWeekStart } from '../employees/availability-week.js';
 import { EmployeesService } from '../employees/employees.service.js';
 import { decimalFromNumber, decimalText, parseDecimalHours, parsePositiveSupport, projectHoursNumber } from '../employees/decimal-hours.js';
 import { RemainingAvailabilityService } from '../employees/remaining-availability.service.js';
@@ -108,7 +108,7 @@ export class ProjectSimulationService {
       ? (Number.isFinite(supportHours) && supportHours > 0 ? decimalFromNumber(supportHours) : null)
       : parsePositiveSupport(supportHoursExact);
     if (
-      !isAvailabilityWeekStart(weekStart) ||
+      !isStoredWeekStart(weekStart) ||
       !Number.isFinite(supportHours) ||
       !support || projectHoursNumber(support, true) !== supportHours ||
       !Number.isFinite(requiredHours) ||

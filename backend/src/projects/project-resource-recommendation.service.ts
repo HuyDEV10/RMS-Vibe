@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { isAvailabilityWeekStart } from '../employees/availability-week.js';
+import { isStoredWeekStart } from '../employees/availability-week.js';
 import { EmployeesService } from '../employees/employees.service.js';
 import { compareHours, decimalFromNumber, decimalText, parseDecimalHours, projectHoursNumber } from '../employees/decimal-hours.js';
 import { RemainingAvailabilityService } from '../employees/remaining-availability.service.js';
@@ -41,7 +41,7 @@ export class ProjectResourceRecommendationService {
     projectId: string,
     { skillId, weekStart, requiredHours }: ResourceRecommendationDto,
   ): Promise<ProjectResourceRecommendations> {
-    if (!isAvailabilityWeekStart(weekStart)) {
+    if (!isStoredWeekStart(weekStart)) {
       throw new BadRequestException(
         'Ngày bắt đầu tuần phải là thứ Hai hợp lệ theo định dạng YYYY-MM-DD.',
       );
