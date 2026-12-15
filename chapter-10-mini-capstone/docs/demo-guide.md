@@ -29,6 +29,15 @@ bash scripts/docker/smoke-test.sh           # 6 kiểm tra nhanh
 `db-init` chạy 11 migration rồi seed dữ liệu showcase: 12 Employee, 10 Skill, 7 Project, 5 Sprint,
 18 Task và 4 tài khoản. Chỉ cổng `127.0.0.1:8080` được mở ra máy chủ.
 
+Lưu ý khi làm lại lần hai:
+
+- `generate-env.mjs` dừng với lỗi `.env` đã tồn tại nếu file đã có (`scripts/docker/generate-env.mjs:10-11`).
+  Đây là bình thường: giữ `.env` cũ và bỏ qua lệnh này. Chỉ thêm `--force` khi muốn sinh secret mới,
+  và khi đó phải `down -v` vì mật khẩu database cũ không còn khớp.
+- Tên project Compose cố định là `rms-ai`, nên `docker compose down -v` xoá database của mọi
+  stack `rms-ai` trên máy, kể cả stack của clone khác. Cổng 8080 đổi được bằng `RMS_HTTP_PORT`.
+  Xem [developer guide, mục 2](../../chapter-09-ai-technical-documentation/docs/developer-guide.md#2-cách-a-docker-compose-nhanh-nhất).
+
 ## 3. Tài khoản demo
 
 | Vai trò | Email | Mật khẩu |
@@ -60,7 +69,7 @@ Theo [kế hoạch hoàn thiện](../../docs/completion-plan.md) mục 8. Cột 
 | 4 | | ACCEPT, rồi Apply | ACCEPT chưa tạo phân bổ; Apply mới ghi; bấm lại không tạo bản ghi thứ hai | `decisions`, `decisions/:id/apply` |
 | 5 | | Giao một Task TODO cho Nguyễn Minh Anh | Chỉ người có phân bổ trong tuần mới đủ điều kiện | `assignment-candidates`, `PUT …/assignment` |
 | 6 | DEV, 1 phút | Xem Task được giao, đổi sang IN_PROGRESS | DEV chỉ đổi được `status` Task của mình | `PATCH /auth/me/tasks/:id/status` |
-| 7 | PM, 0,5 phút | Đánh giá lại Risk, mở lịch sử và so sánh | Lịch sử có 2 lần, so sánh hai assessment | `risk-assessments`, `…/comparison` |
+| 7 | PM, 0,5 phút | Đánh giá lại Risk, mở lịch sử: biểu đồ "Xu hướng Risk theo các lượt đánh giá" và "So sánh hai lượt" | Lịch sử có 2 lần, xu hướng qua các lượt, so sánh hai assessment | `risk-assessments`, `…/comparison` |
 
 Kiểm nhanh toàn bộ kịch bản (ghi dữ liệu thật vào database showcase):
 

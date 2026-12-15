@@ -1,7 +1,8 @@
 # Gói bàn giao cuối — RMS-AI
 
-> **Trạng thái:** bản nháp W8-A (issue #49), cập nhật ngày 2026-12-13. Chưa phải bản bàn giao cuối:
-> còn chờ Gate 2 (#43, #47), audit #50 và GitHub Release `v1.0.0`.
+> **Trạng thái:** bản nháp W8-A (issue #49), cập nhật ngày 2026-12-14 theo audit tĩnh #50 (PR #94).
+> Chưa phải bản bàn giao cuối: Gate 2 chưa đạt vì chương 6 chưa có trạng thái cuối; còn chờ
+> phần chạy lại của audit #50 và GitHub Release `v1.0.0`. #43 và #47 đã đóng ngày 2026-12-13.
 
 ## 1. Danh mục bàn giao
 
@@ -33,7 +34,7 @@ Trạng thái lấy từ [COURSE_PROGRESS.md](../../COURSE_PROGRESS.md) và GitH
 | 6 | — | Đang thực hiện | Phần báo cáo chương 6 thuộc #51 |
 | 7 | B | Hoàn thành review mã: 15/15 phát hiện có quyết định (PR #59, #72) | Tái cấu trúc để mở vì feature freeze (#62) |
 | 8 | B | Chiến lược và báo cáo kiểm thử đã merge (PR #73–#75); #46 đã đóng | Kiểm thử screen reader (#63, PR #81) |
-| 9 | B | Hướng dẫn người dùng và developer đã merge (PR #76–#78) | Huy chạy lại hướng dẫn trên clone sạch để đóng #47 |
+| 9 | B | Hoàn thành: hướng dẫn người dùng và developer (PR #76–#78); Huy chạy thử trên clone sạch, Khang sửa theo phiếu (PR #85, #86, #89–#92); #47 đã đóng | Giao diện trình duyệt chưa chạy thử |
 | 10 | A | Bản nháp (W8-A) | Audit #50, Release `v1.0.0` |
 
 ## 3. Số liệu kiểm thử
@@ -53,7 +54,8 @@ Số liệu ở bảng này khớp với mục 2.3 của báo cáo chương 8.
 | --- | --- | --- |
 | ~~Merge chồng PR #39 → #61, tạo tag `v1.0.0-rc1`~~ | Xong 2026-12-12; ghi nhận Gate 1 ở PR #66 | — |
 | ~~Merge W4, W5, W6 (PR #59, #69–#78)~~ | Xong 2026-12-13; #45, #46 đã đóng | — |
-| Đóng #43 và #47 để qua Gate 2 | Khang, Huy | Huy chạy lại hướng dẫn developer trên clone sạch |
+| ~~Đóng #43 và #47~~ | Xong 2026-12-13 (PR #87, #92) | — |
+| Chốt trạng thái cuối chương 6 để qua Gate 2 | Huy | Chọn người phụ trách và tiêu chí xong |
 | Audit gói bàn giao bằng P10.2 (#50) | Khang | Bản nháp này |
 | Sửa theo kết quả audit, chạy lại demo-guide từ trạng thái sạch | Huy | #50 |
 | Tạo GitHub Release `v1.0.0` | Huy | Audit không còn P0 |
