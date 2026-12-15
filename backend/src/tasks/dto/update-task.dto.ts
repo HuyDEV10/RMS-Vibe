@@ -22,7 +22,7 @@ export class UpdateTaskDto extends TaskRevisionDto {
   status?: TaskStatus;
 
   @ValidateIf((_object, value) => value !== undefined && value !== null)
-  @Matches(/^\d{4}-\d{2}-\d{2}$/, {
+  @Matches(/^[1-9]\d{3}-\d{2}-\d{2}$/, {
     message: 'Hạn hoàn thành phải có định dạng YYYY-MM-DD.',
   })
   @IsDateString(

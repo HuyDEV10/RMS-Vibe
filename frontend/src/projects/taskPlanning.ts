@@ -10,6 +10,7 @@ function isValidDateOnly(value: string): boolean {
   const year = Number(match[1])
   const month = Number(match[2])
   const day = Number(match[3])
+  if (year < 1000) return false
   const date = new Date(Date.UTC(year, month - 1, day))
 
   return date.getUTCFullYear() === year

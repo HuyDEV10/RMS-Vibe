@@ -16,7 +16,7 @@ export class CreateTaskDto {
   title: string;
 
   @IsOptional()
-  @Matches(/^\d{4}-\d{2}-\d{2}$/, {
+  @Matches(/^[1-9]\d{3}-\d{2}-\d{2}$/, {
     message: 'Hạn hoàn thành phải có định dạng YYYY-MM-DD.',
   })
   @IsDateString(

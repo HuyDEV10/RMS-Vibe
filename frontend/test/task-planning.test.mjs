@@ -24,6 +24,10 @@ test('rejects invalid dates and non-positive or non-finite hours', () => {
     () => buildTaskPlanningPayload('2026-02-30', '3'),
     /ngày hợp lệ/,
   )
+  assert.throws(
+    () => buildTaskPlanningPayload('0999-12-31', '3'),
+    /ngày hợp lệ/,
+  )
   assert.throws(() => buildTaskPlanningPayload('', '0'), /lớn hơn 0/)
   assert.throws(() => buildTaskPlanningPayload('', '-1'), /lớn hơn 0/)
   assert.throws(() => buildTaskPlanningPayload('', 'Infinity'), /hữu hạn/)
