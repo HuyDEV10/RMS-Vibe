@@ -127,7 +127,10 @@ export function ProjectResourceOptimization({
   const links = useRef(new Map<string, ApplyLink & { employeeName: string }>())
   const counted = useRef(new Set(allocations.map(row => row.id)))
 
-  useEffect(() => () => request.current?.abort(), [])
+  useEffect(() => () => {
+    request.current?.abort()
+    request.current = null
+  }, [])
   useEffect(() => {
     for (const allocation of allocations) {
       if (allocation.projectId !== projectId || counted.current.has(allocation.id)) continue
@@ -204,18 +207,23 @@ export function ProjectResourceOptimization({
         signal: controller.signal,
         body: JSON.stringify({ weekStart, demands: submitted }),
       })
-      const body = await response.json()
+      const body = await response.json().catch(() => null)
       if (request.current !== controller) return
       if (!response.ok) {
-        setStatus(body?.code === 'OPTIMIZATION_TIMEOUT' ? 'timeout' : 'error')
-        setError(
-          typeof body?.message === 'string'
+        const message = Array.isArray(body?.message)
+          ? body.message.filter((item: unknown): item is string => typeof item === 'string').join(' ')
+          : typeof body?.message === 'string'
             ? body.message
-            : 'Không thể tính phương án. Hãy kiểm tra dữ liệu rồi thử lại.',
+            : ''
+        setStatus(
+          body?.code === 'OPTIMIZATION_TIMEOUT' || response.status === 504 ? 'timeout' : 'error',
         )
+        setError(message || 'Không thể tính phương án. Hãy kiểm tra dữ liệu rồi thử lại.')
         return
       }
       if (
+        !body ||
+        typeof body !== 'object' ||
         body.projectId !== projectId ||
         body.weekStart !== weekStart ||
         !Array.isArray(body.skills) ||
