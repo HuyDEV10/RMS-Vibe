@@ -59,6 +59,7 @@ export function ProjectWhatIfSimulation({
   showApply,
 }: Props) {
   const heading = useId()
+  const supportHoursId = useId()
   const [run] = useState(() => new SimulationRun())
   const [input, setInput] = useState(
     suggestedHoursExact ? exactHoursInput(suggestedHoursExact) : String(suggestedHours),
@@ -205,11 +206,11 @@ export function ProjectWhatIfSimulation({
                 <form onSubmit={submit} noValidate hidden={!!decisionSaved && !showForm} style={{ display: 'grid', gap: 12 }}>
                   <Field
                     label="Số giờ hỗ trợ giả định"
-                    htmlFor="whatif-support-hours"
+                    htmlFor={supportHoursId}
                     hint={fixedHours ? 'Giá trị cố định theo phương án tối ưu đã chọn.' : undefined}
                   >
                     <Input
-                      id="whatif-support-hours"
+                      id={supportHoursId}
                       type="number"
                       required
                       step="any"

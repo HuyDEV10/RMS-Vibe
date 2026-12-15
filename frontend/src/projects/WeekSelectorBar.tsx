@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Button, DatePicker, Field } from '../components/ui'
 import { formatCalendarDate } from '../layout/formatCalendarDate'
 import { currentWeekStart, lastPlanningWeek } from './projectWeek'
@@ -21,6 +22,7 @@ export function WeekSelectorBar({
   allowAnyMonday?: boolean
   label?: string
 }) {
+  const pickerId = useId()
   const w0 = currentWeekStart()
   const planningWeeks = [
     { offset: 0, label: 'Tuần này', week: w0 },
@@ -46,9 +48,9 @@ export function WeekSelectorBar({
         ))}
       </div>
       <div className="week-selector-date">
-        <Field label={label} htmlFor={`week-picker-${label.length}`}>
+        <Field label={label} htmlFor={pickerId}>
           <DatePicker
-            id={`week-picker-${label.length}`}
+            id={pickerId}
             min={allowAnyMonday ? '1000-01-01' : w0}
             max={allowAnyMonday ? '9999-12-31' : lastPlanningWeek(w0)}
             disabled={disabled}
