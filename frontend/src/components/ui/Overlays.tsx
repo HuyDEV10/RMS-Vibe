@@ -136,8 +136,15 @@ export function Dropdown({
     function onDocClick(event: MouseEvent) {
       if (container.current && !container.current.contains(event.target as Node)) setOpen(false)
     }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false)
+    }
     document.addEventListener('mousedown', onDocClick)
-    return () => document.removeEventListener('mousedown', onDocClick)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDocClick)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   return (
